@@ -3628,6 +3628,15 @@
         "scope_and_limits": "Grade II, mid-seventeenth-century houses with eighteenth-century remodelling; not evidence for a monastery or haunting."
       }
     ],
-    "review_when": "When new archival or attributed evidence is supplied; do not refresh source dates merely to look current."
+    "review_when": "When new archival or attributed evidence is supplied; do not refresh source dates merely to look current.",
+    "map": {
+      "checked_on": "2026-12-10",
+      "evidence_file": "assets/js/ghost-story-locations.js",
+      "coordinate_source": "OpenStreetMap via Overpass; source way identifiers retained per record",
+      "location_policy": "Building centres and current road geometry from OpenStreetMap, retrieved through Overpass. Road markers are representative points on the named roads, not historical incident coordinates. No location is assigned to Home Farm.",
+      "mapped_settings": 4,
+      "unlocated_story": "Home Farm phantom",
+      "scope": "Reference map, not a ghost walk or indication of public access."
+    }
   }
 }

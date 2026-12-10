@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261210-directory">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="../assets/css/ghost-stories-map.css?v=20261210">
 <link rel="canonical" href="https://discoverhighworth.com/town/ghost-stories.html">
 <meta property="og:title" content="Highworth ghost stories &amp; haunted history · Discover Highworth">
 <meta property="og:description" content="Explore Highworth’s ghost stories: St Michael’s church, the King and Queen, Cricklade Road, Pentylands Lane and Home Farm, with folklore and history distinguished.">
@@ -151,6 +153,27 @@
     <a class="btn ghost" href="#home-farm">Home Farm</a>
   </nav>
 </section>
+<section class="block" id="story-map" aria-labelledby="story-map-title">
+  <div class="section-head"><div class="eyebrow">Explore the settings</div><h2 id="story-map-title">Highworth’s ghost story map</h2><p class="lede">Select a marker or choose a story to find its setting, then jump to the account below.</p></div>
+  <div class="ghost-map-key" aria-label="Map location key"><span><i class="ghost-map-dot" aria-hidden="true"></i> Building location</span><span><i class="ghost-map-dot ghost-map-dot--area" aria-hidden="true"></i> Approximate road or lane setting</span></div>
+  <p class="small">The two amber markers and highlighted roads give context, not exact sighting locations or walking routes. <strong>Home Farm is unlocated</strong> and has no map pin.</p>
+  <div class="ghost-map-controls" id="ghost-map-controls" hidden>
+    <div><label for="ghost-story-choice">Choose a story</label><select id="ghost-story-choice"><option value="">All mapped settings</option>
+      <option value="st-michaels">1. St Michael’s church</option>
+      <option value="king-and-queen">2. The King &amp; Queen</option>
+      <option value="cricklade-road">3. Cricklade Road — approximate setting</option>
+      <option value="pentylands">4. Pentylands Lane — approximate setting</option>
+      <option value="home-farm">5. Home Farm — location unconfirmed</option>
+    </select></div>
+    <button class="btn ghost" type="button" id="ghost-map-reset">Show all settings</button>
+    <button class="btn ghost" type="button" id="ghost-map-centre">Zoom to town centre</button>
+  </div>
+  <p id="ghost-map-help" class="small">Drag to explore, use + / − to zoom, or choose a story above. The church and pub are close together: zoom in to separate their markers. Keyboard users can use the selector or tab to map markers and press Enter.</p>
+  <div id="ghost-stories-map" class="ghost-stories-map" role="region" aria-label="Map of Highworth ghost story settings" aria-describedby="ghost-map-help" hidden></div>
+  <p id="ghost-map-status" class="small" role="status">Loading the interactive map… The story links above remain available.</p>
+  <div class="ghost-map-selection" id="ghost-map-selection" hidden><p id="ghost-map-selection-text" aria-live="polite"></p><a id="ghost-map-story-link" href="#st-michaels">Read this story</a></div>
+  <noscript><p>JavaScript is needed for the interactive map. Use the story links above to read each account and its location notes.</p></noscript>
+</section>
 <section class="block" id="st-michaels">
   <div class="section-head"><div class="eyebrow">A reported encounter · 1907</div><h2>The figure at St Michael’s</h2><p class="lede">The unsettling part of this story is that it happened in daylight.</p></div>
   <div class="panel">
@@ -158,6 +181,7 @@
     <p>The statement by J. Graham Arkell describes the encounter as taking place on <strong>5 April 1907</strong>. It was signed on <strong>11 April</strong> and endorsed by the other three witnesses. Those are the dates of the reported sighting and statement respectively, rather than two separate encounters.</p>
     <p>The Society also recounts a verger’s later report of a robed figure in the church in 1936. These remain witness accounts, not independently verified appearances.</p>
   </div>
+<p><button type="button" class="story-map-link" data-ghost-story="st-michaels" hidden>Show this setting on the map</button></p>
 </section>
 <section class="block" id="king-and-queen">
   <div class="section-head"><div class="eyebrow">An inn with several versions</div><h2>The King &amp; Queen’s ghostly monk</h2><p class="lede">A white-robed figure is the recurring character; the explanation changes with the telling.</p></div>
@@ -172,6 +196,7 @@
     <p>Historic England lists the King and Queen Inn at Grade II and describes an eighteenth-century remodelling of mid-seventeenth-century houses, possibly always an inn. That record supports the building’s age and character; it does not establish the monastery or tunnel stories sometimes attached to it.</p>
     <p>For present-day visiting information, see <a href="../visit/pub-guide.html">the pub guide</a>.</p>
   </div>
+<p><button type="button" class="story-map-link" data-ghost-story="king-and-queen" hidden>Show this setting on the map</button></p>
 </section>
 <section class="block" id="cricklade-road">
   <div class="section-head"><div class="eyebrow">Railway folklore</div><h2>The old Cricklade Road crossing</h2><p class="lede">The vanished railway left more than memories of trains.</p></div>
@@ -180,6 +205,7 @@
     <p>Alongside those legends, the Society recounts the death of crossing keeper George Hubbard in a railway accident in 1917. We have not independently checked that account against an original accident report, and the suggestion that a ghost might be his is speculation.</p>
     <p>Read <a href="railway.html">the Highworth railway story</a> for the history of the line that gave this folklore its setting.</p>
   </div>
+<p><button type="button" class="story-map-link" data-ghost-story="cricklade-road" hidden>Show this setting on the map</button></p>
 </section>
 <section class="block" id="pentylands">
   <div class="section-head"><div class="eyebrow">A town talking · 1969</div><h2>The pale figure of Pentylands Lane</h2><p class="lede">A story that spread among Highworth’s teenagers.</p></div>
@@ -188,6 +214,7 @@
     <p>Descriptions varied in height, shape and movement. The account also includes a teenager attempting a sheet-over-the-head prank on a later visit; the earlier witnesses insisted it did not resemble what they had seen.</p>
     <p>It is an intriguing record of how a local ghost story grew. Without the original newspaper report or independent evidence, there is no firm conclusion about what the young people encountered.</p>
   </div>
+<p><button type="button" class="story-map-link" data-ghost-story="pentylands" hidden>Show this setting on the map</button></p>
 </section>
 <section class="block" id="home-farm">
   <div class="section-head"><div class="eyebrow">An uncertain setting</div><h2>The Home Farm phantom</h2><p class="lede">A tale in which even the ghost’s identity changes.</p></div>
@@ -195,6 +222,7 @@
     <p>The story begins with a farmer said to have died after being thrown by his horse in a stable. Later occupants supposedly found the building unsettling. When two workmen went to fetch timber, they returned frightened and refused to go back.</p>
     <p>Yet the figure they reportedly described was a hooded monk, rather than a farmer. The Historical Society notes that there is no proof the story happened at Home Farm at all. It is best read as a local legend with an uncertain location, not a claim about anyone’s home today.</p>
   </div>
+<p><button type="button" class="story-map-link" data-ghost-story="home-farm" hidden>Location information</button></p>
 </section>
 <section class="block">
   <div class="section-head"><div class="eyebrow">Keep the stories alive</div><h2>Have another version?</h2></div>
@@ -213,6 +241,11 @@
 <li><strong>King &amp; Queen building history:</strong> <a href="https://historicengland.org.uk/listing/the-list/list-entry/1023354">Historic England, National Heritage List entry 1023354</a>. First listed 26 January 1955; used for the architectural date and Grade II designation, not the ghost story.</li>
   <li><strong>Photograph:</strong> Gordon Hatton, <a href="https://commons.wikimedia.org/wiki/File:The_King_and_Queen,_Highworth_-_geograph.org.uk_-_1904863.jpg">The King and Queen, Highworth</a>, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. The photograph shows the setting and is not evidence of a haunting.</li>
   </ul>
+<h3>Map locations</h3><p>Checked 10 December 2026. Building centres and current road shapes are from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The map uses Leaflet and OpenStreetMap tiles. Geography identifies the setting; it does not verify any haunting. No directions or what3words addresses are derived from approximate story locations.</p><ul class="listing-source-notes">
+<li>St Michael’s: <a href="https://www.openstreetmap.org/way/191743221">mapped church building</a>. The King &amp; Queen: <a href="https://www.openstreetmap.org/way/1299492542">mapped inn building</a>, cross-checked with its Historic England record.</li>
+<li>Cricklade Road: <a href="https://www.openstreetmap.org/way/3687632">main road</a> and <a href="https://www.openstreetmap.org/way/91003705">adjoining named section</a>. The former crossing is not surveyed or pinpointed.</li>
+<li>Pentylands Lane: <a href="https://www.openstreetmap.org/way/91031085">lane</a> and <a href="https://www.openstreetmap.org/way/672049554">southern section</a>. Present-day geography is for orientation, not proof of where a 1969 sighting took place.</li>
+<li>Home Farm: location withheld because the Historical Society’s source explicitly says the association is unproven.</li></ul>
 </details>
 <!-- ======================= CONTENT END ======================= -->
 </main>
@@ -259,5 +292,8 @@
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer src="../assets/js/ghost-story-locations.js?v=20261210"></script>
+<script defer src="../assets/js/ghost-stories-map.js?v=20261210"></script>
 </body>
 </html>

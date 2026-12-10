@@ -1,0 +1,25 @@
+/* A reference map, with distinct styles for buildings and approximate settings. */
+#story-map{scroll-margin-top:90px;}
+.ghost-stories-map{height:560px;width:100%;border:1px solid var(--navy-20);border-radius:var(--radius);background:var(--stone);isolation:isolate;z-index:0;}
+.ghost-map-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:20px 0 12px;}
+.ghost-map-controls>div{max-width:100%;flex:1 1 300px;}
+.ghost-map-controls label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.ghost-map-controls select{width:100%;max-width:480px;background:#fff;color:var(--ink);border:1px solid var(--navy-80);border-radius:8px;padding:11px;font:16px var(--sans);}
+.ghost-map-controls button{cursor:pointer;}
+.ghost-map-key{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15px;}
+.ghost-map-key span{display:inline-flex;gap:8px;align-items:center;}
+.ghost-map-dot{width:13px;height:13px;border-radius:50%;background:var(--navy);display:inline-block;}
+.ghost-map-dot--area{background:#9B6500;border:2px dashed #fff;outline:1px solid #9B6500;}
+.ghost-story-marker{display:grid;place-items:center;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0006;font:700 14px var(--sans);}
+.ghost-story-marker--area{background:#9B6500;border-style:dashed;}
+.ghost-story-marker:focus-visible,.story-map-link:focus-visible,.ghost-map-controls :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+.ghost-stories-map .leaflet-popup-content{font:15px/1.5 var(--sans);}
+.ghost-stories-map .leaflet-popup-content p{margin:10px 0;}
+.ghost-stories-map .leaflet-popup-content a{color:var(--navy);font-weight:700;}
+.ghost-stories-map .leaflet-control-attribution{font-size:11px;}
+.ghost-stories-map .leaflet-control-attribution a{color:#17517A;}
+.ghost-map-selection{padding:14px 18px;background:var(--white);border-left:4px solid var(--gold);margin:14px 0;}
+.ghost-map-selection p{margin:0 0 8px;}
+.story-map-link{font:600 15px var(--sans);background:none;border:0;padding:8px 0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.ghost-map-controls[hidden],.ghost-stories-map[hidden],.ghost-map-selection[hidden],.story-map-link[hidden]{display:none!important;}
+@media(max-width:760px){.ghost-stories-map{height:440px;}.ghost-map-controls>div{flex-basis:100%;}.ghost-map-controls select{max-width:none;}.ghost-map-controls button{flex:1 1 auto;}.ghost-map-key{align-items:flex-start;flex-direction:column;}}
