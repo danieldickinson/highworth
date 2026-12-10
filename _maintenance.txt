@@ -52,7 +52,14 @@ CONTENT SOURCE POLICY — 10 December 2026
 - Keep the Suggest A Change link on every page and _template-page.html, including its encoded subject and email_off protection.
 
 DOG ACCESS — 10 December 2026
-- Add a visible dog-status paragraph to every new Visit destination/venue, tour or event listing. Default to Not confirmed; never infer access from venue type.
+- Add a compact dog-access disclosure badge to every new Visit destination/venue, tour or event listing. Default to Not confirmed; never infer access from venue type.
 - Verify the operator's current pet-dog policy and record any area, lead, booking or seasonal restrictions. Assistance-dog welcome alone does not confirm pet-dog admission; a rooms policy does not establish pub access.
 - Link official policy evidence and show its check date. Keep source-update dates separate in _content-review.json under dog_access_checks. Unknown does not mean dogs are refused.
 - Keep repeated venue entries consistent. Review monthly and after corrections. Council contact cards and stallholder application instructions do not need a venue status.
+
+VISIT FILTERS — 10 December 2026
+- Each destination has a stable data-listing-id and explicit data-dog-friendly flag. Dog badges use green (welcome), amber (limited or unconfirmed), red (no pet access to main visitor areas); keep the visible label precise.
+- Keep restrictions and official sources in the native details disclosure beside the heading. Never make colour the sole status indicator.
+- Maintain opening evidence in assets/js/visit-hours.js. Record only verified regular days, exact holiday exceptions and unknown exception ranges. Opening filters must not guess missing hours or treat hotel-room availability as pub opening.
+- review_due is a monthly recheck deadline. Do not extend it without checking the source. Stale schedules are excluded automatically. Open weekends means the regular Saturday OR Sunday timetable; Open today uses Europe/London and exact dated exceptions.
+- Run node _visit_filters_check.js and python3 _seo_check.py. Preview combined filters, empty results, clear filters and mobile badge disclosure; confirm no-JavaScript pages still show all listings.

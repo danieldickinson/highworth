@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261210-dogs">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210-filters">
 <link rel="canonical" href="https://discoverhighworth.com/visit/pub-guide.html">
 <meta property="og:title" content="Highworth pubs and nearby village pubs · Discover Highworth">
 <meta property="og:description" content="A friendly guide to the pubs of Highworth, Wiltshire — the Saracens Head, Rose &amp; Crown and King &amp; Queen in town, plus the village pubs nearby that are worth the trip.">
@@ -138,7 +138,31 @@
 
 <main id="main" class="wrap">
 <p class="review-note">Source review: <time datetime="2026-12-10">10 December 2026</time>. <a href="../index.html#about">How we check information</a>. Check time-sensitive details with the organiser; limitations are noted below.</p>
-<p class="dog-policy-note"><strong>Visiting with a dog?</strong> Each listing shows pet-dog access. “Not confirmed” means we have not verified the policy, not that dogs are refused. Assistance-dog access is separate. Check any restrictions before travelling. See our <a href="../do/dog-walks.html">dog-walking guide and waste-bin map</a>.</p>
+<div class="visit-tools">
+  <div class="dog-key" aria-label="Dog access colour key">
+    <strong>Dog access key</strong>
+    <span><i class="status-dot status-dot--green" aria-hidden="true"></i> Green: dogs welcome</span>
+    <span><i class="status-dot status-dot--amber" aria-hidden="true"></i> Amber: limited access or not confirmed</span>
+    <span><i class="status-dot status-dot--red" aria-hidden="true"></i> Red: no pet dogs in main visitor areas</span>
+  </div>
+  <p class="dog-policy-note">Select a dog badge for restrictions and sources. “Not confirmed” does not mean dogs are refused. Assistance-dog access is separate.</p>
+  <form class="visit-filters" hidden aria-label="Filter places" aria-describedby="visit-filter-help">
+    <fieldset>
+      <legend>Find places on this page</legend>
+      <div class="filter-options">
+        <label><input type="checkbox" name="dogs"> Dog friendly</label>
+        <label><input type="checkbox" name="today"> Open today</label>
+        <label><input type="checkbox" name="weekends"> Open weekends</label>
+        <button type="reset">Clear filters</button>
+      </div>
+    </fieldset>
+    <p id="visit-filter-help" class="filter-help">Combine filters to narrow your results. Dog friendly includes confirmed designated-area access. Opening filters use published hours; unconfirmed or overdue hours are excluded. “Open today” means scheduled to open at some point today, not open right now. “Open weekends” means normally open Saturday or Sunday. Holiday hours can differ.</p>
+    <p class="filter-results" role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+  <div class="filter-empty" hidden>
+    <p><strong>No verified matches for these filters on this page.</strong> Try clearing a filter, or browse <a href="pub-guide.html">pubs</a> and <a href="attractions.html">attractions</a>. Missing information does not mean a place is closed or refuses dogs.</p>
+  </div>
+</div>
 <!-- ======================= CONTENT START ======================= -->
 
 <section class="block">
@@ -178,15 +202,15 @@
     <figcaption>The Saracens Head Hotel on Highworth High Street, a former coaching inn and one of the town's oldest buildings. <span class="credit">Photo: Steve Daniels · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:The_Saracens_Head_Hotel_on_High_Street_-_geograph.org.uk_-_2568256.jpg">via Wikimedia Commons</a></span></figcaption>
   </figure>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-saracens-head-hotel" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The Saracens Head Hotel</h3>
+<div class="listing-heading"><h3>The Saracens Head Hotel</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Saracens Head Hotel">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the venue before bringing a pet dog.</div></details></div>
 <span class="pill">Coaching inn</span>
 <span class="pill gold">Real ale</span>
 <span class="pill">Rooms</span>
 </div>
     <p class="venue-meta">High Street (Market Place), Highworth SN6 7AG <span class="sep">·</span> 01793 762284 <span class="sep">·</span> <a href="https://saracenshead.co.uk">saracenshead.co.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Saracens+Head+Hotel+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the venue before bringing a pet dog.</span></p>
+
     <p>A hotel and pub in Market Place. Its own restaurant page publishes separate weekday, weekend breakfast and Sunday lunch times. Check the current menu and festive service before booking; ask about rooms, dog access and parking directly.</p>
     <p class="source-check">Address, phone and dining arrangements checked 10 December 2026: <a href="https://saracenshead.co.uk/restaurant">saracenshead.co.uk</a>.</p>
   </div>
@@ -196,15 +220,15 @@
     <figcaption>The Rose &amp; Crown on The Green, one of the oldest pubs in Highworth and a free house since 2014. <span class="credit">Photo: P L Chadwick · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:The_Rose_%5E_Crown_(1),_19_The_Green,_Highworth_-_geograph.org.uk_-_2322372.jpg">via Wikimedia Commons</a></span></figcaption>
   </figure>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-rose-crown" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The Rose &amp; Crown</h3>
+<div class="listing-heading"><h3>The Rose &amp; Crown</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Rose &amp; Crown">Dogs: not confirmed</summary><div class="dog-access-detail">CAMRA reports dog-friendly facilities, but a current operator policy has not been confirmed. Ask which areas are available before visiting.</div></details></div>
 <span class="pill">Free house</span>
 <span class="pill gold">Real ale</span>
 <span class="pill green">Garden</span>
 </div>
     <p class="venue-meta">19 The Green, Highworth SN6 7DB <span class="sep">·</span> 01793 764699 <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Rose+and+Crown+The+Green+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">CAMRA reports dog-friendly facilities, but a current operator policy has not been confirmed. Ask which areas are available before visiting.</span></p>
+
     <p>A pub at 19 The Green. CAMRA lists real ale, a garden and dog-friendly facilities. Contact the pub about current food service, permitted dog areas and events before planning a visit.</p>
     <p class="source-check">Address and phone checked 10 December 2026: <a href="https://camra.org.uk/pubs/rose-crown-highworth-138622">camra.org.uk</a>, <a href="https://pearcefuneralservices.co.uk/communities/highworth/venues/types/venues-for-refreshments-wakes">pearcefuneralservices.co.uk</a>. CAMRA updated 17 February 2026 after a 7 February survey; the local venue directory is undated. Policies have not been confirmed by the operator.</p>
   </div>
@@ -214,15 +238,15 @@
     <figcaption>The King &amp; Queen on the High Street — a rambling old pub with a public right of way running through it. <span class="credit">Photo: Gordon Hatton · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:The_King_and_Queen,_Highworth_-_geograph.org.uk_-_1904863.jpg">via Wikimedia Commons</a></span></figcaption>
   </figure>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-king-queen" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The King &amp; Queen</h3>
+<div class="listing-heading"><h3>The King &amp; Queen</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The King &amp; Queen">Dogs: not confirmed</summary><div class="dog-access-detail">Directories report dog-friendly facilities, but the operator’s page does not state a dog policy. Check directly before visiting.</div></details></div>
 
 
 
 <span class="pill">Craft Union pub</span><span class="pill">Live sport</span></div>
     <p class="venue-meta">15 High Street, Highworth SN6 7AG <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+King+and+Queen+High+Street+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Directories report dog-friendly facilities, but the operator’s page does not state a dog policy. Check directly before visiting.</span></p>
+
     <p>A Craft Union pub at 15 High Street. The operator’s own website lists drinks offers, televised sport and events. Check its current opening times and ask directly about food, children and dog access.</p>
     <p class="source-check">Operator, address and advertised activities checked 10 December 2026: <a href="https://www.craftunionpubs.com/king-and-queen-highworth">craftunionpubs.com</a>.</p>
   </div>
@@ -239,41 +263,41 @@
     <p class="lede">Beyond the three big names, Highworth has a couple of pleasant surprises — including a bar hidden underneath a café.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-goldfinger-tavern" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The Goldfinger Tavern</h3>
+<div class="listing-heading"><h3>The Goldfinger Tavern</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Goldfinger Tavern">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the venue before bringing a pet dog.</div></details></div>
 
 
 
 <span class="pill">Newburgh Place</span></div>
     <p class="venue-meta">Newburgh Place, Highworth SN6 7DN <span class="sep">·</span> 01793 765447 <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Goldfinger+Tavern+Newburgh+Place+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the venue before bringing a pet dog.</span></p>
+
     <p>A pub at Newburgh Place. CAMRA and a second directory agree on the address and phone number, and the Food Standards Agency records the premises. Confirm opening, food service and family or dog arrangements directly.</p>
     <p class="source-check">Address, phone and premises record checked 10 December 2026: <a href="https://camra.org.uk/pubs/goldfinger-tavern-highworth-138583">camra.org.uk</a>, <a href="https://highworth.cylex-uk.co.uk/company/goldfinger-tavern-28184390.html">highworth.cylex-uk.co.uk</a>, <a href="https://ratings.food.gov.uk/business/1201428/goldfinger-tavern-swindon/online-ratings">ratings.food.gov.uk</a>. CAMRA updated 17 June 2026; Cylex updated 7 June 2026; FSA inspection 1 December 2026. No current operator website was established.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-wine-bar" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The Wine Bar</h3>
+<div class="listing-heading"><h3>The Wine Bar</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Wine Bar">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the venue before bringing a pet dog.</div></details></div>
 
 
 
 <span class="pill">Cellar bar</span></div>
     <p class="venue-meta">12 High Street, Highworth SN6 7AG · <a href="https://www.thehighworthsessions.com/">Highworth Sessions organiser</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the venue before bringing a pet dog.</span></p>
+
     <p>A cellar bar at 12 High Street. CAMRA and the Highworth Sessions organiser identify the venue. Check current opening, access and the music programme before visiting; published contact numbers conflict, so we have omitted the phone number.</p>
     <p class="source-check">Venue name and location only checked 10 December 2026: <a href="https://camra.org.uk/pubs/wine-bar-highworth-138648">camra.org.uk</a>, <a href="https://www.thehighworthsessions.com/">thehighworthsessions.com</a>. The organiser page has no current listing-update date. Past event dates are not a current programme.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-highworth-highworth-hotel" data-dog-friendly="true">
     <div class="venue-head">
-<h3>The Highworth (Highworth Hotel)</h3>
+<div class="listing-heading"><h3>The Highworth (Highworth Hotel)</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: selected areas — details for The Highworth (Highworth Hotel)">Dogs: selected areas</summary><div class="dog-access-detail">Dogs are welcome in the Orangery, bar and garden. Mention your dog when booking. This does not confirm the policy for overnight stays. <span class="dog-source"><a href="https://www.thehighworth.com/">Hotel policy</a> · Checked <time datetime="2026-12-10">10 December 2026</time>.</span></div></details></div>
 <span class="pill">Hotel bar</span>
 <span class="pill gold">Real ale</span>
 <span class="pill">Rooms</span>
 </div>
     <p class="venue-meta">1 Westrop, Highworth SN6 7HJ <span class="sep">·</span> 01793 762364 <span class="sep">·</span> <a href="https://www.thehighworth.com">thehighworth.com</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Highworth+Hotel+Westrop+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--restricted"><strong>Dog friendly: Yes — designated areas</strong><span class="dog-status-detail">Dogs are welcome in the Orangery, bar and garden. Mention your dog when booking. This does not confirm the policy for overnight stays. <span class="dog-status-source"><a href="https://www.thehighworth.com/">Hotel policy</a> · Checked <time datetime="2026-12-10">10 December 2026</time>.</span></span></p>
+
     <p>A family-run hotel, restaurant and bar at 1 Westrop. Its own website lists normal opening from 9am daily: until 9pm Sunday–Tuesday, 10pm Wednesday–Thursday and 11pm Friday–Saturday. Food times differ and festive hours vary between Christmas Eve and New Year’s Day. Dogs are welcome in the Orangery, bar and garden; mention yours when booking.</p>
     <p class="source-check">Address, phone, normal hours and dog areas checked 10 December 2026: <a href="https://www.thehighworth.com">thehighworth.com</a>.</p>
   </div>
@@ -288,41 +312,41 @@
     <p class="lede">Some of the area's best pubs are a short drive (or a good walk) from town, in the villages dotted around Highworth.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-jolly-tar-hannington" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>The Jolly Tar, Hannington</h3>
+      <div class="listing-heading"><h3>The Jolly Tar, Hannington</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Jolly Tar, Hannington">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the pub about day visits with a dog. Its accommodation pet policy does not establish access to the bar, restaurant or garden.</div></details></div>
       <span class="pill">Village inn</span>
       <span class="pill gold">Real ale</span>
       <span class="pill">Rooms</span>
     </div>
     <p class="venue-meta">Queens Road, Hannington, Swindon SN6 7RP <span class="sep">·</span> 01793 762245 <span class="sep">·</span> <a href="https://www.thejollytarinn.co.uk">thejollytarinn.co.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Jolly+Tar+Hannington+Swindon">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the pub about day visits with a dog. Its accommodation pet policy does not establish access to the bar, restaurant or garden.</span></p>
+
     <p>A village inn in Hannington, about two miles from Highworth, with a lounge, open fire, conservatory restaurant and garden. Contact <a href="https://www.thejollytarinn.co.uk">the Jolly Tar</a> for current food service, room availability and arrangements for children or dogs; historic awards are not presented here as current ratings.</p>
     <p class="small">Check opening hours, food service and any regular events directly with the pub before travelling; the linked venue or directory page is a starting point, not a live timetable.</p>
       <p class="source-check">Address, phone and pub identity checked 10 December 2026: <a href="https://www.thejollytarinn.co.uk">thejollytarinn.co.uk</a>.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-red-lion-castle-eaton" data-dog-friendly="false">
     <div class="venue-head">
-<h3>The Red Lion, Castle Eaton</h3>
+<div class="listing-heading"><h3>The Red Lion, Castle Eaton</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Red Lion, Castle Eaton">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the venue before bringing a pet dog.</div></details></div>
 <span class="pill green">Riverside</span>
 <span class="pill">Family run</span>
 <span class="pill">Live music</span>
 </div>
     <p class="venue-meta">The Street, Castle Eaton, Swindon SN6 6JZ <span class="sep">·</span> 01285 706533 <span class="sep">·</span> <a href="https://www.theredlioncastleeaton.co.uk">theredlioncastleeaton.co.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Red+Lion+Castle+Eaton+Swindon">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the venue before bringing a pet dog.</span></p>
+
     <p>A family-run Donnington Brewery pub beside the Thames, with dining and accommodation. Normal hours are closed Monday/Tuesday, Wednesday evenings, and lunch/evenings Thursday–Sunday. Its official Christmas notice includes exceptions on 21, 22, 28 and 29 December, so check the current programme before travelling.</p>
     <p class="source-check">Address, phone, usual hours and Christmas exceptions checked 10 December 2026: <a href="https://www.theredlioncastleeaton.co.uk">theredlioncastleeaton.co.uk</a>.</p>
   </div>
 
-  <div class="venue" id="freke-arms">
+  <div class="venue" id="freke-arms" data-listing-id="the-freke-arms-swanborough" data-dog-friendly="true">
     <div class="venue-head">
-<h3>The Freke Arms, Swanborough</h3>
+<div class="listing-heading"><h3>The Freke Arms, Swanborough</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: selected areas — details for The Freke Arms, Swanborough">Dogs: selected areas</summary><div class="dog-access-detail">The pub welcomes dogs in designated areas. Tell the team when booking so they can allocate a suitable table. <span class="dog-source"><a href="https://frekearms.co.uk/">Pub policy</a> · Checked <time datetime="2026-12-10">10 December 2026</time>.</span></div></details></div>
 
 
 <span class="pill">Country pub</span><span class="pill">Table bookings</span></div>
     <p class="venue-meta">Swanborough, near Highworth, Swindon SN6 7RN <span class="sep">·</span> 01793 762297 <span class="sep">·</span> <a href="https://www.frekearms.co.uk">frekearms.co.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Freke+Arms+Swanborough+Swindon">Map</a></p>
-    <p class="dog-status dog-status--restricted"><strong>Dog friendly: Yes — designated areas</strong><span class="dog-status-detail">The pub welcomes dogs in designated areas. Tell the team when booking so they can allocate a suitable table. <span class="dog-status-source"><a href="https://frekearms.co.uk/">Pub policy</a> · Checked <time datetime="2026-12-10">10 December 2026</time>.</span></span></p>
+
     <p>The pub’s current official website advertises menus and table bookings, and Arkell’s identifies hosts Greg Toogood and Vicki Small. The previous October–November closure notice is no longer displayed. Dogs are welcome in the bar and restaurant according to the brewery; mention yours when booking. Confirm food-service and festive hours directly.</p>
     <p class="source-check">Current booking information, phone and dog policy checked 10 December 2026: <a href="https://frekearms.co.uk/">frekearms.co.uk</a>, <a href="https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities">arkells.com</a>.</p>
   </div>
@@ -417,5 +441,7 @@
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/visit-hours.js?v=20261210-filters" defer></script>
+<script src="../assets/js/visit-filters.js?v=20261210-filters" defer></script>
 </body>
 </html>

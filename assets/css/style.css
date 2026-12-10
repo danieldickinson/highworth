@@ -357,11 +357,39 @@ nav.mainnav > a.suggest-change:focus-visible{outline:3px solid var(--gold);outli
   nav.mainnav > a.suggest-change{order:-1;margin:0 0 8px;}
 }
 
-/* Dog access is explicit text; colour is supplementary. */
-.dog-policy-note{font-size:15px;line-height:1.6;margin:16px 0 24px;}
-.dog-status{padding:12px 16px;border-left:4px solid var(--sarsen);border-radius:0 8px 8px 0;background:var(--navy-10);font-size:15px;line-height:1.55;margin:14px 0;}
-.dog-status strong{display:block;color:var(--navy);}
-.dog-status-detail{display:block;margin-top:4px;}
-.dog-status-source{display:block;margin-top:6px;font-size:13px;color:var(--sarsen);}
-.dog-status--welcome{border-color:var(--green);background:var(--green-20);}
-.dog-status--restricted{border-color:var(--gold);background:var(--stone);}
+/* Traffic-light dog badges and progressive visitor filters. */
+.listing-heading{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;min-width:0;flex:1 1 100%;}
+.listing-heading h3{margin:0;}
+.dog-access{max-width:100%;font-size:13px;line-height:1.45;}
+.dog-access summary{display:inline-block;list-style:none;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;background:#FFF0C2;color:#6E4700;border:1px solid #A97000;}
+.dog-access summary::-webkit-details-marker{display:none;}
+.dog-access summary::after{content:" ▾";}
+.dog-access[open] summary::after{content:" ▴";}
+.dog-access--green summary{background:#D9EBDD;color:#245333;border-color:#3F6F4F;}
+.dog-access--red summary{background:#FBE4DF;color:#862A20;border-color:#9E3B2B;}
+.dog-access[open]{flex-basis:100%;}
+.dog-access-detail{padding:10px 0 4px;font-size:14px;max-width:70ch;}
+.dog-source{display:block;margin-top:6px;font-size:13px;color:var(--sarsen);}
+.dog-access summary:focus-visible,.filter-options button:focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
+.visit-tools{margin:22px 0 30px;}
+.dog-key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;align-items:center;}
+.dog-key span{display:inline-flex;gap:7px;align-items:center;}
+.status-dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;}
+.status-dot--green{background:#3F6F4F;}.status-dot--amber{background:#A97000;}.status-dot--red{background:#9E3B2B;}
+.dog-policy-note{font-size:14px;color:var(--sarsen);margin:8px 0 18px;}
+.visit-filters fieldset{border:0;padding:0;margin:0;min-width:0;}
+.visit-filters legend{font-weight:700;margin-bottom:10px;color:var(--navy);}
+.filter-options{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.filter-options label{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--navy-20);border-radius:999px;padding:10px 16px;background:var(--white);font-size:15px;font-weight:600;cursor:pointer;}
+.filter-options label:has(input:checked){border-color:var(--navy);background:var(--navy-10);}
+.filter-options input{width:18px;height:18px;accent-color:var(--navy);}
+.filter-options label:focus-within{outline:3px solid var(--gold);outline-offset:2px;}
+.filter-options button{font:inherit;font-size:14px;color:var(--navy);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px;}
+.filter-help{font-size:13px;color:var(--sarsen);max-width:95ch;margin:12px 0 8px;}
+.filter-results{font-size:15px;font-weight:600;color:var(--navy);margin:8px 0;}
+.filter-empty{padding:18px 0;border-top:1px solid var(--navy-20);}
+.opening-details{font-size:14px;margin:10px 0;color:var(--sarsen);}
+.opening-details summary{cursor:pointer;color:var(--navy);}
+.opening-details p{font-size:14px;}
+[data-visit-hidden][hidden],.visit-filters[hidden],.filter-empty[hidden]{display:none!important;}
+@media(max-width:600px){.dog-key{align-items:flex-start;flex-direction:column;gap:8px;}.filter-options{gap:8px;}.filter-options label{padding:9px 12px;}.listing-heading{gap:10px;}}

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261210-dogs">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210-filters">
 <link rel="canonical" href="https://discoverhighworth.com/visit/market.html">
 <meta property="og:title" content="Highworth Saturday market and seasonal events · Discover Highworth">
 <meta property="og:description" content="Highworth's Saturday market runs 8am–2pm every week in the historic Market Place — a tradition rooted in King John's charter of 1206. Find out what's on the stalls, the story of the market, the Podium, and the town's big market-square festivals.">
@@ -138,7 +138,31 @@
 
 <main id="main" class="wrap">
 <p class="review-note">Source review: <time datetime="2026-12-10">10 December 2026</time>. <a href="../index.html#about">How we check information</a>. Check time-sensitive details with the organiser; limitations are noted below.</p>
-<p class="dog-policy-note"><strong>Visiting with a dog?</strong> Each listing shows pet-dog access. “Not confirmed” means we have not verified the policy, not that dogs are refused. Assistance-dog access is separate. Check any restrictions before travelling. See our <a href="../do/dog-walks.html">dog-walking guide and waste-bin map</a>.</p>
+<div class="visit-tools">
+  <div class="dog-key" aria-label="Dog access colour key">
+    <strong>Dog access key</strong>
+    <span><i class="status-dot status-dot--green" aria-hidden="true"></i> Green: dogs welcome</span>
+    <span><i class="status-dot status-dot--amber" aria-hidden="true"></i> Amber: limited access or not confirmed</span>
+    <span><i class="status-dot status-dot--red" aria-hidden="true"></i> Red: no pet dogs in main visitor areas</span>
+  </div>
+  <p class="dog-policy-note">Select a dog badge for restrictions and sources. “Not confirmed” does not mean dogs are refused. Assistance-dog access is separate.</p>
+  <form class="visit-filters" hidden aria-label="Filter places" aria-describedby="visit-filter-help">
+    <fieldset>
+      <legend>Find places on this page</legend>
+      <div class="filter-options">
+        <label><input type="checkbox" name="dogs"> Dog friendly</label>
+        <label><input type="checkbox" name="today"> Open today</label>
+        <label><input type="checkbox" name="weekends"> Open weekends</label>
+        <button type="reset">Clear filters</button>
+      </div>
+    </fieldset>
+    <p id="visit-filter-help" class="filter-help">Combine filters to narrow your results. Dog friendly includes confirmed designated-area access. Opening filters use published hours; unconfirmed or overdue hours are excluded. “Open today” means scheduled to open at some point today, not open right now. “Open weekends” means normally open Saturday or Sunday. Holiday hours can differ.</p>
+    <p class="filter-results" role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+  <div class="filter-empty" hidden>
+    <p><strong>No verified matches for these filters on this page.</strong> Try clearing a filter, or browse <a href="pub-guide.html">pubs</a> and <a href="attractions.html">attractions</a>. Missing information does not mean a place is closed or refuses dogs.</p>
+  </div>
+</div>
 <!-- ======================= CONTENT START ======================= -->
 
 <div class="facts">
@@ -171,14 +195,14 @@
     <p class="lede">Every Saturday morning the Market Place fills with stalls, just as it has — on and off — for more than 800 years.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="highworth-saturday-market" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>Highworth Saturday Market</h3>
+      <div class="listing-heading"><h3>Highworth Saturday Market</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Highworth Saturday Market">Dogs: not confirmed</summary><div class="dog-access-detail">Check with the town council before bringing a dog; individual stalls and special events may have different arrangements.</div></details></div>
       <span class="pill">Weekly market</span>
       <span class="pill gold">Every Saturday</span>
     </div>
     <p class="venue-meta">Every Saturday, 8am–2pm <span class="sep">·</span> Market Place, Highworth, Swindon SN6 <span class="sep">·</span> 01793 762377 <span class="sep">·</span> <a href="https://highworthtowncouncil.gov.uk/saturday-market/">highworthtowncouncil.gov.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Market+Place+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check with the town council before bringing a dog; individual stalls and special events may have different arrangements.</span></p>
+
     <p>This is the heart of a Highworth Saturday. Expect fresh produce, fish, meat and vegetables alongside bread, cheese, olives, plants, sweet treats, crafts and household goods. It's a proper community morning out — look out for community activities around the Podium, or contact the council to arrange a conversation. The market in its current form was revived in 1981, after the old street market had stopped back in the 1920s.</p>
       <p class="source-check">Council-published market or booking information checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/saturday-market/">highworthtowncouncil.gov.uk</a>.</p>
   </div>
@@ -231,13 +255,13 @@
     <p class="lede">The Podium is the raised landmark at the centre of the Market Place — rebuilt following a council improvement project.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="the-podium-market-place" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>The Podium, Market Place</h3>
+      <div class="listing-heading"><h3>The Podium, Market Place</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for The Podium, Market Place">Dogs: not confirmed</summary><div class="dog-access-detail">Check the organiser’s dog arrangements for the particular event.</div></details></div>
       <span class="pill">Town landmark</span>
     </div>
     <p class="venue-meta">Market Place, Highworth <span class="sep">·</span> Bookings via Highworth Town Council, 3 Gilberts Lane, Highworth, Swindon SN6 7FB <span class="sep">·</span> 01793 762377 <span class="sep">·</span> <a href="https://highworthtowncouncil.gov.uk/podium/">highworthtowncouncil.gov.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Podium+Market+Place+Highworth+Wiltshire">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check the organiser’s dog arrangements for the particular event.</span></p>
+
     <p>When the old Podium was found to need urgent rebuilding — its huge London plane tree had damaged the surface and walls — the Town Council set up a Podium Development Group and asked residents how it should be done. The rebuilt Podium has a newly planted tree and commemorative plaques set into its base. Cafes and pubs can put tables and chairs out on it, and the council can advise when councillors will be available there. You can also book the Podium or the Market Square for events through the Town Council.</p>
       <p class="source-check">Council-published market or booking information checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/podium/">highworthtowncouncil.gov.uk</a>.</p>
   </div>
@@ -256,21 +280,21 @@
   </div>
 
   <div class="grid g2">
-    <div class="card">
+    <div class="card" data-listing-id="may-day-festival" data-dog-friendly="false">
       <div class="card-media"><div class="ph gold">MAY DAY<svg viewBox="0 0 720 80" preserveAspectRatio="xMidYMax slice"><use href="#htc-skyline"/></svg></div></div>
       <div class="card-body">
-        <h3>May Day festival</h3>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the organiser about dog access for the next confirmed event.</span></p>
+        <div class="listing-heading"><h3>May Day festival</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for May Day festival">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the organiser about dog access for the next confirmed event.</div></details></div>
+
         <p><span class="pill gold">Annual</span> <span class="pill">Early May</span></p>
         <p>Highworth has held May Day celebrations with stalls and entertainment. Programmes vary each year; use the council’s dated event notices for the next confirmed celebration and any road closures.</p><p class="source-check">Event announcement route; no future programme confirmed checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/whats-happening/">highworthtowncouncil.gov.uk</a>.</p>
         <a class="card-link" href="https://www.highworthtowncouncil.gov.uk">Check this year's date with the Town Council</a>
       </div>
     </div>
-    <div class="card">
+    <div class="card" data-listing-id="christmas-lights-switch-on" data-dog-friendly="false">
       <div class="card-media"><div class="ph navy">CHRISTMAS LIGHTS<svg viewBox="0 0 720 80" preserveAspectRatio="xMidYMax slice"><use href="#htc-skyline"/></svg></div></div>
       <div class="card-body">
-        <h3>Christmas lights switch-on</h3>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Ask the organiser about dog access for the next confirmed event.</span></p>
+        <div class="listing-heading"><h3>Christmas lights switch-on</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Christmas lights switch-on">Dogs: not confirmed</summary><div class="dog-access-detail">Ask the organiser about dog access for the next confirmed event.</div></details></div>
+
         <p><span class="pill gold">Annual</span> <span class="pill">Late November</span></p>
         <p>The town holds Christmas lights celebrations, but the council’s older Christmas page describes a 2024 programme. We have not established a dated next-event programme from that page. Consult the council’s current notices and check the year before making plans.</p>
         <a class="card-link" href="https://www.highworthtowncouncil.gov.uk">Check this year's plans with the Town Council</a>
@@ -372,5 +396,7 @@
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/visit-hours.js?v=20261210-filters" defer></script>
+<script src="../assets/js/visit-filters.js?v=20261210-filters" defer></script>
 </body>
 </html>

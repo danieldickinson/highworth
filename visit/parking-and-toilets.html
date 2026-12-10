@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261210-dogs">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261210-filters">
 <link rel="canonical" href="https://discoverhighworth.com/visit/parking-and-toilets.html">
 <meta property="og:title" content="Parking and public toilets in Highworth · Discover Highworth">
 <meta property="og:description" content="Find parking and public toilets in Highworth, including Brewery Street, short-stay bays, EV charging information and accessible facilities.">
@@ -138,7 +138,31 @@
 
 <main id="main" class="wrap">
 <p class="review-note">Source review: <time datetime="2026-12-10">10 December 2026</time>. <a href="../index.html#about">How we check information</a>. Check time-sensitive details with the organiser; limitations are noted below.</p>
-<p class="dog-policy-note"><strong>Visiting with a dog?</strong> Each listing shows pet-dog access. “Not confirmed” means we have not verified the policy, not that dogs are refused. Assistance-dog access is separate. Check any restrictions before travelling. See our <a href="../do/dog-walks.html">dog-walking guide and waste-bin map</a>.</p>
+<div class="visit-tools">
+  <div class="dog-key" aria-label="Dog access colour key">
+    <strong>Dog access key</strong>
+    <span><i class="status-dot status-dot--green" aria-hidden="true"></i> Green: dogs welcome</span>
+    <span><i class="status-dot status-dot--amber" aria-hidden="true"></i> Amber: limited access or not confirmed</span>
+    <span><i class="status-dot status-dot--red" aria-hidden="true"></i> Red: no pet dogs in main visitor areas</span>
+  </div>
+  <p class="dog-policy-note">Select a dog badge for restrictions and sources. “Not confirmed” does not mean dogs are refused. Assistance-dog access is separate.</p>
+  <form class="visit-filters" hidden aria-label="Filter places" aria-describedby="visit-filter-help">
+    <fieldset>
+      <legend>Find places on this page</legend>
+      <div class="filter-options">
+        <label><input type="checkbox" name="dogs"> Dog friendly</label>
+        <label><input type="checkbox" name="today"> Open today</label>
+        <label><input type="checkbox" name="weekends"> Open weekends</label>
+        <button type="reset">Clear filters</button>
+      </div>
+    </fieldset>
+    <p id="visit-filter-help" class="filter-help">Combine filters to narrow your results. Dog friendly includes confirmed designated-area access. Opening filters use published hours; unconfirmed or overdue hours are excluded. “Open today” means scheduled to open at some point today, not open right now. “Open weekends” means normally open Saturday or Sunday. Holiday hours can differ.</p>
+    <p class="filter-results" role="status" aria-live="polite" aria-atomic="true"></p>
+  </form>
+  <div class="filter-empty" hidden>
+    <p><strong>No verified matches for these filters on this page.</strong> Try clearing a filter, or browse <a href="pub-guide.html">pubs</a> and <a href="attractions.html">attractions</a>. Missing information does not mean a place is closed or refuses dogs.</p>
+  </div>
+</div>
 <!-- ======================= CONTENT START ======================= -->
 
 <div class="facts">
@@ -171,14 +195,14 @@
     <p class="lede">Several useful parking locations serve Highworth. Check each car park’s signs for time limits, customer conditions and temporary restrictions; a free space is not necessarily unrestricted.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="brewery-street-car-park" data-dog-friendly="false">
     <div class="venue-head">
-<h3>Brewery Street Car Park</h3>
+<div class="listing-heading"><h3>Brewery Street Car Park</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Brewery Street Car Park">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
 <span class="pill">Free</span>
 <span class="pill gold">Main car park</span>
 </div>
     <p class="venue-meta">Brewery Street, Highworth, Swindon SN6 7AJ <span class="sep">·</span> 01793 762377 <span class="sep">·</span> <a href="https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/">highworthtowncouncil.gov.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Brewery+Street+Car+Park%2C+Highworth+SN6+7AJ">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>A town-centre public car park beside the council’s public toilets. Check the entrance and bay signs for charges, maximum stay and temporary restrictions; an older directory’s 48-hour limit has not been confirmed as current.</p>
     <p class="source-check">Location and public toilets; current parking restrictions unconfirmed checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/">highworthtowncouncil.gov.uk</a>, <a href="https://highworthtowncouncil.gov.uk/our-services/">highworthtowncouncil.gov.uk</a>.</p>
   </div>
@@ -188,14 +212,14 @@
     <figcaption>The free public car park on Brewery Street, home to the town's public toilets. <span class="credit">Photo: P L Chadwick · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Public_car_park,_Brewery_Street,_Highworth_-_geograph.org.uk_-_2306767.jpg">via Wikimedia Commons</a></span></figcaption>
   </figure>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="market-place-the-square" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>Market Place (The Square)</h3>
+      <div class="listing-heading"><h3>Market Place (The Square)</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Market Place (The Square)">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
       <span class="pill">Free</span>
       <span class="pill gold">Short stay</span>
     </div>
     <p class="venue-meta">Market Place, Highworth, Swindon SN6 7BG <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Market+Place%2C+Highworth+SN6+7BG">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>The Market Place has parking bays in the town centre. The square is also used for the <a href="../visit/market.html">Saturday market</a> and other events, which can close bays or change access. Read the current signs for permitted hours and maximum stay; do not assume Sunday or evening parking is unrestricted.</p>
       <p class="source-check">Market location and potential event restrictions checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/saturday-market/">highworthtowncouncil.gov.uk</a>.</p>
   </div>
@@ -205,26 +229,26 @@
     <figcaption>Highworth's Market Place, where short-stay parking bays sit in the heart of town. <span class="credit">Photo: Des Blenkinsopp · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Highworth_Market_Place_-_geograph.org.uk_-_6567225.jpg">via Wikimedia Commons</a></span></figcaption>
   </figure>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="highworth-recreation-centre" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>Highworth Recreation Centre</h3>
+      <div class="listing-heading"><h3>Highworth Recreation Centre</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Highworth Recreation Centre">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
       <span class="pill">Free</span>
       <span class="pill">Leisure centre</span>
     </div>
     <p class="venue-meta">The Elms, Highworth, Swindon SN6 7DD <span class="sep">·</span> 01793 762602 <span class="sep">·</span> <a href="https://haloleisure.org.uk/centres/highworth-recreation-centre/">haloleisure.org.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Highworth+Recreation+Centre%2C+The+Elms%2C+Highworth+SN6+7DD">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>The leisure centre on The Elms has its own free car park, and Halo Leisure — the charity that runs the centre — confirms it's free for members and non-members alike. There are disabled bays by the entrance, and the centre is home to the town's Changing Places toilet. Handy if you're visiting the pool or gym, or the nearby Home Farm area of town. The centre is open Mon–Thu 7am–10pm, Fri 7am–8.30pm and Sat–Sun 8am–2.30pm — more on what's inside on our <a href="../do/sport-and-recreation.html">sport &amp; recreation</a> page.</p>
       <p class="source-check">Operator-listed parking and Changing Places facility checked 10 December 2026: <a href="https://haloleisure.org.uk/centres/highworth-recreation-centre/">haloleisure.org.uk</a>, <a href="https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places">swindon.gov.uk</a>.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="aldi-customer-car-park" data-dog-friendly="false">
     <div class="venue-head">
-<h3>Aldi customer car park</h3>
+<div class="listing-heading"><h3>Aldi customer car park</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Aldi customer car park">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
 
 
 <span class="pill">Customer parking</span></div>
     <p class="venue-meta">Lechlade Road, Highworth, Swindon SN6 7NS <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Aldi%2C+Lechlade+Road%2C+Highworth+SN6+7NS">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>A customer car park on Lechlade Road. Read the on-site parking terms before leaving your vehicle. Charging availability and any separate parking restrictions must be checked with the operator.</p>
     <p class="source-check">Directory-recorded location only checked 10 December 2026: <a href="https://wattly.co.uk/en/location/aldi-highworth-highworth-gb">wattly.co.uk</a>. A current operator confirmation of chargers and parking terms was not established.</p>
   </div>
@@ -237,14 +261,14 @@
     <p class="lede">Highworth's centre relies on free on-street bays, and they fill up fast on weekday mornings. A few local rules of thumb help.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="high-street-and-town-centre-bays" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>High Street and town centre bays</h3>
+      <div class="listing-heading"><h3>High Street and town centre bays</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for High Street and town centre bays">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
       <span class="pill">Free</span>
       <span class="pill gold">Time limited</span>
     </div>
     <p class="venue-meta">High Street, Highworth <span class="sep">·</span> Enforcement: Swindon Borough Council, 01793 445500</p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>Some High Street bays offer short-stay parking. Restrictions vary by bay and can change for markets or events. Check the sign beside your space for days, hours and maximum stay; for a longer visit, check the conditions at Brewery Street. Swindon Borough Council is the highway authority.</p>
       <p class="source-check">Highway authority and contact route; restrictions require on-site signs checked 10 December 2026: <a href="https://www.swindon.gov.uk/info/20031/roads_parking_and_transport">swindon.gov.uk</a>.</p>
   </div>
@@ -280,14 +304,14 @@
     <p class="lede">Use a current charging map or operator app to find sites near Highworth, then check connector type, availability, parking conditions and the total price before travelling.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="ev-charging-at-aldi-lechlade-road" data-dog-friendly="false">
     <div class="venue-head">
-<h3>EV charging at Aldi, Lechlade Road</h3>
+<div class="listing-heading"><h3>EV charging at Aldi, Lechlade Road</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for EV charging at Aldi, Lechlade Road">Dogs: not confirmed</summary><div class="dog-access-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</div></details></div>
 
 
 <span class="pill">Check operator availability</span></div>
     <p class="venue-meta">Aldi, Lechlade Road, Highworth, Swindon SN6 7NS <span class="sep">·</span> <a href="https://wattly.co.uk/en/location/aldi-highworth-highworth-gb">Charger details</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Aldi%2C+Lechlade+Road%2C+Highworth+SN6+7NS">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.</span></p>
+
     <p>A charging directory records a site at Aldi on Lechlade Road. We have not confirmed its current operator, connector types, tariff or live availability from an operator source. Check your charging provider’s app and the on-site signs before relying on it.</p>
     <p class="source-check">Directory-recorded charging location only checked 10 December 2026: <a href="https://wattly.co.uk/en/location/aldi-highworth-highworth-gb">wattly.co.uk</a>. No dated operator confirmation was established.</p>
   </div>
@@ -300,26 +324,26 @@
     <p class="lede">Highworth looks after its own loos — the Town Council stepped in to keep them open when many councils were closing theirs.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="brewery-street-public-toilets" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>Brewery Street public toilets</h3>
+      <div class="listing-heading"><h3>Brewery Street public toilets</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Brewery Street public toilets">Dogs: not confirmed</summary><div class="dog-access-detail">Check with the operator before bringing a pet dog into the toilet facilities.</div></details></div>
       <span class="pill">7am–7pm daily</span>
       <span class="pill gold">20p per use</span>
     </div>
     <p class="venue-meta">Brewery Street, Highworth, Swindon SN6 7AJ <span class="sep">·</span> 01793 762377 <span class="sep">·</span> <a href="https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/">highworthtowncouncil.gov.uk</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Public+Toilets%2C+Brewery+Street%2C+Highworth+SN6+7AJ">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check with the operator before bringing a pet dog into the toilet facilities.</span></p>
+
     <p>The town's public toilets sit in the Brewery Street car park, a minute or two from the High Street. Highworth Town Council took them over from Swindon Borough Council, along with funding to demolish and rebuild what it cheerfully called "an eyesore" — the aim being a new building in keeping with the town's architecture. They're open 7am to 7pm every day, cost 20p per use, and are cleaned daily. A directory listing notes a wheelchair-accessible entrance, but it's worth checking before you travel if step-free access matters to you.</p>
       <p class="source-check">Published facilities and contact route checked 10 December 2026: <a href="https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/">highworthtowncouncil.gov.uk</a>, <a href="https://highworthtowncouncil.gov.uk/our-services/">highworthtowncouncil.gov.uk</a>.</p>
   </div>
 
-  <div class="venue">
+  <div class="venue" data-listing-id="changing-places-toilet-highworth-recreation-centre" data-dog-friendly="false">
     <div class="venue-head">
-      <h3>Changing Places toilet — Highworth Recreation Centre</h3>
+      <div class="listing-heading"><h3>Changing Places toilet — Highworth Recreation Centre</h3><details class="dog-access dog-access--amber"><summary aria-label="Dogs: not confirmed — details for Changing Places toilet — Highworth Recreation Centre">Dogs: not confirmed</summary><div class="dog-access-detail">Check with the operator before bringing a pet dog into the toilet facilities.</div></details></div>
       <span class="pill">Changing Places</span>
       <span class="pill gold">Free parking outside</span>
     </div>
     <p class="venue-meta">Highworth Recreation Centre, The Elms, Highworth, Swindon SN6 7DD <span class="sep">·</span> 01793 762602 <span class="sep">·</span> <a href="https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places">Swindon Changing Places list</a> <span class="sep">·</span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Highworth+Recreation+Centre%2C+The+Elms%2C+Highworth+SN6+7DD">Map</a></p>
-    <p class="dog-status dog-status--unknown"><strong>Dog friendly: Not confirmed</strong><span class="dog-status-detail">Check with the operator before bringing a pet dog into the toilet facilities.</span></p>
+
     <p>Swindon Borough Council lists Highworth Rec as one of the borough's Changing Places sites — fully accessible toilets with space, a hoist and an adult-sized height-adjustable changing bench. Halo Leisure describes the centre's accessible changing room as having a shower, toilet, hoist, adjustable bed and adjustable sink. It's inside the Recreation Centre on The Elms, with free parking and disabled bays right outside. Available during centre opening hours: Mon–Thu 7am–10pm, Fri 7am–8.30pm, Sat–Sun 8am–2.30pm.</p>
       <p class="source-check">Published facilities and contact route checked 10 December 2026: <a href="https://haloleisure.org.uk/centres/highworth-recreation-centre/">haloleisure.org.uk</a>, <a href="https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places">swindon.gov.uk</a>.</p>
   </div>
@@ -428,5 +452,7 @@
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/visit-hours.js?v=20261210-filters" defer></script>
+<script src="../assets/js/visit-filters.js?v=20261210-filters" defer></script>
 </body>
 </html>
