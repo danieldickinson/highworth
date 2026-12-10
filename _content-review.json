@@ -3586,5 +3586,48 @@
     "updated_on": "2026-12-10",
     "location": "Collapsed Sources & credits panel at the bottom of each public page",
     "unknown_dog_badges": "Static labels; shared key explains contacting the venue. Confirmed restrictions remain beside the venue."
+  },
+  "ghost_stories_review": {
+    "page": "town/ghost-stories.html",
+    "checked_on": "2026-12-10",
+    "method": "Original Highworth Historical Society collection read via its working HTTP URLs. Stories are attributed folklore; original witness statements and newspaper editions not independently examined. Historic England used for architectural context. No private-site map or current access promises.",
+    "sources": [
+      {
+        "story": "St Michael’s church",
+        "url": "http://highworthhistoricalsociety.org.uk/2020/01/30/the-ghost-of-st-michaels-and-all-angels-church/",
+        "source_date_note": "January 2020 URL; displayed timestamp 2020-08-27",
+        "scope_and_limits": "The reproduced witness statement dates the sighting to 5 April 1907 and is dated 11 April. The article introduction conflates the two dates. Original Society for Psychical Research papers have not been independently examined."
+      },
+      {
+        "story": "The King & Queen",
+        "url": "http://highworthhistoricalsociety.org.uk/2020/01/30/king-and-queen-public-house/",
+        "source_date_note": "January 2020 URL; displayed timestamp 2020-08-27",
+        "scope_and_limits": "The Society collects differing accounts, including stories dated 1968, 2001 and 2004. Claims about a monastery, executions or connecting tunnels are not established by the building record."
+      },
+      {
+        "story": "Cricklade Road crossing",
+        "url": "http://highworthhistoricalsociety.org.uk/2020/01/30/haunted-level-crossing-of-cricklade-road/",
+        "source_date_note": "January 2020 URL; displayed timestamp 2020-08-27",
+        "scope_and_limits": "The Society explicitly notes missing evidence for the story of a couple killed by a train. Its account of George Hubbard’s death has not been independently checked against an accident report."
+      },
+      {
+        "story": "Pentylands Lane",
+        "url": "http://highworthhistoricalsociety.org.uk/2020/01/30/the-hunchback-ghost-of-pentylands-lane/",
+        "source_date_note": "January 2020 URL; displayed timestamp 2020-08-27",
+        "scope_and_limits": "The Society recounts a newspaper story about sightings in October 1969. The original newspaper edition is not identified here; the sheet prank belongs to a later visit."
+      },
+      {
+        "story": "Home Farm",
+        "url": "http://highworthhistoricalsociety.org.uk/2020/01/30/home-farm-phantom/",
+        "source_date_note": "January 2020 URL; displayed timestamp 2020-09-15",
+        "scope_and_limits": "The Society says the association with Home Farm is unproven. No precise site or present-day private address is identified."
+      },
+      {
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1023354",
+        "source_date_note": "First listed 26 January 1955",
+        "scope_and_limits": "Grade II, mid-seventeenth-century houses with eighteenth-century remodelling; not evidence for a monastery or haunting."
+      }
+    ],
+    "review_when": "When new archival or attributed evidence is supplied; do not refresh source dates merely to look current."
   }
 }

@@ -20,6 +20,7 @@ EXPECTED = {
     "do/walks.html": DOMAIN + "/do/walks.html",
     "do/dog-walks.html": DOMAIN + "/do/dog-walks.html",
     "town/history.html": DOMAIN + "/town/history.html",
+    "town/ghost-stories.html": DOMAIN + "/town/ghost-stories.html",
     "town/railway.html": DOMAIN + "/town/railway.html",
     "town/charities.html": DOMAIN + "/town/charities.html",
     "council/index.html": DOMAIN + "/council/",
