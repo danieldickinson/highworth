@@ -1,0 +1,543 @@
+{
+  "checked_on": "2026-12-10",
+  "discovery_sources": [
+    {
+      "url": "https://dentonsdirectories.com/wp-content/uploads/2026/09/Faringdon-2027-layout-flipbook.pdf",
+      "edition": "2027; file published under September 2026 URL"
+    },
+    {
+      "url": "https://www.highworthlink.co.uk/_files/ugd/a37893_8c6235948d6344939f6be457c9e376a0.pdf",
+      "edition": "December 2026 / January 2027; visually checked cover and all advertisement pages"
+    }
+  ],
+  "method": "Directory discovery followed by official-source checks. Undated pages are not assumed recently updated. Limited fallback entries omit unverified telephone numbers and hours. No calls or site visits.",
+  "additions": [
+    {
+      "page": "visit/eat-and-drink.html",
+      "name": "Safu’s Indian Restaurant (Tap & Tiffin)",
+      "category": "Restaurants",
+      "address": "10 High Street, Highworth SN6 7AG",
+      "description": "Indian and Bangladeshi food, with dine-in and takeaway menus. Book through the restaurant’s website for current menus and availability.",
+      "url": "https://tapandtiffin.co.uk/",
+      "phone": "01793 453192",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://tapandtiffin.co.uk/",
+        "https://www.opentable.co.uk/r/tap-and-tiffin-highworth",
+        "https://www.highworthlink.co.uk/_files/ugd/a37893_8c6235948d6344939f6be457c9e376a0.pdf"
+      ],
+      "source_date_note": "Official restaurant site and its linked booking page checked; also advertised in Highworth Link December 2026 / January 2027. Older directory name Kebria is not listed separately.",
+      "basis": "official",
+      "id": "safu-s-indian-restaurant-tap-tiffin"
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "name": "Highworth Pizzaria",
+      "category": "Takeaways",
+      "address": "9 Swindon Street, Highworth SN6 7AH",
+      "description": "Pizza takeaway offering collection and delivery. Order through its own website, which checks delivery coverage for your postcode.",
+      "url": "https://www.pizzaria.co.uk/",
+      "phone": "01793 766966",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.pizzaria.co.uk/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "highworth-pizzaria",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hours": "Normally opens daily: Sunday–Thursday from 3.30pm; Friday–Saturday from 4pm. Check the ordering site for closing and delivery times."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "name": "Tasty Garden",
+      "category": "Takeaways",
+      "address": "15 Swindon Street, Highworth SN6 7AH",
+      "description": "Chinese takeaway on Swindon Street. Current opening times and telephone details have not been independently confirmed.",
+      "url": "https://www.visithighworth.co.uk/vhl-eatanddrink.html",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://ratings.food.gov.uk/business/253932",
+        "https://www.visithighworth.co.uk/vhl-eatanddrink.html",
+        "https://dentonsdirectories.com/wp-content/uploads/2026/09/Faringdon-2027-layout-flipbook.pdf"
+      ],
+      "source_date_note": "FSA entry (inspection 18 December 2024) and undated Visit Highworth page agree on 15 Swindon Street. Dentons gives a conflicting number; the operator website could not be retrieved. No hours or phone published.",
+      "basis": "corroborated_limited",
+      "id": "tasty-garden",
+      "link_label": "Visitor information"
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "name": "The Shepherd’s Rest at Roves Farm",
+      "category": "Nearby cafes",
+      "address": "Roves Farm, Sevenhampton",
+      "description": "A nearby café seating barn for over-16s, with babes in arms also welcome. Food and drinks are available from the farm shop counter. Dogs can use the Shepherd’s Rest and Ramblers Retreat seating areas, but not the rest of the farm.",
+      "url": "https://rovesfarm.co.uk/visitor-centre/eat-drink/",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://rovesfarm.co.uk/visitor-centre/eat-drink/",
+        "https://rovesfarm.co.uk/visitor-centre/faqs/",
+        "https://www.highworthlink.co.uk/_files/ugd/a37893_8c6235948d6344939f6be457c9e376a0.pdf"
+      ],
+      "source_date_note": "Official food and FAQ pages are undated. Dog access and age restrictions checked; also advertised in Highworth Link December 2026 / January 2027.",
+      "basis": "official",
+      "id": "the-shepherd-s-rest-at-roves-farm",
+      "dog": true,
+      "dog_note": "Dogs are welcome in the Shepherd’s Rest and Ramblers Retreat seating areas only, not elsewhere on the farm."
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "ALDI Highworth",
+      "category": "Food and essentials",
+      "address": "Highworth Industrial Estate, Highworth SN6 7NA",
+      "description": "Supermarket on the northern side of town, with groceries and household essentials.",
+      "url": "https://www.aldi.co.uk/store-finder/l/highworth/unit-35-highworth-industrial-estate/c479",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.aldi.co.uk/store-finder/l/highworth/unit-35-highworth-industrial-estate/c479"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "aldi-highworth",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hours": "Monday–Saturday 8am–9pm; Sunday 10am–4pm. Holiday hours may differ."
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "Londis Highworth",
+      "category": "Food and essentials",
+      "address": "18 High Street, Highworth SN6 7AG",
+      "description": "High Street convenience store selling groceries, drinks and everyday essentials.",
+      "url": "https://www.londis.co.uk/index.php/our-stores/londis-highworth",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.londis.co.uk/index.php/our-stores/londis-highworth"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "londis-highworth",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hours": "Regular hours: daily 7am–10pm. Holiday hours may differ."
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "Highworth Hardware",
+      "category": "Independent shops",
+      "address": "11 High Street, Highworth",
+      "description": "Hardware shop on the High Street, beside the passage to Barton Court. Check with the shop for current stock and opening hours.",
+      "url": "https://www.fairytaleoccasions.co.uk/contact/",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://dentonsdirectories.com/wp-content/uploads/2026/09/Faringdon-2027-layout-flipbook.pdf",
+        "https://www.fairytaleoccasions.co.uk/contact/"
+      ],
+      "source_date_note": "Dentons 2027 edition lists the hardware shop at 11 High Street; neighbouring Fairytale Occasions’ undated directions independently identify the shop. No current operator website, hours or telephone verified.",
+      "basis": "corroborated_limited",
+      "id": "highworth-hardware",
+      "link_label": "Location information"
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "Fairytale Occasions",
+      "category": "Independent shops",
+      "address": "1 Barton Court, 11–12 High Street, Highworth SN6 7AG",
+      "description": "Bridal boutique and alterations service in Barton Court. Visits are by appointment; book before travelling.",
+      "url": "https://www.fairytaleoccasions.co.uk/contact/",
+      "phone": "01793 938153",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.fairytaleoccasions.co.uk/contact/"
+      ],
+      "source_date_note": "Undated official contact and appointment page. Uses current Barton Court address rather than the older 34 High Street directory entry. Appointment-only visits are not treated as general opening hours.",
+      "basis": "official",
+      "id": "fairytale-occasions"
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "Karoliina Saunders Hair Design",
+      "category": "Hair and beauty",
+      "address": "2 Sheep Street, Highworth SN6 7AA",
+      "description": "Hair salon on Sheep Street. Contact the salon to book an appointment.",
+      "url": "https://www.karoliinasaunders.co.uk/contact.html",
+      "phone": "01793 297668",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.karoliinasaunders.co.uk/contact.html"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "karoliina-saunders-hair-design",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hours": "Published salon hours: Monday 11am–6pm; Tuesday and Thursday 9am–8pm; Wednesday 10am–6pm; Friday 9am–5pm. Saturday and Sunday closed. Appointments must be booked separately."
+    },
+    {
+      "page": "visit/shopping.html",
+      "name": "Luna Blush",
+      "category": "Hair and beauty",
+      "address": "Brewery Street, Highworth",
+      "description": "Hair and beauty salon with online appointment booking. The salon currently asks customers to pay outstanding balances in cash.",
+      "url": "https://lunablushsalon.weebly.com/",
+      "phone": "01793 626136",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://lunablushsalon.weebly.com/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "luna-blush"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Home Farm Pharmacy",
+      "category": "Health and wellbeing",
+      "address": "25 Newburgh Place, Highworth SN6 7DN",
+      "description": "Community pharmacy on the Home Farm estate. Use its NHS profile for contact details, services and opening times.",
+      "url": "https://www.nhs.uk/services/pharmacy/home-farm-pharmacy/FKW39",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.nhs.uk/services/pharmacy/home-farm-pharmacy/FKW39"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "home-farm-pharmacy",
+      "link_label": "NHS profile"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Haine & Smith Opticians",
+      "category": "Health and wellbeing",
+      "address": "22 High Street, Highworth SN6 7AG",
+      "description": "Opticians with an online appointment booking service.",
+      "url": "https://www.haineandsmith.co.uk/practice-finder/highworth",
+      "phone": "01793 762204",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.haineandsmith.co.uk/practice-finder/highworth"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "haine-smith-opticians"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Bupa Dental Care Highworth",
+      "category": "Health and wellbeing",
+      "address": "Sheep Street, Highworth",
+      "description": "Dental practice in the town centre. Contact the practice about appointments and whether it is accepting new patients.",
+      "url": "https://www.bupa.co.uk/dental/dental-care/practices/highworth/contact-us",
+      "phone": "01793 762231",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.bupa.co.uk/dental/dental-care/practices/highworth/contact-us",
+        "https://www.cqc.org.uk/location/1-225447743/contact"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "bupa-dental-care-highworth"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Barton Court Therapies",
+      "category": "Health and wellbeing",
+      "address": "4 Barton Court, 11–12 High Street, Highworth SN6 7AG",
+      "description": "A centre with individual counselling practitioners. The website introduces the practitioners and gives their appointment enquiry routes.",
+      "url": "https://www.bartoncourt-therapies.co.uk/",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.bartoncourt-therapies.co.uk/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "barton-court-therapies"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Highworth Travel",
+      "category": "Travel and transport",
+      "address": "27 High Street, Highworth SN6 7AG",
+      "description": "Travel agency arranging holidays, cruises, tours and flights. Contact the Highworth office to discuss a booking.",
+      "url": "https://www.highworthtravel.co.uk/",
+      "phone": "01793 763181",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.highworthtravel.co.uk/"
+      ],
+      "source_date_note": "Undated official site. Also names First Resort International Travel; the older neighbouring directory entry has not been duplicated as a separate shop.",
+      "basis": "official",
+      "id": "highworth-travel"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Veale’s Wheels Transfers",
+      "category": "Travel and transport",
+      "address": "Based in Highworth",
+      "description": "Pre-booked private hire for local journeys, stations, airports and seaports. Ask the operator for availability and a quote.",
+      "url": "https://www.vealeswheelstransfers.com/",
+      "phone": "07400 400316",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.vealeswheelstransfers.com/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "veale-s-wheels-transfers"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Malvern Tyres Highworth",
+      "category": "Motoring and home",
+      "address": "Shrivenham Road, Highworth SN6 7BZ",
+      "description": "Tyre fitting and vehicle maintenance centre. Check the branch page for services and booking options.",
+      "url": "https://www.justtyres.co.uk/stores/swindon",
+      "phone": "01793 764881",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.justtyres.co.uk/stores/swindon"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "malvern-tyres-highworth"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Wiltshire Windows",
+      "category": "Motoring and home",
+      "address": "Blackworth Industrial Estate, Highworth SN6 7NA",
+      "description": "Windows, doors and conservatories. Contact the team to arrange a showroom visit and confirm which location to use.",
+      "url": "https://www.wiltshirewindows.co.uk/contact/",
+      "phone": "01793 727668",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.wiltshirewindows.co.uk/contact/",
+        "https://www.highworthlink.co.uk/_files/ugd/a37893_8c6235948d6344939f6be457c9e376a0.pdf"
+      ],
+      "source_date_note": "Official contact page identifies head office at Unit 15; December 2026 / January 2027 Link advert identifies showroom at Unit 26. Public listing avoids presenting the office as the showroom.",
+      "basis": "official",
+      "id": "wiltshire-windows"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Richard James Estate Agents",
+      "category": "Property and professional services",
+      "address": "1 Swindon Street, Highworth SN6 7AH",
+      "description": "Estate agency with a Highworth branch. Use the branch contact route for property enquiries.",
+      "url": "https://richardjames.uk/our-offices/",
+      "phone": "01793 765292",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://richardjames.uk/our-offices/"
+      ],
+      "source_date_note": "Current official office list uses 1 Swindon Street; older 36 High Street directory entries are not used.",
+      "basis": "official",
+      "id": "richard-james-estate-agents"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Allen & Harris",
+      "category": "Property and professional services",
+      "address": "High Street, Highworth",
+      "description": "Estate agency offering property sales and lettings enquiries through its Highworth branch.",
+      "url": "https://www.allenandharris.co.uk/estate-agents/highworth",
+      "phone": "",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.allenandharris.co.uk/estate-agents/highworth"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "allen-harris"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Samuel Miles",
+      "category": "Property and professional services",
+      "address": "17 High Street, Highworth SN6 7AG",
+      "description": "Estate agency and property management service with a Highworth office.",
+      "url": "https://www.samuelmiles.co.uk/",
+      "phone": "01793 861663",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.samuelmiles.co.uk/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "samuel-miles"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Dandelion Financial",
+      "category": "Property and professional services",
+      "address": "32 High Street, Highworth SN6 7AQ",
+      "description": "Financial planning business with a Highworth office. Contact the firm directly about its services and appointment arrangements.",
+      "url": "https://dandelionfinancial.co.uk/",
+      "phone": "01793 765153",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://dandelionfinancial.co.uk/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "dandelion-financial"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Jackie Kerr Recruitment",
+      "category": "Property and professional services",
+      "address": "8A Sheep Street, Highworth SN6 7AA",
+      "description": "Recruitment agency specialising in engineering and manufacturing roles. Browse vacancies or contact the team through its website.",
+      "url": "https://www.jackiekerrrecruitment.com/",
+      "phone": "01793 762026",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.jackiekerrrecruitment.com/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "jackie-kerr-recruitment"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "The NumberCrunchers",
+      "category": "Property and professional services",
+      "address": "34 High Street, Highworth SN6 7AQ",
+      "description": "Accountancy office offering bookkeeping, payroll, tax and business accounting services.",
+      "url": "https://thenumbercrunchers.cloud/contact-us/highworth/",
+      "phone": "01793 380375",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://thenumbercrunchers.cloud/contact-us/highworth/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "the-numbercrunchers"
+    },
+    {
+      "page": "residents/local-services.html",
+      "name": "Hillier Funeral Service",
+      "category": "Funeral services",
+      "address": "7 Lechlade Road, Highworth SN6 7HF",
+      "description": "Funeral directors with an office and chapels in Highworth. Contact the team to arrange a visit.",
+      "url": "https://www.hillierfuneralservice.co.uk/funeral-homes/highworth/",
+      "phone": "01793 764337",
+      "checked_on": "2026-12-10",
+      "source_urls": [
+        "https://www.hillierfuneralservice.co.uk/funeral-homes/highworth/"
+      ],
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "basis": "official",
+      "id": "hillier-funeral-service"
+    }
+  ],
+  "not_added": [
+    {
+      "names": [
+        "Kebria Tandoori"
+      ],
+      "reason": "Older name at Safu’s current address; do not duplicate."
+    },
+    {
+      "names": [
+        "First Resort International Travel"
+      ],
+      "reason": "Current Highworth Travel website identifies both brands; no separate current shop verified."
+    },
+    {
+      "names": [
+        "Light House Bookshop",
+        "Red Down Farm Shop",
+        "Chloe’s Cafe",
+        "Sweeney’s",
+        "Two’s Company",
+        "Me Time Beauty",
+        "The Pamper Lounge",
+        "Arkwrights Whiskies & Wines",
+        "Fixed Locally",
+        "Highworth Pet Care",
+        "Moonstone Dog Grooming"
+      ],
+      "reason": "Directory candidates retained for direct operator confirmation; no sufficiently clear current operator evidence established during this pass."
+    },
+    {
+      "names": [
+        "Market Square Clinic",
+        "Highworth Physiotherapy",
+        "Highworth Clinic",
+        "Jane Faulkes"
+      ],
+      "reason": "Potential name/location overlap or unresolved current practice details; confirm with operator before publishing healthcare contacts."
+    },
+    {
+      "names": [
+        "Rowlands Energy Solutions",
+        "Dave Head & Son",
+        "DG Home Improvements",
+        "Highworth Paving Services",
+        "Simpsons Cars",
+        "Clarky’s Autos",
+        "SD Automotive Repairs",
+        "CJ Parry",
+        "G & L Evans",
+        "Executive Financial Planning",
+        "Grosvenor Consultancy",
+        "CDA Wiltshire",
+        "Home Plan Design",
+        "SAS Ltd",
+        "Printed Textiles",
+        "Tresco Studios",
+        "Lee Hiom Design",
+        "Barchem Pools",
+        "Highlands Guest House"
+      ],
+      "reason": "Further directory leads not yet corroborated to the publication standard; retained for follow-up, not asserted closed."
+    },
+    {
+      "names": [
+        "Additional pubs"
+      ],
+      "reason": "Compared town pub candidates with existing pub guide; no additional town pub verified."
+    },
+    {
+      "names": [
+        "Regional/national advertisers and industrial suppliers"
+      ],
+      "reason": "Not presented as Highworth consumer-facing premises merely because they advertise in the regional directories."
+    }
+  ]
+}

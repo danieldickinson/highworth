@@ -3420,6 +3420,150 @@
         "badge_colour": "amber",
         "badge_label": "Dogs: not confirmed",
         "dog_filter_match": false
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Safu’s Indian Restaurant (Tap & Tiffin)",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Highworth Pizzaria",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Tasty Garden",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "The Shepherd’s Rest at Roves Farm",
+        "checked_on": "2026-12-10",
+        "status": "limited",
+        "label": "Selected areas",
+        "detail": "Dogs are welcome in the Shepherd’s Rest and Ramblers Retreat seating areas only, not elsewhere on the farm.",
+        "source_urls": [
+          "https://rovesfarm.co.uk/visitor-centre/eat-drink/",
+          "https://rovesfarm.co.uk/visitor-centre/faqs/",
+          "https://www.highworthlink.co.uk/_files/ugd/a37893_8c6235948d6344939f6be457c9e376a0.pdf"
+        ],
+        "source_date_note": "Official food and FAQ pages are undated. Dog access and age restrictions checked; also advertised in Highworth Link December 2026 / January 2027.",
+        "verification": "Official policy",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: selected areas",
+        "dog_filter_match": true
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "ALDI Highworth",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Londis Highworth",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Hardware",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Fairytale Occasions",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Karoliina Saunders Hair Design",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Luna Blush",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "No explicit current operator dog policy established.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Direct enquiry needed",
+        "badge_colour": "amber",
+        "badge_label": "Dogs: not confirmed",
+        "dog_filter_match": false
       }
     ]
   },
@@ -3430,5 +3574,17 @@
     "weekends": "Regular opening on Saturday or Sunday, not necessarily both.",
     "dog_matching": "Only confirmed welcome/designated areas. Exclude unknown and Buscot Park main-ground restriction.",
     "expiry": "Opening schedules stop matching after review_due; renew only following an actual source check."
+  },
+  "directory_expansion": {
+    "checked_on": "2026-12-10",
+    "evidence_file": "_directory-review.json",
+    "new_listings": 25,
+    "public_pages": 19,
+    "unconfirmed_candidates": "Retained in the directory review file; not published as current businesses."
+  },
+  "source_display": {
+    "updated_on": "2026-12-10",
+    "location": "Collapsed Sources & credits panel at the bottom of each public page",
+    "unknown_dog_badges": "Static labels; shared key explains contacting the venue. Confirmed restrictions remain beside the venue."
   }
 }

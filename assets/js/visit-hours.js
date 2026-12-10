@@ -504,6 +504,112 @@
           "open": null
         }
       ]
+    },
+    "highworth-pizzaria": {
+      "name": "Highworth Pizzaria",
+      "weekly_open_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "summary": "Normally opens daily: Sunday–Thursday from 3.30pm; Friday–Saturday from 4pm. Check the ordering site for closing and delivery times.",
+      "source_urls": [
+        "https://www.pizzaria.co.uk/"
+      ],
+      "checked_on": "2026-12-10",
+      "review_due": "2027-01-10",
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "exceptions": {},
+      "exceptions_ranges": [
+        {
+          "from": "2026-12-24",
+          "to": "2027-01-02",
+          "open": null
+        }
+      ]
+    },
+    "aldi-highworth": {
+      "name": "ALDI Highworth",
+      "weekly_open_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "summary": "Monday–Saturday 8am–9pm; Sunday 10am–4pm. Holiday hours may differ.",
+      "source_urls": [
+        "https://www.aldi.co.uk/store-finder/l/highworth/unit-35-highworth-industrial-estate/c479"
+      ],
+      "checked_on": "2026-12-10",
+      "review_due": "2027-01-10",
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "exceptions": {},
+      "exceptions_ranges": [
+        {
+          "from": "2026-12-24",
+          "to": "2027-01-02",
+          "open": null
+        }
+      ]
+    },
+    "londis-highworth": {
+      "name": "Londis Highworth",
+      "weekly_open_days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "summary": "Regular hours: daily 7am–10pm. Holiday hours may differ.",
+      "source_urls": [
+        "https://www.londis.co.uk/index.php/our-stores/londis-highworth"
+      ],
+      "checked_on": "2026-12-10",
+      "review_due": "2027-01-10",
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "exceptions": {},
+      "exceptions_ranges": [
+        {
+          "from": "2026-12-24",
+          "to": "2027-01-02",
+          "open": null
+        }
+      ]
+    },
+    "karoliina-saunders-hair-design": {
+      "name": "Karoliina Saunders Hair Design",
+      "weekly_open_days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "summary": "Published salon hours: Monday 11am–6pm; Tuesday and Thursday 9am–8pm; Wednesday 10am–6pm; Friday 9am–5pm. Saturday and Sunday closed. Appointments must be booked separately.",
+      "source_urls": [
+        "https://www.karoliinasaunders.co.uk/contact.html"
+      ],
+      "checked_on": "2026-12-10",
+      "review_due": "2027-01-10",
+      "source_date_note": "Official page has no clear publication or update date; checked_on is the retrieval date.",
+      "exceptions": {},
+      "exceptions_ranges": [
+        {
+          "from": "2026-12-24",
+          "to": "2027-01-02",
+          "open": null
+        }
+      ]
     }
   }
 });

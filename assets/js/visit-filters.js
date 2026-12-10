@@ -48,18 +48,28 @@
       hiddenByFilter.forEach(function (el) { el.hidden = false; el.removeAttribute('data-visit-hidden'); });
       hiddenByFilter.clear();
     }
-    // Native disclosure keeps sources accessible by keyboard and touch without a permanent box.
+    // Keep practical hours beside each venue and their evidence in the page credits.
+    var sourcePanel = main.querySelector('details.sources');
+    var sourceList;
+    if (sourcePanel) {
+      var sourceHeading = doc.createElement('h3'); sourceHeading.textContent = 'Opening information';
+      sourceList = doc.createElement('ul'); sourceList.className = 'opening-source-notes';
+      sourcePanel.appendChild(sourceHeading); sourcePanel.appendChild(sourceList);
+    }
     listings.forEach(function (el) {
       var record = records[el.dataset.listingId];
       if (!record) return;
       var details = doc.createElement('details');
       details.className = 'opening-details';
       var summary = doc.createElement('summary'); summary.textContent = 'Published opening hours';
-      var p = doc.createElement('p'); p.textContent = record.summary + ' Checked ' + record.checked_on + '. ';
+      var p = doc.createElement('p'); p.textContent = record.summary;
+      var evidence = doc.createElement('li');
+      evidence.textContent = record.name + ' — checked ' + record.checked_on + '. ' + (record.source_date_note || '') + ' ';
       record.source_urls.forEach(function (url, index) {
-        if (index) p.appendChild(doc.createTextNode(' · '));
-        var a = doc.createElement('a'); a.href = url; a.textContent = index ? 'Holiday hours' : 'Official opening information'; p.appendChild(a);
+        if (index) evidence.appendChild(doc.createTextNode(' · '));
+        var a = doc.createElement('a'); a.href = url; a.textContent = index ? 'Additional opening source' : 'Official opening information'; evidence.appendChild(a);
       });
+      if (sourceList) sourceList.appendChild(evidence);
       details.appendChild(summary); details.appendChild(p);
       var target = el.querySelector('.card-body') || el;
       var before = target.querySelector('.source-check, .card-link');
@@ -76,7 +86,7 @@
         else hide(el);
       });
       if (active) Array.from(main.children).forEach(function (child) {
-        if (!child.classList.contains('visit-tools') && !child.classList.contains('review-note') && !child.querySelector('[data-listing-id]')) hide(child);
+        if (!child.classList.contains('visit-tools') && !child.classList.contains('review-note') && !child.classList.contains('sources') && !child.querySelector('[data-listing-id]')) hide(child);
       });
       if (active) sections.forEach(function (section) {
         var found = Array.from(section.querySelectorAll('[data-listing-id]')).some(function (el) { return !el.hidden; });

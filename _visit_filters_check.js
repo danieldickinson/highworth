@@ -36,10 +36,13 @@ for (const file of fs.readdirSync('visit').filter(x=>x.endsWith('.html'))) {
  const source = fs.readFileSync('visit/'+file,'utf8');
  assert(source.includes('class="visit-filters" hidden'), 'progressive enhancement');
  assert(!source.includes('class="dog-status '), 'old boxes removed');
+ assert(!/<summary[^>]*>Dogs: not confirmed<\/summary>/.test(source), 'unknown dog badges do not expand');
+ assert(!source.includes('class="source-check"'), 'listing evidence moved to credits');
+ assert.equal((source.match(/<details class="sources"/g)||[]).length,1, 'one source panel');
  const listingCount = (source.match(/data-listing-id=/g)||[]).length;
- assert.equal((source.match(/<details class="dog-access /g)||[]).length,listingCount);
+ assert.equal((source.match(/<(?:details|span) class="dog-access /g)||[]).length,listingCount);
  count+=listingCount;friendly+=(source.match(/data-dog-friendly="true"/g)||[]).length;
  red+=(source.match(/dog-access--red/g)||[]).length;
 }
-assert.equal(count,53);assert.equal(friendly,4);assert.equal(red,1);
-console.log('PASS: UK dates, opening exceptions, stale/unknown hours, weekend semantics, combined filters and 53 badge records.');
+assert.equal(count,63);assert.equal(friendly,5);assert.equal(red,1);
+console.log('PASS: UK dates, opening exceptions, stale/unknown hours, weekend semantics, combined filters and 63 badge records.');

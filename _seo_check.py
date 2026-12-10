@@ -24,6 +24,7 @@ EXPECTED = {
     "town/charities.html": DOMAIN + "/town/charities.html",
     "council/index.html": DOMAIN + "/council/",
     "residents/broadband-and-mobile.html": DOMAIN + "/residents/broadband-and-mobile.html",
+    "residents/local-services.html": DOMAIN + "/residents/local-services.html",
     "residents/online-safety.html": DOMAIN + "/residents/online-safety.html",
     "residents/defibrillators.html": DOMAIN + "/residents/defibrillators.html",
 }
