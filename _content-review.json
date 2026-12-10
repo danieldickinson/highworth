@@ -1,7 +1,5 @@
 {
-  "reviewed_on": "2026-10-31",
   "contact": "info@discoverhighworth.com",
-  "method": "Published-source desk review. No venue calls or physical access survey. Review dates do not certify every listing.",
   "cadence": {
     "hours_prices_closures": "monthly",
     "events": "before promotion and each season",
@@ -16,438 +14,2651 @@
     "sitemap_urls": 17,
     "next_review_window": "2026-11-14 to 2026-11-28"
   },
+  "reviewed_on": "2026-12-10",
+  "method": "Official-source-first desk review of all 18 public pages. No venue calls, physical survey or real-time availability checks. A retrieval date does not imply the source was recently updated.",
+  "source_policy": {
+    "primary": "Organisation website for its contacts, services and hours; competent public body for its services and rules.",
+    "fallback": "Compare at least two independent sources, checking publication/update dates and conflicts. Syndicated copies count as one source.",
+    "uncertain": "Omit unsupported precision or explicitly label the listing limited/unconfirmed. Inaccessible pages do not establish closure.",
+    "dates": "Store checked_on separately from source_date_note; keep original map and historical event dates."
+  },
+  "previous_review": {
+    "reviewed_on": "2026-10-31",
+    "contact": "info@discoverhighworth.com",
+    "method": "Published-source desk review. No venue calls or physical access survey. Review dates do not certify every listing.",
+    "cadence": {
+      "hours_prices_closures": "monthly",
+      "events": "before promotion and each season",
+      "civic_connectivity": "quarterly",
+      "history": "when new evidence emerges",
+      "defibrillators": "monthly, and immediately when an access change or updated resuscitation guidance is reported"
+    },
+    "indexing_baseline": {
+      "report_date": "2026-10-23",
+      "indexed": 3,
+      "discovered_not_indexed": 14,
+      "sitemap_urls": 17,
+      "next_review_window": "2026-11-14 to 2026-11-28"
+    },
+    "pages": [
+      {
+        "page": "index.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Council market history",
+            "url": "https://highworthtowncouncil.gov.uk/saturday-market/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "The main visitor links are present in static HTML. Clarify who runs the independent guide: “From the Town Council” can imply official authorship. Market history should distinguish the 1206 charter from the revived Saturday market. Fix the shared council postcode and provide a real site corrections contact."
+      },
+      {
+        "page": "visit/attractions.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Visitor Centre",
+            "url": "http://visithighworth.co.uk/vhl-touristinfo.html"
+          },
+          {
+            "name": "Buscot opening dates",
+            "url": "https://buscot-park.com/visitor-info/opening-times-and-entry-prices"
+          },
+          {
+            "name": "STEAM",
+            "url": "https://www.steam-museum.org.uk/visit/opening-times/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Visitor Centre opening hours and £5 guided tour price match its published information; STEAM hours also match. Buscot Park’s published April–September season has ended as of this audit: make seasonal availability prominent and link to the next season. Recheck transport routes 76/77 and seasonal café times. The sources checked do not establish current physical accessibility of every attraction."
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Bloomfields",
+            "url": "https://www.bloomfieldsfinefood.co.uk/contact"
+          },
+          {
+            "name": "Weigh It Up",
+            "url": "https://weighituphighworth.co.uk/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Bloomfields address, telephone and hours match its own contact page; Ciao Eatalia, Spice Kitchen and Highworth Kebab contact details match their sites. Weigh It Up showing “Open today 09–17” does not verify the guide’s “daily” schedule. Remove or date rankings and staff names; replace broad allergen assurances with advice to discuss needs with the venue. Old Bakery, Dolphin, Sammy’s and other directory-only details need direct checks. Route site corrections to the editor, not the council."
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "The Highworth",
+            "url": "https://www.thehighworth.com/"
+          },
+          {
+            "name": "Saracens Head",
+            "url": "https://saracenshead.co.uk/restaurant"
+          },
+          {
+            "name": "Freke Arms",
+            "url": "https://www.frekearms.co.uk/"
+          },
+          {
+            "name": "Arkells Freke facilities",
+            "url": "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities"
+          },
+          {
+            "name": "Red Lion",
+            "url": "https://www.theredlioncastleeaton.co.uk/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "The Highworth now publishes seven-day opening from 9am, conflicting with “closed Monday/Tuesday”. Saracens Head has day-specific hours, including weekend breakfast and an earlier Sunday close; “daily 11–23” is inaccurate. Freke Arms reopened but has a current short closure, with an advertised return on the evening of 20 November 2026; the local draft already captures this and is not yet published. Red Lion’s closed Monday/Tuesday pattern matches. Directly recheck pub food times, regular beers, dog areas, child restrictions and historic awards before retaining them as current."
+      },
+      {
+        "page": "visit/shopping.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Andrews",
+            "url": "https://andrewsqualitymeatsltd.co.uk/contact-us"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Andrews Quality Meats address, telephone and Tuesday–Saturday opening pattern match its contact page; Bloomfields and the florist’s core details also match. Dillons’ cited directory page returns 404 and a Healthera pharmacy source returns 410. Replace those references and verify pharmacy/barber hours with operators. Failed or blocked pages do not establish business closure."
+      },
+      {
+        "page": "visit/market.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Saturday market",
+            "url": "https://highworthtowncouncil.gov.uk/saturday-market/"
+          },
+          {
+            "name": "Council Christmas page",
+            "url": "https://highworthtowncouncil.gov.uk/events/christmas/"
+          },
+          {
+            "name": "Google event requirements",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "The council confirms Saturday 8am–2pm and the 1981 revival. The Christmas description is explicitly a 2024 example, not a verified 2026 programme. Obtain a dated 2026 event listing before adding dates or promising attractions; the council Christmas page also still describes 2024. Avoid promising councillors are always available throughout every market without current confirmation. Event JSON-LD lacks startDate; Search Console confirms one invalid event item. Use accurate dated event occurrences or remove inappropriate Event markup, rather than inventing a date."
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Council services",
+            "url": "https://highworthtowncouncil.gov.uk/our-services/"
+          },
+          {
+            "name": "Halo centre",
+            "url": "https://haloleisure.org.uk/centres/highworth-recreation-centre/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Council toilet hours/charge and Halo’s free parking/accessibility information match published sources. On-street restrictions need current signs or authoritative parking orders; do not generalise unrestricted Sunday parking to every location. “Only one” EV charging site and the quoted 55p/kWh tariff need operator-level verification and a checked date. They are not confirmed current by this audit."
+      },
+      {
+        "page": "do/things-to-do.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Choral membership",
+            "url": "https://www.highworthchoral.co.uk/rehearsals"
+          },
+          {
+            "name": "Camera Club",
+            "url": "https://www.highworthcameraclub.com/"
+          },
+          {
+            "name": "Silver Band",
+            "url": "https://www.highworthsilverband.org/"
+          },
+          {
+            "name": "Library",
+            "url": "https://www.swindon.gov.uk/directory_record/17874/highworth_library"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Highworth Choral Society’s published annual subscription is £130, not £120. Its Monday rehearsal time, Camera Club’s second-Tuesday meeting, Silver Band’s rehearsal pattern and the library hours match checked sources. Artist session charges, other club schedules and cadet contact information need direct confirmation. The RAF cadet domain did not resolve; Historical Society HTTPS and the www Community Centre host had certificate failures during the checks."
+      },
+      {
+        "page": "do/sport-and-recreation.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Halo",
+            "url": "https://haloleisure.org.uk/centres/highworth-recreation-centre/"
+          },
+          {
+            "name": "Tennis club",
+            "url": "https://www.highworthtennis.com/"
+          },
+          {
+            "name": "FA league",
+            "url": "https://fulltime.thefa.com/index.html?league=646734134"
+          },
+          {
+            "name": "Wrag Barn history",
+            "url": "https://www.wragbarn.com/our-story/"
+          },
+          {
+            "name": "Old golf course",
+            "url": "https://highworthtowncouncil.gov.uk/old-golf-course/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Halo currently describes gymnastics for ages 4–6, not 4–8. Centre hours, 25m/four-lane pool and free parking match. Tennis five courts, £6 starting court hire and Wednesday/Friday social sessions match. The FA confirms Highworth Town in the Hellenic Premier Division. Wrag Barn’s own history says founded in 1990, conflicting with the guide’s 1989 opening claim; resolve the distinction or use its wording. Update the range description to its current Trackman facility. Membership prices, martial arts schedules, old golf-course decisions and play-park project status need dated checks; a 2025 source already describes Northview work completed in 2024."
+      },
+      {
+        "page": "do/walks.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Father Thames location",
+            "url": "https://www.visitthames.co.uk/ideas-inspiration/blog/post/father-thames-at-st-johns-lock-a-resting-place-for-a-rivers-spirit/"
+          },
+          {
+            "name": "Visitor Centre",
+            "url": "http://visithighworth.co.uk/vhl-touristinfo.html"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Father Thames is at St John’s Lock, not Buscot Lock. “Height above the Vale: 133m” should say elevation above sea level. Qualify blanket pushchair-friendly claims by route and surface. Visitor Centre tour information matches. Distances, rights of way, gates, seasonal mud and accessible routes require map/route evidence and ideally a walked check; this was a desk audit."
+      },
+      {
+        "page": "do/dog-walks.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Eastcott notice",
+            "url": "https://www.eastcottvets.co.uk/vets-near-highworth"
+          },
+          {
+            "name": "Archway",
+            "url": "https://www.archwayvets.co.uk/contact-us"
+          },
+          {
+            "name": "Freke",
+            "url": "https://www.frekearms.co.uk/"
+          },
+          {
+            "name": "Countryside Code",
+            "url": "https://www.gov.uk/government/publications/the-countryside-code"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Synchronise the Freke Arms note with the pub guide. Eastcott’s Highworth-area page currently says its Cricklade Road branch is temporarily closed; do not present it as an operating local clinic. Edison Park emergency contact is supported. Archway’s published Highworth days match. Replace the inactive Pentylands source and avoid unqualified legal claims about livestock incidents; use the current borough dog-control order and Countryside Code. Check the actual route, livestock and seasonal conditions before recommending off-lead access.",
+        "dog_bin_map_review": {
+          "checked": "2026-10-31",
+          "source_published": "2021-03-28",
+          "source": "https://www.google.com/maps/d/viewer?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT",
+          "council_source": "https://highworthtowncouncil.gov.uk/our-services/",
+          "source_export": "https://www.google.com/maps/d/kml?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT&forcekml=1",
+          "source_markers": 38,
+          "note": "Only Refuse-layer Dogbin point records shown; bag dispensers omitted. Retain nearby pairs, which may be separate bins or duplicate source entries. No physical survey or confirmation of current availability. Re-export when council map changes; compare markers and update the visible checked date only after review.",
+          "what3words": {
+            "added": "2026-11-01",
+            "method": "Coordinate URL links use the existing council-exported pin coordinates; tested in the official what3words map. Links are labelled as recorded pins, not surveyed bin positions.",
+            "test_coordinate": [
+              51.6414396,
+              -1.7146315
+            ],
+            "test_result": "hiker.typist.basics"
+          }
+        }
+      },
+      {
+        "page": "town/history.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Historical Society",
+            "url": "http://highworthhistoricalsociety.org.uk/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "No current opening-status issue identified in the historic narrative. Distinguish archaeological evidence and local tradition from certainty: continuous occupation and the cannonball story need careful attribution. Verify the exact 2021 population against the intended ONS geography before keeping the precise figure; a rounded council figure alone does not disprove it. Some Historical Society HTTPS source links fail certificate verification; the HTTP history source remains available."
+      },
+      {
+        "page": "town/railway.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Railway history",
+            "url": "http://highworthhistoricalsociety.org.uk/highworth-light-railway/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Historical dates broadly align with the cited railway history. The present-day walkability of surviving sections is a separate claim: do not imply the entire former trackbed is a public route. Add mapped public rights of way and specific accessible segments. Refresh failing Historical Society HTTPS source links without asserting that the organisation has closed."
+      },
+      {
+        "page": "town/charities.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Rotary programme",
+            "url": "https://rotary-ribi.org/clubs/homepage.php?ClubID=616"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Rotary’s own page conflicts internally: its prominent schedule says 18:15 on specified Mondays, while an older paragraph says 18:30. Link to its current programme/contact until resolved. Larder address/telephone are supported, but the Tuesday-session evidence is old; confirm current distribution arrangements. Forget Me Knots meeting details and Lions information need a current organiser check. Youth Swindon & Wiltshire charity identity and Community Church core contact/service details are supported by checked sources."
+      },
+      {
+        "page": "council/index.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Mayor",
+            "url": "https://highworthtowncouncil.gov.uk/mayor/"
+          },
+          {
+            "name": "2026 parish election notice",
+            "url": "https://www.swindon.gov.uk/download/downloads/id/12022/notice_of_election_-_parishes_2026.pdf"
+          },
+          {
+            "name": "3G pitch",
+            "url": "https://highworthtowncouncil.gov.uk/3g-pitch/"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "The guide’s “last election: 4 May 2023” is stale: the official 2026 parish election notice includes Highworth’s 15 seats for 7 May 2026. Check the result before describing the elected composition. Julie Murphy as 2026/27 mayor matches the council. The correct office address is 3 Gilberts Lane, SN6 7FB; shared site footers use SN6 7AJ. Recheck the £735,873 precept against the adopted 2026/27 papers, and date project updates: an expected early-2026 build date is not evidence that the 3G pitch is completed."
+      },
+      {
+        "page": "residents/broadband-and-mobile.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Openreach national stop-sell",
+            "url": "https://www.openreach.com/news-and-opinion/2023/openreach-change-telephone-network"
+          },
+          {
+            "name": "Check your address",
+            "url": "https://www.openreach.com/fibre-checker"
+          },
+          {
+            "name": "Ofcom social tariffs",
+            "url": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs"
+          },
+          {
+            "name": "Relay UK emergency access",
+            "url": "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "September 2023 national copper telephone stop-sell does not prove Highworth has 75% FTTP coverage. Distinguish national PSTN migration from exchange-specific fibre stop-sell; use address-level availability checks. Ofcom says social tariffs can have a small setup fee, contradicting “no setup fees”. Do not promise Project Gigabit will eventually serve every property. The Vodafone/Three merger does not establish identical coverage/features for every listed budget brand. Emergency SMS is intended for deaf, hard-of-hearing or speech-impaired users; remove its promotion as a general weak-signal workaround."
+      },
+      {
+        "page": "residents/online-safety.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Royal Mail scam guidance",
+            "url": "https://www.royalmail.com/help/scam-protection"
+          },
+          {
+            "name": "Genuine HMRC contacts",
+            "url": "https://www.gov.uk/government/collections/check-a-list-of-genuine-hmrc-contacts"
+          },
+          {
+            "name": "HMRC debt collection",
+            "url": "https://www.gov.uk/guidance/what-will-happen-if-you-do-not-pay-your-tax-bill"
+          },
+          {
+            "name": "NCSC Cyber Aware",
+            "url": "https://www.ncsc.gov.uk/cyberaware/home"
+          }
+        ],
+        "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
+        "audit_findings_before_changes": "Remove absolute claims: real couriers can send customs-charge texts (Royal Mail documents this), and genuine HMRC debt-related calls exist. Advise independent verification through known official channels. Two-factor authentication reduces risk but cannot guarantee an attacker cannot get in. Do not promise every report results in a takedown or imply all public Wi-Fi traffic is unencrypted. Keep practical reporting routes, but accurately scope 159 to participating banks and distinguish dialling it from trusting displayed caller ID."
+      },
+      {
+        "page": "residents/defibrillators.html",
+        "reviewed_on": "2026-10-31",
+        "sources": [
+          {
+            "name": "Council defibrillator page",
+            "url": "https://highworthtowncouncil.gov.uk/defibrillators/"
+          },
+          {
+            "name": "Council map dated 23 July 2026",
+            "url": "https://highworthtowncouncil.gov.uk/wp-content/uploads/2026/07/Defib-Map-23.07.2026.png"
+          },
+          {
+            "name": "RCUK public CPR",
+            "url": "https://www.resus.org.uk/cpr"
+          },
+          {
+            "name": "RCUK adult BLS 2025",
+            "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+          },
+          {
+            "name": "BHF AED guide",
+            "url": "https://www.bhf.org.uk/how-you-can-help/how-to-save-a-life/defibrillators-what-they-are-and-how-to-use-them"
+          },
+          {
+            "name": "RCUK cabinets and The Circuit",
+            "url": "https://www.resus.org.uk/about-us/news-and-events/consensus-statement-aed-cabinets"
+          }
+        ],
+        "note": "Location names and access categories transcribed from the council map; external map displayed with attribution and source link. No physical inspection, live availability or precise cabinet access claim. Adult CPR explicitly scoped; emergency instructions prioritize 999 and dispatcher guidance.",
+        "interactive_map_review": {
+          "checked": "2026-11-01",
+          "method": "Interactive Leaflet image overlay using pixel centres visually read from the unchanged 668x939 council map; no latitude/longitude is inferred. 19 markers, including the separate Sevenhampton inset.",
+          "what3words": "Pending council-supplied cabinet addresses. On 1 November 2026 the site owner confirmed the council holds these and will provide them; resume when the owner supplies the information. See _roadmap.txt. Do not derive 3 m squares from the image.",
+          "source": "https://highworthtowncouncil.gov.uk/defibrillators/"
+        }
+      }
+    ],
+    "priority_listing_checks": [
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "Freke Arms",
+        "checked": "2026-10-31",
+        "next_check": "2026-11-20",
+        "status": "Advertised reopening in evening; confirm actual return before removing closure notice",
+        "source": "https://www.frekearms.co.uk/"
+      },
+      {
+        "page": "do/dog-walks.html",
+        "listing": "Eastcott Cricklade Road",
+        "checked": "2026-10-31",
+        "status": "Temporary closure published; confirm reopening",
+        "source": "https://www.eastcottvets.co.uk/vets-near-highworth"
+      },
+      {
+        "page": "town/charities.html",
+        "listing": "Rotary",
+        "status": "Conflicting meeting times removed; ask organiser for current programme",
+        "source": "https://rotary-ribi.org/clubs/homepage.php?ClubID=616"
+      },
+      {
+        "page": "town/charities.html",
+        "listing": "Community Larder",
+        "status": "Old Tuesday session claim removed; confirm current collection arrangements",
+        "source": "https://www.facebook.com/highworthcommunitylarder"
+      },
+      {
+        "page": "visit/market.html",
+        "listing": "Christmas event",
+        "status": "2026 programme not verified; do not reuse 2024 dates",
+        "source": "https://highworthtowncouncil.gov.uk/whats-happening/"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Buscot Park",
+        "status": "2026 season ended; check next published season before updating dates",
+        "source": "https://buscot-park.com/visitor-info/opening-times-and-entry-prices"
+      },
+      {
+        "page": "residents/defibrillators.html",
+        "listing": "Council AED map and access categories",
+        "checked": "2026-10-31",
+        "next_check": "2026-11-30",
+        "status": "Check council map for updates; confirm any reported access changes with device guardian before publishing. Recheck RCUK guidance when revised.",
+        "source": "https://highworthtowncouncil.gov.uk/defibrillators/"
+      },
+      {
+        "page": "do/dog-walks.html",
+        "listing": "Dog-bin map",
+        "checked": "2026-10-31",
+        "next_check": "2026-11-30",
+        "status": "Check council parish map for changes; source published March 2021, per-bin inspection dates unknown. Verify reported removals with council before editing coordinates.",
+        "source": "https://www.google.com/maps/d/viewer?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT"
+      }
+    ]
+  },
   "pages": [
     {
       "page": "index.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Council market history",
-          "url": "https://highworthtowncouncil.gov.uk/saturday-market/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Independent guide, source policy, town overview and navigation",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://visithighworth.co.uk/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "The main visitor links are present in static HTML. Clarify who runs the independent guide: “From the Town Council” can imply official authorship. Market history should distinguish the 1206 charter from the revived Saturday market. Fix the shared council postcode and provide a real site corrections contact."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "visit/attractions.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Visitor Centre",
-          "url": "http://visithighworth.co.uk/vhl-touristinfo.html"
-        },
-        {
-          "name": "Buscot opening dates",
-          "url": "https://buscot-park.com/visitor-info/opening-times-and-entry-prices"
-        },
-        {
-          "name": "STEAM",
-          "url": "https://www.steam-museum.org.uk/visit/opening-times/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Heritage, visitor opening, seasonal closures and access guidance",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/",
+        "http://visithighworth.co.uk/vhl-touristinfo.html",
+        "https://buscot-park.com/visitor-info/opening-times-and-entry-prices",
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/whats-happening/neighbourhood-town-trail-app/",
+        "https://visithighworth.co.uk/",
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm",
+        "https://www.nationaltrust.org.uk/visit/oxfordshire-buckinghamshire-berkshire/buscot-and-coleshill-estates",
+        "https://www.steam-museum.org.uk/visit/opening-times/",
+        "https://www.stmichaelshighworth.co.uk/",
+        "https://www.swindon.gov.uk/info/20077/parks_and_open_spaces/488/stanton_park",
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Visitor Centre opening hours and £5 guided tour price match its published information; STEAM hours also match. Buscot Park’s published April–September season has ended as of this audit: make seasonal availability prominent and link to the next season. Recheck transport routes 76/77 and seasonal café times. The sources checked do not establish current physical accessibility of every attraction."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "visit/eat-and-drink.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Bloomfields",
-          "url": "https://www.bloomfieldsfinefood.co.uk/contact"
-        },
-        {
-          "name": "Weigh It Up",
-          "url": "https://weighituphighworth.co.uk/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Restaurant and takeaway identity, contact and hours; dated directory fallbacks",
+      "source_urls": [
+        "https://ciaoeatalia-highworth.co.uk",
+        "https://dentonsdirectories.com/wp-content/uploads/2024/10/Faringdon-2025-layout.pdf",
+        "https://dentonsdirectories.com/wp-content/uploads/2025/10/Faringdon-2026-layout.pdf",
+        "https://highworth.cylex-uk.co.uk/company/new-sammy-s-chinese-takeaway-14514487.html",
+        "https://ratings.food.gov.uk/business/252865/dolphin-fish-bar-swindon/online-ratings",
+        "https://saracenshead.co.uk/restaurant",
+        "https://smartsfishbarhighworth.com",
+        "https://weighituphighworth.co.uk/",
+        "https://www.bloomfieldsfinefood.co.uk/contact",
+        "https://www.highworthkebab.co.uk/contact",
+        "https://www.spicekitchen-highworth.co.uk",
+        "https://www.spicekitchen-highworth.co.uk/highworth/",
+        "https://www.tripadvisor.co.uk/Restaurant_Review-g1047005-d12947496-Reviews-Sammys_Chinese_Take_Away-Highworth_Wiltshire_England.html",
+        "https://www.visithighworth.co.uk/vhl-eatanddrink.html",
+        "https://www.yell.com/biz/dolphin-fish-bar-swindon-5936745/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Bloomfields address, telephone and hours match its own contact page; Ciao Eatalia, Spice Kitchen and Highworth Kebab contact details match their sites. Weigh It Up showing “Open today 09–17” does not verify the guide’s “daily” schedule. Remove or date rankings and staff names; replace broad allergen assurances with advice to discuss needs with the venue. Old Bakery, Dolphin, Sammy’s and other directory-only details need direct checks. Route site corrections to the editor, not the council."
-    },
-    {
-      "page": "visit/pub-guide.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "The Highworth",
-          "url": "https://www.thehighworth.com/"
-        },
-        {
-          "name": "Saracens Head",
-          "url": "https://saracenshead.co.uk/restaurant"
-        },
-        {
-          "name": "Freke Arms",
-          "url": "https://www.frekearms.co.uk/"
-        },
-        {
-          "name": "Arkells Freke facilities",
-          "url": "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities"
-        },
-        {
-          "name": "Red Lion",
-          "url": "https://www.theredlioncastleeaton.co.uk/"
-        }
-      ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "The Highworth now publishes seven-day opening from 9am, conflicting with “closed Monday/Tuesday”. Saracens Head has day-specific hours, including weekend breakfast and an earlier Sunday close; “daily 11–23” is inaccurate. Freke Arms reopened but has a current short closure, with an advertised return on the evening of 20 November 2026; the local draft already captures this and is not yet published. Red Lion’s closed Monday/Tuesday pattern matches. Directly recheck pub food times, regular beers, dog areas, child restrictions and historic awards before retaining them as current."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "visit/shopping.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Andrews",
-          "url": "https://andrewsqualitymeatsltd.co.uk/contact-us"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Shop contacts and normal hours; unverified directory claims removed or qualified",
+      "source_urls": [
+        "http://visithighworth.co.uk/vhl-touristinfo.html",
+        "https://andrewsqualitymeatsltd.co.uk/contact-us",
+        "https://hamcparland.co.uk/highworth-pharmacy",
+        "https://ratings.food.gov.uk/business/252852/the-coop-swindon",
+        "https://www.fresha.com/lvp/headlines-hair-beauty-high-street-highworth-a2B6E2",
+        "https://www.fresha.com/lvp/the-directors-cut-barbers-high-street-highworth-30gMe4",
+        "https://www.highworthemporium.co.uk/",
+        "https://www.highworthflowers.co.uk/",
+        "https://www.highworthturkishbarbers.com/",
+        "https://www.midcounties.coop/globalassets/fm-store-list.pdf",
+        "https://www.nhs.uk/services/pharmacy/highworth-pharmacy/FM750",
+        "https://www.postoffice.co.uk/branch-finder/4595483/highworth",
+        "https://www.swindon.gov.uk/download/downloads/id/5236/conservation_area_appraisal_-_highworth.pdf",
+        "https://www.tesco.com/store-locator/swindon",
+        "https://www.yell.com/biz/headlines-hair-and-beauty-swindon-9258131/",
+        "https://www.yellowtom.co.uk/barbers/highworth"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Andrews Quality Meats address, telephone and Tuesday–Saturday opening pattern match its contact page; Bloomfields and the florist’s core details also match. Dillons’ cited directory page returns 404 and a Healthera pharmacy source returns 410. Replace those references and verify pharmacy/barber hours with operators. Failed or blocked pages do not establish business closure."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "reviewed_on": "2026-12-10",
+      "scope": "Pub contacts, current closure notices and operator information",
+      "source_urls": [
+        "https://camra.org.uk/pubs/goldfinger-tavern-highworth-138583",
+        "https://camra.org.uk/pubs/rose-crown-highworth-138622",
+        "https://camra.org.uk/pubs/wine-bar-highworth-138648",
+        "https://frekearms.co.uk/",
+        "https://highworth.cylex-uk.co.uk/company/goldfinger-tavern-28184390.html",
+        "https://pearcefuneralservices.co.uk/communities/highworth/venues/types/venues-for-refreshments-wakes",
+        "https://ratings.food.gov.uk/business/1201428/goldfinger-tavern-swindon/online-ratings",
+        "https://saracenshead.co.uk/restaurant",
+        "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities",
+        "https://www.craftunionpubs.com/king-and-queen-highworth",
+        "https://www.thehighworth.com",
+        "https://www.thehighworthsessions.com/",
+        "https://www.thejollytarinn.co.uk",
+        "https://www.theredlioncastleeaton.co.uk"
+      ],
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "visit/market.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Saturday market",
-          "url": "https://highworthtowncouncil.gov.uk/saturday-market/"
-        },
-        {
-          "name": "Council Christmas page",
-          "url": "https://highworthtowncouncil.gov.uk/events/christmas/"
-        },
-        {
-          "name": "Google event requirements",
-          "url": "https://developers.google.com/search/docs/appearance/structured-data/event"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Market timetable, charter history and event-date limitations",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-markets-and-fairs/",
+        "https://highworthtowncouncil.gov.uk/podium/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://highworthtowncouncil.gov.uk/whats-happening/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "The council confirms Saturday 8am–2pm and the 1981 revival. The Christmas description is explicitly a 2024 example, not a verified 2026 programme. Obtain a dated 2026 event listing before adding dates or promising attractions; the council Christmas page also still describes 2024. Avoid promising councillors are always available throughout every market without current confirmation. Event JSON-LD lacks startDate; Search Console confirms one invalid event item. Use accurate dated event occurrences or remove inappropriate Event markup, rather than inventing a date."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "visit/parking-and-toilets.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Council services",
-          "url": "https://highworthtowncouncil.gov.uk/our-services/"
-        },
-        {
-          "name": "Halo centre",
-          "url": "https://haloleisure.org.uk/centres/highworth-recreation-centre/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Parking locations and toilets; unconfirmed restrictions and EV specifications omitted",
+      "source_urls": [
+        "https://haloleisure.org.uk/centres/highworth-recreation-centre/",
+        "https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/",
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://wattly.co.uk/en/location/aldi-highworth-highworth-gb",
+        "https://www.swindon.gov.uk/info/20031/roads_parking_and_transport",
+        "https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Council toilet hours/charge and Halo’s free parking/accessibility information match published sources. On-street restrictions need current signs or authoritative parking orders; do not generalise unrestricted Sunday parking to every location. “Only one” EV charging site and the quoted 55p/kWh tariff need operator-level verification and a checked date. They are not confirmed current by this audit."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "do/things-to-do.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Choral membership",
-          "url": "https://www.highworthchoral.co.uk/rehearsals"
-        },
-        {
-          "name": "Camera Club",
-          "url": "https://www.highworthcameraclub.com/"
-        },
-        {
-          "name": "Silver Band",
-          "url": "https://www.highworthsilverband.org/"
-        },
-        {
-          "name": "Library",
-          "url": "https://www.swindon.gov.uk/directory_record/17874/highworth_library"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Club contacts, membership, venues and programmes; stale and inaccessible sources flagged",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/",
+        "http://highworthhistoricalsociety.org.uk/events/",
+        "http://highworthhistoricalsociety.org.uk/join-hhs/",
+        "http://visithighworth.co.uk/vhl-touristinfo.html",
+        "http://www.gfgs.org.uk/clubs/highworth/default.htm",
+        "http://www.highworthcommunitycentre.co.uk/",
+        "https://counties.britishlegion.org.uk/branches/highworth/",
+        "https://e-clubhouse.org/sites/highworth_district/",
+        "https://highworthcommunityshed.co.uk/",
+        "https://highworthcommunityshed.co.uk/where-to-find-us/",
+        "https://highworthscouts.org.uk/",
+        "https://highworthtowncouncil.gov.uk/community-and-volunteering/",
+        "https://highworthtowncouncil.gov.uk/highworth-twinning-association/",
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/smash/",
+        "https://visithighworth.co.uk/vhl-groups.html",
+        "https://wiltshire.thewi.org.uk/",
+        "https://www.air-cadets-squadron-finder.org/air-cadets-squadron-details.php?sqn=0878--highworth-air-training-corps-atc",
+        "https://www.facebook.com/HADSHighworth/",
+        "https://www.highworthartistssociety.com/",
+        "https://www.highworthcameraclub.com/",
+        "https://www.highworthcameraclub.com/about",
+        "https://www.highworthchoral.co.uk/about",
+        "https://www.highworthchoral.co.uk/copy-of-about",
+        "https://www.highworthchoral.co.uk/rehearsals",
+        "https://www.highworthsilverband.org/",
+        "https://www.raf.mod.uk/aircadets/",
+        "https://www.swindon.gov.uk/directory_record/17874/highworth_library",
+        "https://www.swindon.gov.uk/info/20058/childrens_library_services/291/story_and_rhyme_sessions",
+        "https://www.swindonu3a.org.uk/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Highworth Choral Society’s published annual subscription is £130, not £120. Its Monday rehearsal time, Camera Club’s second-Tuesday meeting, Silver Band’s rehearsal pattern and the library hours match checked sources. Artist session charges, other club schedules and cadet contact information need direct confirmation. The RAF cadet domain did not resolve; Historical Society HTTPS and the www Community Centre host had certificate failures during the checks."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "do/sport-and-recreation.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Halo",
-          "url": "https://haloleisure.org.uk/centres/highworth-recreation-centre/"
-        },
-        {
-          "name": "Tennis club",
-          "url": "https://www.highworthtennis.com/"
-        },
-        {
-          "name": "FA league",
-          "url": "https://fulltime.thefa.com/index.html?league=646734134"
-        },
-        {
-          "name": "Wrag Barn history",
-          "url": "https://www.wragbarn.com/our-story/"
-        },
-        {
-          "name": "Old golf course",
-          "url": "https://highworthtowncouncil.gov.uk/old-golf-course/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Sports clubs, facilities, contact and operator schedules",
+      "source_urls": [
+        "https://haloleisure.org.uk/centres/highworth-recreation-centre/",
+        "https://highworthrunningclub.co.uk/",
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/sports/",
+        "https://leadershipmartialarts.co.uk/locations/highworth/",
+        "https://wccl.org.uk/team_info.php?id=1959",
+        "https://www.highworthbowlsclub.org/",
+        "https://www.highworthtennis.com/",
+        "https://www.highworthtownjuniorsfc.co.uk/",
+        "https://www.highworthtownjuniorsfc.co.uk/about-us/",
+        "https://www.highworthwfc.com/",
+        "https://www.pitchero.com/clubs/highworthtown/",
+        "https://www.wragbarn.com/",
+        "https://www.wragbarn.com/our-story/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Halo currently describes gymnastics for ages 4–6, not 4–8. Centre hours, 25m/four-lane pool and free parking match. Tennis five courts, £6 starting court hire and Wednesday/Friday social sessions match. The FA confirms Highworth Town in the Hellenic Premier Division. Wrag Barn’s own history says founded in 1990, conflicting with the guide’s 1989 opening claim; resolve the distinction or use its wording. Update the range description to its current Trackman facility. Membership prices, martial arts schedules, old golf-course decisions and play-park project status need dated checks; a 2025 source already describes Northview work completed in 2024."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "do/walks.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Father Thames location",
-          "url": "https://www.visitthames.co.uk/ideas-inspiration/blog/post/father-thames-at-st-johns-lock-a-resting-place-for-a-rivers-spirit/"
-        },
-        {
-          "name": "Visitor Centre",
-          "url": "http://visithighworth.co.uk/vhl-touristinfo.html"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Published routes and approximate distances; no path survey or accessibility certification",
+      "source_urls": [
+        "http://visithighworth.co.uk/vhl-touristinfo.html",
+        "https://beta.slowways.org/Settlement/Highworth",
+        "https://highworthswindonwalking.com/",
+        "https://highworthswindonwalking.com/walks-programmes-draft/",
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://walks.walkingworld.com/walk/Highworth---Stanton-Fitzwarren---Sevenhampton---Highworth.aspx",
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm",
+        "https://www.gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/highworth-walking-route",
+        "https://www.ofs.org.uk/routes/the-darcy-dalton-way",
+        "https://www.ratedtrips.com/walking/lechlade-and-the-thames",
+        "https://www.stmichaelshighworth.co.uk/",
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Father Thames is at St John’s Lock, not Buscot Lock. “Height above the Vale: 133m” should say elevation above sea level. Qualify blanket pushchair-friendly claims by route and surface. Visitor Centre tour information matches. Distances, rights of way, gates, seasonal mud and accessible routes require map/route evidence and ideally a walked check; this was a desk audit."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "do/dog-walks.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Eastcott notice",
-          "url": "https://www.eastcottvets.co.uk/vets-near-highworth"
-        },
-        {
-          "name": "Archway",
-          "url": "https://www.archwayvets.co.uk/contact-us"
-        },
-        {
-          "name": "Freke",
-          "url": "https://www.frekearms.co.uk/"
-        },
-        {
-          "name": "Countryside Code",
-          "url": "https://www.gov.uk/government/publications/the-countryside-code"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Veterinary contact and location, council rules and original map limitations",
+      "source_urls": [
+        "https://camra.org.uk/pubs/rose-crown-highworth-138622",
+        "https://frekearms.co.uk/",
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://pearcefuneralservices.co.uk/communities/highworth/venues/types/venues-for-refreshments-wakes",
+        "https://www.archwayvets.co.uk/contact-us",
+        "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities",
+        "https://www.bridgevetclinic.com/contact-us",
+        "https://www.eastcottvets.co.uk/vets-near-highworth",
+        "https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors",
+        "https://www.gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/highworth-walking-route",
+        "https://www.swindon.gov.uk/info/20023/environmental_problems/361/tell_us_if_a_dog_poo_bin_needs_emptying",
+        "https://www.swindon.gov.uk/info/20091/animal_welfare/363/what_to_do_if_you_find_a_stray_dog",
+        "https://www.swindon.gov.uk/info/20251/community_safety/638/public_spaces_protection_orders_pspo",
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Synchronise the Freke Arms note with the pub guide. Eastcott’s Highworth-area page currently says its Cricklade Road branch is temporarily closed; do not present it as an operating local clinic. Edison Park emergency contact is supported. Archway’s published Highworth days match. Replace the inactive Pentylands source and avoid unqualified legal claims about livestock incidents; use the current borough dog-control order and Countryside Code. Check the actual route, livestock and seasonal conditions before recommending off-lead access.",
-      "dog_bin_map_review": {
-        "checked": "2026-10-31",
-        "source_published": "2021-03-28",
-        "source": "https://www.google.com/maps/d/viewer?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT",
-        "council_source": "https://highworthtowncouncil.gov.uk/our-services/",
-        "source_export": "https://www.google.com/maps/d/kml?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT&forcekml=1",
-        "source_markers": 38,
-        "note": "Only Refuse-layer Dogbin point records shown; bag dispensers omitted. Retain nearby pairs, which may be separate bins or duplicate source entries. No physical survey or confirmation of current availability. Re-export when council map changes; compare markers and update the visible checked date only after review.",
-        "what3words": {
-          "added": "2026-11-01",
-          "method": "Coordinate URL links use the existing council-exported pin coordinates; tested in the official what3words map. Links are labelled as recorded pins, not surveyed bin positions.",
-          "test_coordinate": [
-            51.6414396,
-            -1.7146315
-          ],
-          "test_result": "hiker.typist.basics"
-        }
-      }
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "town/history.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Historical Society",
-          "url": "http://highworthhistoricalsociety.org.uk/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Local history and heritage; unsupported chronology and chapel claim corrected",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/",
+        "http://highworthhistoricalsociety.org.uk/events/",
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://highworthhistoricalsociety.org.uk/highworth-markets-and-fairs/",
+        "http://highworthhistoricalsociety.org.uk/join-hhs/",
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://saracenshead.co.uk/restaurant",
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293",
+        "https://www.nationaltrust.org.uk/visit/oxfordshire-buckinghamshire-berkshire/buscot-and-coleshill-estates",
+        "https://www.stmichaelshighworth.co.uk/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "No current opening-status issue identified in the historic narrative. Distinguish archaeological evidence and local tradition from certainty: continuous occupation and the cannonball story need careful attribution. Verify the exact 2021 population against the intended ONS geography before keeping the precise figure; a rounded council figure alone does not disprove it. Some Historical Society HTTPS source links fail certificate verification; the HTTP history source remains available."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "town/railway.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Railway history",
-          "url": "http://highworthhistoricalsociety.org.uk/highworth-light-railway/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Railway chronology compared across histories; public access not surveyed",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293",
+        "https://www.swindon.gov.uk/info/20077/parks_and_open_spaces/488/stanton_park"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Historical dates broadly align with the cited railway history. The present-day walkability of surviving sections is a separate claim: do not imply the entire former trackbed is a public route. Add mapped public rights of way and specific accessible segments. Refresh failing Historical Society HTTPS source links without asserting that the organisation has closed."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "town/charities.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Rotary programme",
-          "url": "https://rotary-ribi.org/clubs/homepage.php?ClubID=616"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Charity and community contacts, venues and support information",
+      "source_urls": [
+        "http://www.highworthcommunitycentre.co.uk/",
+        "https://e-clubhouse.org/sites/highworth_district/",
+        "https://highworthcommunityshed.co.uk/",
+        "https://highworthcommunityshed.co.uk/where-to-find-us/",
+        "https://highworthlink.co.uk/",
+        "https://highworthtowncouncil.gov.uk/smash/",
+        "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5221795",
+        "https://rotary-ribi.org/clubs/homepage.php?ClubID=616",
+        "https://www.facebook.com/BigHighworthCommunityFoundation/",
+        "https://www.givefood.org.uk/needs/at/highworth-community-larder/",
+        "https://www.highworthcommunitychurch.org/",
+        "https://www.highworthforgetmenot.org/About-us/",
+        "https://www.highworthforgetmenot.org/Contact-Us/",
+        "https://www.highworthforgetmenot.org/How-to-find-us/",
+        "https://www.highworthforgetmenot.org/Memory-Cafe/",
+        "https://www.stmichaelshighworth.co.uk/",
+        "https://www.visithighworth.co.uk/groups/support_action/community_larder.html",
+        "https://youngswindonandwiltshire.org.uk/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Rotary’s own page conflicts internally: its prominent schedule says 18:15 on specified Mondays, while an older paragraph says 18:30. Link to its current programme/contact until resolved. Larder address/telephone are supported, but the Tuesday-session evidence is old; confirm current distribution arrangements. Forget Me Knots meeting details and Lions information need a current organiser check. Youth Swindon & Wiltshire charity identity and Community Church core contact/service details are supported by checked sources."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "council/index.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Mayor",
-          "url": "https://highworthtowncouncil.gov.uk/mayor/"
-        },
-        {
-          "name": "2026 parish election notice",
-          "url": "https://www.swindon.gov.uk/download/downloads/id/12022/notice_of_election_-_parishes_2026.pdf"
-        },
-        {
-          "name": "3G pitch",
-          "url": "https://highworthtowncouncil.gov.uk/3g-pitch/"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Council contacts, services, office hours and obsolete fee period",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/3g-pitch/",
+        "https://highworthtowncouncil.gov.uk/cemetery/",
+        "https://highworthtowncouncil.gov.uk/contact/",
+        "https://highworthtowncouncil.gov.uk/councillors/",
+        "https://highworthtowncouncil.gov.uk/defibrillators/",
+        "https://highworthtowncouncil.gov.uk/meetings/",
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/",
+        "https://www.swindon.gov.uk/",
+        "https://www.swindon.gov.uk/info/20022/contact_us/933/cant_do_it_online"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "The guide’s “last election: 4 May 2023” is stale: the official 2026 parish election notice includes Highworth’s 15 seats for 7 May 2026. Check the result before describing the elected composition. Julie Murphy as 2026/27 mayor matches the council. The correct office address is 3 Gilberts Lane, SN6 7FB; shared site footers use SN6 7AJ. Recheck the £735,873 precept against the adopted 2026/27 papers, and date project updates: an expected early-2026 build date is not evidence that the 3G pitch is completed."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "residents/broadband-and-mobile.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Openreach national stop-sell",
-          "url": "https://www.openreach.com/news-and-opinion/2023/openreach-change-telephone-network"
-        },
-        {
-          "name": "Check your address",
-          "url": "https://www.openreach.com/fibre-checker"
-        },
-        {
-          "name": "Ofcom social tariffs",
-          "url": "https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs"
-        },
-        {
-          "name": "Relay UK emergency access",
-          "url": "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Official coverage tools, regulator guidance and conditional availability",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/",
+        "https://cityfibre.com/",
+        "https://gigaclear.com/",
+        "https://www.gov.uk/government/collections/project-gigabit-contracts",
+        "https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs",
+        "https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-broadband-provider",
+        "https://www.openreach.com/fibre-checker",
+        "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html",
+        "https://www.starlink.com/",
+        "https://www.virginmedia.com/broadband/postcode-checker"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "September 2023 national copper telephone stop-sell does not prove Highworth has 75% FTTP coverage. Distinguish national PSTN migration from exchange-specific fibre stop-sell; use address-level availability checks. Ofcom says social tariffs can have a small setup fee, contradicting “no setup fees”. Do not promise Project Gigabit will eventually serve every property. The Vodafone/Three merger does not establish identical coverage/features for every listed budget brand. Emergency SMS is intended for deaf, hard-of-hearing or speech-impaired users; remove its promotion as a general weak-signal workaround."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "residents/online-safety.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Royal Mail scam guidance",
-          "url": "https://www.royalmail.com/help/scam-protection"
-        },
-        {
-          "name": "Genuine HMRC contacts",
-          "url": "https://www.gov.uk/government/collections/check-a-list-of-genuine-hmrc-contacts"
-        },
-        {
-          "name": "HMRC debt collection",
-          "url": "https://www.gov.uk/guidance/what-will-happen-if-you-do-not-pay-your-tax-bill"
-        },
-        {
-          "name": "NCSC Cyber Aware",
-          "url": "https://www.ncsc.gov.uk/cyberaware/home"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Fraud reporting and security guidance; unsupported guarantees removed",
+      "source_urls": [
+        "https://stopscamsuk.org.uk/our-work/159-phone-number/",
+        "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/",
+        "https://www.ageuk.org.uk/information-advice/work-learning/technology-internet/internet-security/",
+        "https://www.ceop.police.uk/Safety-Centre/",
+        "https://www.citizensadvice.org.uk/consumer/scams/check-if-something-might-be-a-scam/",
+        "https://www.gov.uk/report-suspicious-emails-websites-phishing",
+        "https://www.ncsc.gov.uk/collection/phishing-scams",
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-call",
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-website",
+        "https://www.ncsc.gov.uk/cyberaware/home",
+        "https://www.ncsc.gov.uk/guidance/shopping-online-securely",
+        "https://www.reportfraud.police.uk/contact-us/"
       ],
-      "note": "Audit finding retained as provenance; supported corrections applied and unsupported precision removed or qualified. This field records original review scope, not current website copy.",
-      "audit_findings_before_changes": "Remove absolute claims: real couriers can send customs-charge texts (Royal Mail documents this), and genuine HMRC debt-related calls exist. Advise independent verification through known official channels. Two-factor authentication reduces risk but cannot guarantee an attacker cannot get in. Do not promise every report results in a takedown or imply all public Wi-Fi traffic is unencrypted. Keep practical reporting routes, but accurately scope 159 to participating banks and distinguish dialling it from trusting displayed caller ID."
+      "limitations": "Published-source review only; see listing records and on-page caveats."
     },
     {
       "page": "residents/defibrillators.html",
-      "reviewed_on": "2026-10-31",
-      "sources": [
-        {
-          "name": "Council defibrillator page",
-          "url": "https://highworthtowncouncil.gov.uk/defibrillators/"
-        },
-        {
-          "name": "Council map dated 23 July 2026",
-          "url": "https://highworthtowncouncil.gov.uk/wp-content/uploads/2026/07/Defib-Map-23.07.2026.png"
-        },
-        {
-          "name": "RCUK public CPR",
-          "url": "https://www.resus.org.uk/cpr"
-        },
-        {
-          "name": "RCUK adult BLS 2025",
-          "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
-        },
-        {
-          "name": "BHF AED guide",
-          "url": "https://www.bhf.org.uk/how-you-can-help/how-to-save-a-life/defibrillators-what-they-are-and-how-to-use-them"
-        },
-        {
-          "name": "RCUK cabinets and The Circuit",
-          "url": "https://www.resus.org.uk/about-us/news-and-events/consensus-statement-aed-cabinets"
-        }
+      "reviewed_on": "2026-12-10",
+      "scope": "Council still links July 2026 map; adult CPR guidance and broken BHF link; no cabinet inspection",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/defibrillators/",
+        "https://www.bhf.org.uk/how-you-can-help/how-to-save-a-life/defibrillators/understanding-defibrillators-what-they-are-and-how-to-use-them",
+        "https://www.resus.org.uk/about-us/news-and-events/consensus-statement-aed-cabinets",
+        "https://www.resus.org.uk/cpr",
+        "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
       ],
-      "note": "Location names and access categories transcribed from the council map; external map displayed with attribution and source link. No physical inspection, live availability or precise cabinet access claim. Adult CPR explicitly scoped; emergency instructions prioritize 999 and dispatcher guidance.",
-      "interactive_map_review": {
-        "checked": "2026-11-01",
-        "method": "Interactive Leaflet image overlay using pixel centres visually read from the unchanged 668x939 council map; no latitude/longitude is inferred. 19 markers, including the separate Sevenhampton inset.",
-        "what3words": "Pending council-supplied cabinet addresses. On 1 November 2026 the site owner confirmed the council holds these and will provide them; resume when the owner supplies the information. See _roadmap.txt. Do not derive 3 m squares from the image.",
-        "source": "https://highworthtowncouncil.gov.uk/defibrillators/"
-      }
+      "limitations": "Published-source review only; see listing records and on-page caveats."
+    }
+  ],
+  "listing_checks": [
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth Forget-Me-Not",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Contact details, activities and venues",
+      "source_urls": [
+        "https://www.highworthforgetmenot.org/About-us/",
+        "https://www.highworthforgetmenot.org/Contact-Us/",
+        "https://www.highworthforgetmenot.org/How-to-find-us/",
+        "https://www.highworthforgetmenot.org/Memory-Cafe/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "BIG Highworth Community Foundation",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Charity identity and purpose",
+      "source_urls": [
+        "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5221795",
+        "https://www.facebook.com/BigHighworthCommunityFoundation/"
+      ],
+      "source_date_note": "The register’s latest financial period displayed is the year ending 31 March 2025; older financial totals are not presented as current activity."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth and District Lions Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club contact and published activities",
+      "source_urls": [
+        "https://e-clubhouse.org/sites/highworth_district/"
+      ],
+      "source_date_note": "The club page is undated and includes historical service descriptions. Confirm current services directly."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Rotary Club of Swindon North and Thamesdown",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club identity and current programme",
+      "source_urls": [
+        "https://rotary-ribi.org/clubs/homepage.php?ClubID=616"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth Community Larder",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Venue and contact route",
+      "source_urls": [
+        "https://www.givefood.org.uk/needs/at/highworth-community-larder/",
+        "https://www.visithighworth.co.uk/groups/support_action/community_larder.html"
+      ],
+      "source_date_note": "Neither directory establishes a recent organiser-confirmation date; the Visit Highworth seasonal notice has no year. The directory-only phone number is omitted."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "CAP Highworth at Highworth Community Church",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Church office contact and CAP link",
+      "source_urls": [
+        "https://www.highworthcommunitychurch.org/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth Community Shed",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Purpose and location route",
+      "source_urls": [
+        "https://highworthcommunityshed.co.uk/",
+        "https://highworthcommunityshed.co.uk/where-to-find-us/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "St Michael and All Angels Church",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Church office contact and December 2026 diary",
+      "source_urls": [
+        "https://www.stmichaelshighworth.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth Link magazine",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Publisher and current contact route",
+      "source_urls": [
+        "https://highworthlink.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Young Swindon and Wiltshire",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Council-listed local youth service",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/smash/",
+        "https://youngswindonandwiltshire.org.uk/"
+      ],
+      "source_date_note": "The charity’s site could not be retrieved in this check; no current session times or individual contacts are asserted."
+    },
+    {
+      "page": "town/charities.html",
+      "listing": "Highworth Community Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Venue and general contact",
+      "source_urls": [
+        "http://www.highworthcommunitycentre.co.uk/"
+      ],
+      "source_date_note": "The HTTP website was available; the HTTPS address failed certificate validation during this check."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Weigh It Up",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and business description",
+      "source_urls": [
+        "https://weighituphighworth.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "The Old Bakery",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address, phone and business type",
+      "source_urls": [
+        "https://www.visithighworth.co.uk/vhl-eatanddrink.html",
+        "https://dentonsdirectories.com/wp-content/uploads/2024/10/Faringdon-2025-layout.pdf"
+      ],
+      "source_date_note": "Compared with Visit Highworth (undated) and Dentons’ 2025 edition. These sources do not establish today’s opening or policies."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Bloomfields Fine Food",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and Highworth opening hours",
+      "source_urls": [
+        "https://www.bloomfieldsfinefood.co.uk/contact"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Ciao Eatalia",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and restaurant identity",
+      "source_urls": [
+        "https://ciaoeatalia-highworth.co.uk"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Spice Kitchen",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and restaurant identity",
+      "source_urls": [
+        "https://www.spicekitchen-highworth.co.uk",
+        "https://www.spicekitchen-highworth.co.uk/highworth/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Smarts Fish Bar",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and ordering route",
+      "source_urls": [
+        "https://smartsfishbarhighworth.com"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Dolphin Fish Bar",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Premises address and directory phone",
+      "source_urls": [
+        "https://ratings.food.gov.uk/business/252865/dolphin-fish-bar-swindon/online-ratings",
+        "https://www.yell.com/biz/dolphin-fish-bar-swindon-5936745/",
+        "https://dentonsdirectories.com/wp-content/uploads/2025/10/Faringdon-2026-layout.pdf"
+      ],
+      "source_date_note": "FSA inspection: 31 March 2026; Dentons: 2026 edition; Yell: undated. Opening-hour sources conflict."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Sammy's Chinese Takeaway",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address and phone",
+      "source_urls": [
+        "https://highworth.cylex-uk.co.uk/company/new-sammy-s-chinese-takeaway-14514487.html",
+        "https://www.tripadvisor.co.uk/Restaurant_Review-g1047005-d12947496-Reviews-Sammys_Chinese_Take_Away-Highworth_Wiltshire_England.html"
+      ],
+      "source_date_note": "Cylex displays 20 June 2026 as its update date; Tripadvisor has no listing-update date. No official website was established."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "Highworth Kebab House",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and ordering route",
+      "source_urls": [
+        "https://www.highworthkebab.co.uk/contact"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/eat-and-drink.html",
+      "listing": "The Saracens Head Hotel",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Venue and dining information",
+      "source_urls": [
+        "https://saracenshead.co.uk/restaurant"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Andrews Quality Meats",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and Highworth hours",
+      "source_urls": [
+        "https://andrewsqualitymeatsltd.co.uk/contact-us"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Highworth Pharmacy",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Operator, contact and usual opening hours",
+      "source_urls": [
+        "https://hamcparland.co.uk/highworth-pharmacy",
+        "https://www.nhs.uk/services/pharmacy/highworth-pharmacy/FM750"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Highworth Flowers",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Contact, address and dated Christmas notice",
+      "source_urls": [
+        "https://www.highworthflowers.co.uk/"
+      ],
+      "source_date_note": "Published Christmas notice covers 25 December 2026 to 2 January 2027; no separate article update date displayed."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Highworth Turkish Barbers",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and published hours",
+      "source_urls": [
+        "https://www.highworthturkishbarbers.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Dillons Newsagents",
+      "checked_on": "2026-12-10",
+      "status": "removed_unverified",
+      "scope": "No current operating business established; historic council appraisal calls it former Dillons",
+      "source_urls": [
+        "https://www.swindon.gov.uk/download/downloads/id/5236/conservation_area_appraisal_-_highworth.pdf"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "The Directors Cut Barbers",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-listed location only",
+      "source_urls": [
+        "https://www.fresha.com/lvp/the-directors-cut-barbers-high-street-highworth-30gMe4",
+        "https://www.yellowtom.co.uk/barbers/highworth"
+      ],
+      "source_date_note": "Both listings are undated; current operation and hours remain unconfirmed."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Headlines Hair & Beauty",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address and business type only",
+      "source_urls": [
+        "https://www.fresha.com/lvp/headlines-hair-beauty-high-street-highworth-a2B6E2",
+        "https://www.yell.com/biz/headlines-hair-and-beauty-swindon-9258131/"
+      ],
+      "source_date_note": "Both directories are undated; current hours and services remain unconfirmed."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Highworth Emporium",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and shop identity",
+      "source_urls": [
+        "https://www.highworthemporium.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Visit Highworth Visitor Information Centre shop",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Visitor centre location and normal hours",
+      "source_urls": [
+        "http://visithighworth.co.uk/vhl-touristinfo.html"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Saracens Head Hotel",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and dining arrangements",
+      "source_urls": [
+        "https://saracenshead.co.uk/restaurant"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Rose & Crown",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address and phone",
+      "source_urls": [
+        "https://camra.org.uk/pubs/rose-crown-highworth-138622",
+        "https://pearcefuneralservices.co.uk/communities/highworth/venues/types/venues-for-refreshments-wakes"
+      ],
+      "source_date_note": "CAMRA updated 17 February 2026 after a 7 February survey; the local venue directory is undated. Policies have not been confirmed by the operator."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The King & Queen",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Operator, address and advertised activities",
+      "source_urls": [
+        "https://www.craftunionpubs.com/king-and-queen-highworth"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Goldfinger Tavern",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address, phone and premises record",
+      "source_urls": [
+        "https://camra.org.uk/pubs/goldfinger-tavern-highworth-138583",
+        "https://highworth.cylex-uk.co.uk/company/goldfinger-tavern-28184390.html",
+        "https://ratings.food.gov.uk/business/1201428/goldfinger-tavern-swindon/online-ratings"
+      ],
+      "source_date_note": "CAMRA updated 17 June 2026; Cylex updated 7 June 2026; FSA inspection 1 December 2026. No current operator website was established."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Wine Bar",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Venue name and location only",
+      "source_urls": [
+        "https://camra.org.uk/pubs/wine-bar-highworth-138648",
+        "https://www.thehighworthsessions.com/"
+      ],
+      "source_date_note": "The organiser page has no current listing-update date. Past event dates are not a current programme."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Highworth (Highworth Hotel)",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone, normal hours and dog areas",
+      "source_urls": [
+        "https://www.thehighworth.com"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Jolly Tar, Hannington",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone and pub identity",
+      "source_urls": [
+        "https://www.thejollytarinn.co.uk",
+        "https://www.thejollytarinn.co.uk/en-GB/Contact-Us/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Red Lion, Castle Eaton",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone, usual hours and Christmas exceptions",
+      "source_urls": [
+        "https://www.theredlioncastleeaton.co.uk"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "The Freke Arms, Swanborough",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Current booking information, phone and dog policy",
+      "source_urls": [
+        "https://frekearms.co.uk/",
+        "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Camera Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Contact, venue and published meeting schedule",
+      "source_urls": [
+        "https://www.highworthcameraclub.com/",
+        "https://www.highworthcameraclub.com/about"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Artists' Society",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Venue and programme route",
+      "source_urls": [
+        "https://www.highworthartistssociety.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Choral Society",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Rehearsals, membership and annual subscription",
+      "source_urls": [
+        "https://www.highworthchoral.co.uk/about",
+        "https://www.highworthchoral.co.uk/copy-of-about",
+        "https://www.highworthchoral.co.uk/rehearsals"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Silver Band",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Band identity and enquiry route",
+      "source_urls": [
+        "https://www.highworthsilverband.org/"
+      ],
+      "source_date_note": "Official site marked updated February 2025; current rehearsals and contact email remain unconfirmed."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Amateur Dramatics Society (HADS)",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Organiser contact route",
+      "source_urls": [
+        "https://www.facebook.com/HADSHighworth/",
+        "https://visithighworth.co.uk/vhl-groups.html"
+      ],
+      "source_date_note": "The organiser’s Facebook page was not independently readable; no forthcoming performance dates are asserted."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Film Society and community cinema",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory references only",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://visithighworth.co.uk/vhl-groups.html"
+      ],
+      "source_date_note": "Undated references do not confirm current operation or screening dates."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Historical Society",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Membership and current programme",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/events/",
+        "http://highworthhistoricalsociety.org.uk/join-hhs/"
+      ],
+      "source_date_note": "Joining page updated 8 September 2026; events page updated 6 November 2026."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "HHS Museum and displays",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published display locations",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/",
+        "http://visithighworth.co.uk/vhl-touristinfo.html"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Women's Institutes",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Branch enquiry route",
+      "source_urls": [
+        "https://visithighworth.co.uk/vhl-groups.html",
+        "https://wiltshire.thewi.org.uk/"
+      ],
+      "source_date_note": "The official branch pages could not be retrieved; previous personal contacts and meeting times have been removed."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Royal British Legion, Highworth & District Branch",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published branch venue and meeting schedule",
+      "source_urls": [
+        "https://counties.britishlegion.org.uk/branches/highworth/"
+      ],
+      "source_date_note": "The branch page is undated; confirm the next meeting with the branch. The national support line is not a local branch number."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Twinning Association",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published association contact and twin towns",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/highworth-twinning-association/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Community Shed",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Purpose and directions",
+      "source_urls": [
+        "https://highworthcommunityshed.co.uk/",
+        "https://highworthcommunityshed.co.uk/where-to-find-us/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth & District Lions Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club identity and published community work",
+      "source_urls": [
+        "https://e-clubhouse.org/sites/highworth_district/"
+      ],
+      "source_date_note": "The official club page is undated; confirm current volunteering and transport arrangements directly."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "u3a groups",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Office location, phone numbers and email",
+      "source_urls": [
+        "https://www.swindonu3a.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Gardening Club",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Historical directory reference only",
+      "source_urls": [
+        "http://www.gfgs.org.uk/clubs/highworth/default.htm"
+      ],
+      "source_date_note": "No current official programme or second independent current source was established. Current operation and meetings need organiser confirmation."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Community Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address and general office contact",
+      "source_urls": [
+        "http://www.highworthcommunitycentre.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Library",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, general contact and usual hours",
+      "source_urls": [
+        "https://www.swindon.gov.uk/directory_record/17874/highworth_library"
+      ],
+      "source_date_note": "Check holiday opening with the library; the page’s general seasonal banner refers to Central Library and contains an inconsistent year."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Community litter pick",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council volunteering enquiry route",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/community-and-volunteering/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "1st Highworth Scout Group",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Locally advertised sections and joining route",
+      "source_urls": [
+        "https://highworthscouts.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "878 (Highworth) Squadron RAF Air Cadets",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Squadron enquiry route only",
+      "source_urls": [
+        "https://www.raf.mod.uk/aircadets/",
+        "https://www.air-cadets-squadron-finder.org/air-cadets-squadron-details.php?sqn=0878--highworth-air-training-corps-atc"
+      ],
+      "source_date_note": "Official local page was inaccessible during review; old parade times, personal number and cadet totals are omitted."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Story and rhyme time at the library",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Age range, location and advance booking",
+      "source_urls": [
+        "https://www.swindon.gov.uk/info/20058/childrens_library_services/291/story_and_rhyme_sessions"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Young Swindon & Wiltshire (formerly SMASH)",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-listed youth service",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/smash/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Archway Vets",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Phone numbers, surgery locations and working days",
+      "source_urls": [
+        "https://www.archwayvets.co.uk/contact-us",
+        "https://www.bridgevetclinic.com/contact-us"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Eastcott Vets, Swindon",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Emergency contact and published Cricklade Road temporary closure",
+      "source_urls": [
+        "https://www.eastcottvets.co.uk/vets-near-highworth"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "The Freke Arms, Swanborough",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Current booking information and dog policy",
+      "source_urls": [
+        "https://frekearms.co.uk/",
+        "https://www.arkells.com/pub/freke-arms-swanborough.htm/facilities"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Rose & Crown",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Address and phone; CAMRA-listed dog policy",
+      "source_urls": [
+        "https://camra.org.uk/pubs/rose-crown-highworth-138622",
+        "https://pearcefuneralservices.co.uk/communities/highworth/venues/types/venues-for-refreshments-wakes"
+      ],
+      "source_date_note": "CAMRA updated 17 February 2026; second directory undated. Confirm dog areas directly."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Pentylands Country Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Park identity and location; no physical access survey",
+      "source_urls": [
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/",
+        "https://highworthtowncouncil.gov.uk/our-services/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Highworth to Hannington countryside walk",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Route publisher’s description and approximate distance",
+      "source_urls": [
+        "https://www.gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/highworth-walking-route"
+      ],
+      "source_date_note": "Undated route description; paths and access have not been surveyed."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Town parks and the Rec",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-managed parks and dog-control guidance",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://www.swindon.gov.uk/info/20251/community_safety/638/public_spaces_protection_orders_pspo"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Co-op Food",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Operator-listed address and premises record",
+      "source_urls": [
+        "https://www.midcounties.coop/globalassets/fm-store-list.pdf",
+        "https://ratings.food.gov.uk/business/252852/the-coop-swindon"
+      ],
+      "source_date_note": "The operator’s store list is undated; FSA inspection 30 January 2026. Current shop hours and phone were not established."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Tesco Express",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address and usual opening hours",
+      "source_urls": [
+        "https://www.tesco.com/store-locator/swindon"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/shopping.html",
+      "listing": "Highworth Post Office",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, usual opening and service availability",
+      "source_urls": [
+        "https://www.postoffice.co.uk/branch-finder/4595483/highworth"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Recreation Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Operator-listed facilities, contact and usual hours",
+      "source_urls": [
+        "https://haloleisure.org.uk/centres/highworth-recreation-centre/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Town FC",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Ground and current league",
+      "source_urls": [
+        "https://www.pitchero.com/clubs/highworthtown/"
+      ],
+      "source_date_note": "Club match preview dated 5 December 2026."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Town Juniors FC",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club location, activities and joining route",
+      "source_urls": [
+        "https://www.highworthtownjuniorsfc.co.uk/",
+        "https://www.highworthtownjuniorsfc.co.uk/about-us/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Town Walking Football Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club age groups, leagues and session enquiry route",
+      "source_urls": [
+        "https://www.highworthwfc.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Cricket Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "League-listed club and venue",
+      "source_urls": [
+        "https://wccl.org.uk/team_info.php?id=1959"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Tennis Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Location, membership contact, advertised facilities and prices",
+      "source_urls": [
+        "https://www.highworthtennis.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Bowls Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club location and enquiry route",
+      "source_urls": [
+        "https://www.highworthbowlsclub.org/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Wrag Barn Golf Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Address, phone, facilities and history",
+      "source_urls": [
+        "https://www.wragbarn.com/",
+        "https://www.wragbarn.com/our-story/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Running Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Club identity and current calendar route",
+      "source_urls": [
+        "https://highworthrunningclub.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Play areas: Barra Close, Northview and Jubilee Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published recreation facilities",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/sports/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Highworth Skate Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published recreation facilities",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/sports/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "The Elms Recreation Ground",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published recreation facilities",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/sports/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Allotments",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Sites and rental-period evidence",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Your Swindon Borough councillors",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official councillor enquiry route",
+      "source_urls": [
+        "https://www.swindon.gov.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Full Council and committee meetings",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Agendas, minutes and participation enquiry route",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/meetings/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Highworth Town Council Offices",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/contact/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "The Saturday market",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Highworth Cemetery",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/cemetery/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Parks, play areas and the skate park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/3g-pitch/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Community Room, public toilets and more",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/our-services/",
+        "https://highworthtowncouncil.gov.uk/defibrillators/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "The town councillors",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/councillors/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Swindon Borough Council",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://www.swindon.gov.uk/info/20022/contact_us/933/cant_do_it_online"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "council/index.html",
+      "listing": "Highworth Town Council",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published contact and service information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/contact/",
+        "https://highworthtowncouncil.gov.uk/our-services/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/attractions.html",
+      "listing": "St Michael and All Angels Church",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published heritage or visitor information",
+      "source_urls": [
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm",
+        "https://www.stmichaelshighworth.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/attractions.html",
+      "listing": "The conservation area and its Georgian buildings",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published heritage or visitor information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://visithighworth.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/attractions.html",
+      "listing": "Visit Highworth: Information Centre, Museum and Craft Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published heritage or visitor information",
+      "source_urls": [
+        "http://visithighworth.co.uk/vhl-touristinfo.html",
+        "http://highworthhistoricalsociety.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/attractions.html",
+      "listing": "Pentylands Country Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published heritage or visitor information",
+      "source_urls": [
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Brewery Street Car Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Location and public toilets; current parking restrictions unconfirmed",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/",
+        "https://highworthtowncouncil.gov.uk/our-services/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Highworth Recreation Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Operator-listed parking and Changing Places facility",
+      "source_urls": [
+        "https://haloleisure.org.uk/centres/highworth-recreation-centre/",
+        "https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Market Place (The Square)",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Market location and potential event restrictions",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "High Street and town centre bays",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Highway authority and contact route; restrictions require on-site signs",
+      "source_urls": [
+        "https://www.swindon.gov.uk/info/20031/roads_parking_and_transport"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Aldi customer car park",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-recorded location only",
+      "source_urls": [
+        "https://wattly.co.uk/en/location/aldi-highworth-highworth-gb"
+      ],
+      "source_date_note": "A current operator confirmation of chargers and parking terms was not established."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "EV charging at Aldi, Lechlade Road",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-recorded charging location only",
+      "source_urls": [
+        "https://wattly.co.uk/en/location/aldi-highworth-highworth-gb"
+      ],
+      "source_date_note": "No dated operator confirmation was established."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Brewery Street public toilets",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published facilities and contact route",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/brewery-street-public-toilets/",
+        "https://highworthtowncouncil.gov.uk/our-services/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Changing Places toilet — Highworth Recreation Centre",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published facilities and contact route",
+      "source_urls": [
+        "https://haloleisure.org.uk/centres/highworth-recreation-centre/",
+        "https://www.swindon.gov.uk/info/20204/leisure_and_activities/1630/changing_places"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/market.html",
+      "listing": "Highworth Saturday Market",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published market or booking information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/market.html",
+      "listing": "The Podium, Market Place",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published market or booking information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/podium/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "visit/market.html",
+      "listing": "Become a stallholder",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council-published market or booking information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Market Place and High Street wander",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "St Michael and All Angels Church",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://www.stmichaelshighworth.co.uk/",
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Guided town walks with Visit Highworth",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "http://visithighworth.co.uk/vhl-touristinfo.html"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Pentylands Country Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://www.woodlandtrust.org.uk/visiting-woods/woods/highworth-countryside-park/"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Highworth to Hannington",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://www.gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/highworth-walking-route"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Highworth – Stanton Fitzwarren – Sevenhampton circular",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://walks.walkingworld.com/walk/Highworth---Stanton-Fitzwarren---Sevenhampton---Highworth.aspx"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Slow Ways routes from Highworth",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://beta.slowways.org/Settlement/Highworth"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Highworth to Lechlade on foot",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://beta.slowways.org/Settlement/Highworth"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Inglesham church and the Round House",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://www.ratedtrips.com/walking/lechlade-and-the-thames"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Lechlade and the Thames circular",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://www.ratedtrips.com/walking/lechlade-and-the-thames"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "do/walks.html",
+      "listing": "Walk with company: Highworth & Swindon Walking Club",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published route or visiting information",
+      "source_urls": [
+        "https://highworthswindonwalking.com/",
+        "https://highworthswindonwalking.com/walks-programmes-draft/"
+      ],
+      "source_date_note": "Distances are approximate. This source check does not confirm today’s path condition, rights of access or accessibility."
+    },
+    {
+      "page": "town/history.html",
+      "listing": "Highworth Historical Society",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Society purpose, membership and programme",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/",
+        "http://highworthhistoricalsociety.org.uk/events/",
+        "http://highworthhistoricalsociety.org.uk/join-hhs/"
+      ],
+      "source_date_note": "Joining page updated 8 September 2026; events page updated 6 November 2026."
+    },
+    {
+      "page": "town/history.html",
+      "listing": "St Michael and All Angels Church",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published local history and visiting information",
+      "source_urls": [
+        "https://www.britainexpress.com/counties/wiltshire/churches/Highworth.htm",
+        "https://www.stmichaelshighworth.co.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/history.html",
+      "listing": "The Saracen's Head",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published local history and visiting information",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://saracenshead.co.uk/restaurant"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/history.html",
+      "listing": "The market goes on",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Published local history and visiting information",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-markets-and-fairs/",
+        "https://highworthtowncouncil.gov.uk/saturday-market/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Stratton",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Stanton",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Hannington",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Highworth",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Hannington's lost platform",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Highworth station site",
+      "checked_on": "2026-12-10",
+      "status": "corroborated",
+      "scope": "Historical accounts compared; not a current access survey",
+      "source_urls": [
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/",
+        "http://www.highworth.freeuk.com/history.htm",
+        "https://www.british-history.ac.uk/vch/wilts/vol4/pp280-293"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "town/railway.html",
+      "listing": "Stanton Country Park",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Council park information and railway history",
+      "source_urls": [
+        "https://www.swindon.gov.uk/info/20077/parks_and_open_spaces/488/stanton_park",
+        "http://highworthhistoricalsociety.org.uk/highworth-light-railway/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Project Gigabit: help for the hardest-to-reach homes",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Government scheme and contract information; no property-specific eligibility assertion",
+      "source_urls": [
+        "https://www.gov.uk/government/collections/project-gigabit-contracts"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "The older fibre (FTTC) is still the safety net",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official address-checking routes",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/",
+        "https://www.openreach.com/fibre-checker"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "4G and 5G home broadband",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Coverage-checking route; no package or setup promise",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Starlink for the truly hard-to-reach",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Provider enquiry route; prices and service require an address check",
+      "source_urls": [
+        "https://www.starlink.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "One Touch Switch: your new provider does the work",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Regulator switching guidance",
+      "source_urls": [
+        "https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-broadband-provider"
+      ],
+      "source_date_note": "Ofcom page updated 25 August 2026."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Full fibre (FTTP) from Openreach",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://www.openreach.com/fibre-checker"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Virgin Media: check the separate network",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://www.virginmedia.com/broadband/postcode-checker"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "CityFibre: check your property",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://cityfibre.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Gigaclear: worth a look in the villages",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://gigaclear.com/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Social tariffs: broadband from £10 a month",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://www.ofcom.org.uk/phones-and-broadband/saving-money/social-tariffs"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Check the network and the plan",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "4G and 5G: compare coverage",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/broadband-and-mobile.html",
+      "listing": "Budget brands: compare more than price",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Official provider or regulator guidance; check your address and plan",
+      "source_urls": [
+        "https://checker.ofcom.org.uk/"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
+    },
+    {
+      "page": "residents/online-safety.html",
+      "listing": "Lost money? Tell Report Fraud (the new Action Fraud)",
+      "checked_on": "2026-12-10",
+      "status": "official",
+      "scope": "Reporting number and contact guidance",
+      "source_urls": [
+        "https://www.reportfraud.police.uk/contact-us/"
+      ],
+      "source_date_note": "Official pages give inconsistent telephone hours; a fixed timetable is deliberately omitted."
     }
   ],
   "priority_listing_checks": [
     {
-      "page": "visit/pub-guide.html",
-      "listing": "Freke Arms",
-      "checked": "2026-10-31",
-      "next_check": "2026-11-20",
-      "status": "Advertised reopening in evening; confirm actual return before removing closure notice",
-      "source": "https://www.frekearms.co.uk/"
-    },
-    {
-      "page": "do/dog-walks.html",
-      "listing": "Eastcott Cricklade Road",
-      "checked": "2026-10-31",
-      "status": "Temporary closure published; confirm reopening",
-      "source": "https://www.eastcottvets.co.uk/vets-near-highworth"
-    },
-    {
       "page": "town/charities.html",
-      "listing": "Rotary",
-      "status": "Conflicting meeting times removed; ask organiser for current programme",
-      "source": "https://rotary-ribi.org/clubs/homepage.php?ClubID=616"
+      "listing": "Young Swindon and Wiltshire",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Council-listed local youth service",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/smash/",
+        "https://youngswindonandwiltshire.org.uk/"
+      ],
+      "source_date_note": "The charity’s site could not be retrieved in this check; no current session times or individual contacts are asserted."
     },
     {
-      "page": "town/charities.html",
-      "listing": "Community Larder",
-      "status": "Old Tuesday session claim removed; confirm current collection arrangements",
-      "source": "https://www.facebook.com/highworthcommunitylarder"
+      "page": "visit/shopping.html",
+      "listing": "Dillons Newsagents",
+      "checked_on": "2026-12-10",
+      "status": "removed_unverified",
+      "scope": "No current operating business established; historic council appraisal calls it former Dillons",
+      "source_urls": [
+        "https://www.swindon.gov.uk/download/downloads/id/5236/conservation_area_appraisal_-_highworth.pdf"
+      ],
+      "source_date_note": "No publication/update date established; retrieval date is not a publication date."
     },
     {
-      "page": "visit/market.html",
-      "listing": "Christmas event",
-      "status": "2026 programme not verified; do not reuse 2024 dates",
-      "source": "https://highworthtowncouncil.gov.uk/whats-happening/"
+      "page": "visit/shopping.html",
+      "listing": "The Directors Cut Barbers",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-listed location only",
+      "source_urls": [
+        "https://www.fresha.com/lvp/the-directors-cut-barbers-high-street-highworth-30gMe4",
+        "https://www.yellowtom.co.uk/barbers/highworth"
+      ],
+      "source_date_note": "Both listings are undated; current operation and hours remain unconfirmed."
     },
     {
-      "page": "visit/attractions.html",
-      "listing": "Buscot Park",
-      "status": "2026 season ended; check next published season before updating dates",
-      "source": "https://buscot-park.com/visitor-info/opening-times-and-entry-prices"
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Amateur Dramatics Society (HADS)",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Organiser contact route",
+      "source_urls": [
+        "https://www.facebook.com/HADSHighworth/",
+        "https://visithighworth.co.uk/vhl-groups.html"
+      ],
+      "source_date_note": "The organiser’s Facebook page was not independently readable; no forthcoming performance dates are asserted."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Film Society and community cinema",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory references only",
+      "source_urls": [
+        "https://highworthtowncouncil.gov.uk/history/",
+        "https://visithighworth.co.uk/vhl-groups.html"
+      ],
+      "source_date_note": "Undated references do not confirm current operation or screening dates."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Women's Institutes",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Branch enquiry route",
+      "source_urls": [
+        "https://visithighworth.co.uk/vhl-groups.html",
+        "https://wiltshire.thewi.org.uk/"
+      ],
+      "source_date_note": "The official branch pages could not be retrieved; previous personal contacts and meeting times have been removed."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "Highworth Gardening Club",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Historical directory reference only",
+      "source_urls": [
+        "http://www.gfgs.org.uk/clubs/highworth/default.htm"
+      ],
+      "source_date_note": "No current official programme or second independent current source was established. Current operation and meetings need organiser confirmation."
+    },
+    {
+      "page": "do/things-to-do.html",
+      "listing": "878 (Highworth) Squadron RAF Air Cadets",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Squadron enquiry route only",
+      "source_urls": [
+        "https://www.raf.mod.uk/aircadets/",
+        "https://www.air-cadets-squadron-finder.org/air-cadets-squadron-details.php?sqn=0878--highworth-air-training-corps-atc"
+      ],
+      "source_date_note": "Official local page was inaccessible during review; old parade times, personal number and cadet totals are omitted."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "Aldi customer car park",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-recorded location only",
+      "source_urls": [
+        "https://wattly.co.uk/en/location/aldi-highworth-highworth-gb"
+      ],
+      "source_date_note": "A current operator confirmation of chargers and parking terms was not established."
+    },
+    {
+      "page": "visit/parking-and-toilets.html",
+      "listing": "EV charging at Aldi, Lechlade Road",
+      "checked_on": "2026-12-10",
+      "status": "limited",
+      "scope": "Directory-recorded charging location only",
+      "source_urls": [
+        "https://wattly.co.uk/en/location/aldi-highworth-highworth-gb"
+      ],
+      "source_date_note": "No dated operator confirmation was established."
     },
     {
       "page": "residents/defibrillators.html",
-      "listing": "Council AED map and access categories",
-      "checked": "2026-10-31",
-      "next_check": "2026-11-30",
-      "status": "Check council map for updates; confirm any reported access changes with device guardian before publishing. Recheck RCUK guidance when revised.",
-      "source": "https://highworthtowncouncil.gov.uk/defibrillators/"
+      "listing": "Defibrillator cabinet access and what3words",
+      "status": "Await council/guardian verified cabinet locations. Do not infer GPS from image pixels. July 2026 map still linked on 10 December 2026."
     },
     {
       "page": "do/dog-walks.html",
       "listing": "Dog-bin map",
-      "checked": "2026-10-31",
-      "next_check": "2026-11-30",
-      "status": "Check council parish map for changes; source published March 2021, per-bin inspection dates unknown. Verify reported removals with council before editing coordinates.",
-      "source": "https://www.google.com/maps/d/viewer?mid=1s4-3oSEXaFsDKk-9qUpR31_Jp3nApofT"
+      "status": "Original March 2021 council map remains linked; exported October 2026 dataset is not an on-ground survey. Council confirmation of removals or relocations remains required."
+    },
+    {
+      "page": "visit/market.html",
+      "listing": "Future event programmes",
+      "status": "Require dated organiser programme; do not roll 2024 Christmas or old May Day details forward."
+    },
+    {
+      "page": "do/dog-walks.html",
+      "listing": "Eastcott Cricklade Road",
+      "status": "Operator still publishes temporary closure; check before removing notice."
+    },
+    {
+      "page": "visit/pub-guide.html",
+      "listing": "Wine Bar telephone",
+      "status": "Published phone numbers conflict; phone removed pending owner confirmation."
+    },
+    {
+      "page": "do/sport-and-recreation.html",
+      "listing": "Matt Fiddes Martial Arts",
+      "status": "Local provider page returned HTTP 500; removed unconfirmed venue and linked provider homepage for current classes."
     }
-  ]
+  ],
+  "validation": {
+    "checked_on": "2026-12-10",
+    "seo": "All 18 public pages passed _seo_check.py, including canonical URLs, metadata, structured data, internal links, image dimensions and sitemap coverage.",
+    "content_regressions": "Exact corrections mailto/subject on 18 pages plus template; obsolete Forget-Me-Not, u3a and Scouts contacts absent; stale Freke closure removed; visible Forget-Me-Not contacts match updated metadata.",
+    "browser": "Desktop 1280px and 981px: button fits top right. Phone 390px: button first in open menu, long menu scrolls, no horizontal overflow.",
+    "limits": "No venue calls or physical inspection; external request failures do not establish closure. Email client launching/sending was not tested."
+  }
 }

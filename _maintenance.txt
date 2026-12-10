@@ -37,3 +37,16 @@ Cloudflare supplies a managed robots.txt that differs from this repository. Its 
 Public mailto links use Cloudflare's documented email_off comments to avoid broken email-protection links. Check the served HTML after deployment.
 The template has a noindex tag as an additional safeguard. Do not copy that tag into a public page.
 No real-user Core Web Vitals or Lighthouse grade is asserted by the source checks.
+
+
+CONTENT SOURCE POLICY — 10 December 2026
+- Check the organisation's own website first for contacts, hours and services.
+- Use the responsible public authority for council services, rules and emergency guidance.
+- Without a primary source, compare at least two independent sources. Check publication/update dates, not search crawl dates. Repeated syndicated data is one source.
+- Record exactly what each source supports. A food-hygiene record is not proof of current hours; a registered company is not proof a shop is trading.
+- Record check date and source date separately in _content-review.json. Explain old, undated, inaccessible or conflicting evidence on the page.
+- Remove an unsupported phone, price, opening time or personal contact rather than choosing between conflicting records. A blocked website does not prove closure.
+- Prioritise reported errors. Update all repeated listings and JSON-LD together, then run _seo_check.py and inspect desktop/mobile navigation before release.
+- Review volatile contacts, hours, fees and closures monthly; event details before promotion; civic information quarterly. This is an editorial cadence, not an automated job.
+- Preserve council map dates and unverified-location caveats. Cabinet what3words remains pending council/guardian evidence.
+- Keep the Suggest A Change link on every page and _template-page.html, including its encoded subject and email_off protection.
