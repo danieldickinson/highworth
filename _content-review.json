@@ -5,7 +5,8 @@
     "events": "before promotion and each season",
     "civic_connectivity": "quarterly",
     "history": "when new evidence emerges",
-    "defibrillators": "monthly, and immediately when an access change or updated resuscitation guidance is reported"
+    "defibrillators": "monthly, and immediately when an access change or updated resuscitation guidance is reported",
+    "dog_access": "monthly, and immediately after a venue correction"
   },
   "indexing_baseline": {
     "report_date": "2026-10-23",
@@ -2660,5 +2661,607 @@
     "content_regressions": "Exact corrections mailto/subject on 18 pages plus template; obsolete Forget-Me-Not, u3a and Scouts contacts absent; stale Freke closure removed; visible Forget-Me-Not contacts match updated metadata.",
     "browser": "Desktop 1280px and 981px: button fits top right. Phone 390px: button first in open menu, long menu scrolls, no horizontal overflow.",
     "limits": "No venue calls or physical inspection; external request failures do not establish closure. Email client launching/sending was not tested."
+  },
+  "dog_access_checks": {
+    "checked_on": "2026-12-10",
+    "scope": "Every visitor destination, venue, attraction, tour and event listing across the six Visit pages; council contact cards and stallholder application instructions are not destinations.",
+    "method": "Official dog policies linked where established; no pet admission inferred from assistance-dog access, directory badges, venue type or hotel room rules. Unconfirmed entries require direct enquiry.",
+    "listings": [
+      {
+        "page": "visit/attractions.html",
+        "listing": "St Michael and All Angels Church",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "The conservation area and its Georgian buildings",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Follow local signs on your walk. Individual shops, churches and other buildings set their own dog-access arrangements.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Visit Highworth: Information Centre, Museum and Craft Centre",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the visitor centre about bringing a pet dog into the shop and museum.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Highworth Town Trail App",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "For this self-guided outdoor route, follow local signs and check dog access separately at any indoor stop. No route-wide dog policy has been confirmed.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Guided town tours",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask your guide about bringing a dog when booking, including any indoor stops.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Pentylands Country Park",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "A current park-specific dog policy has not been confirmed. Follow local signs and seasonal wildlife restrictions; see our dog-walking guide for general advice.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Buscot Park",
+        "checked_on": "2026-12-10",
+        "status": "restricted",
+        "label": "Restricted — no dogs in main grounds",
+        "detail": "The National Trust excludes dogs from the manor house’s main grounds; the nearby paddock used for overflow parking is available for exercise. Contact Buscot Park about assistance-dog access.",
+        "source_urls": [
+          "https://www.nationaltrust.org.uk/visit/oxfordshire-buckinghamshire-berkshire/buscot-and-coleshill-estates/visiting-buscot-and-coleshill-estates-with-your-dog"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Published official policy"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Coleshill — National Trust estate",
+        "checked_on": "2026-12-10",
+        "status": "welcome",
+        "label": "Yes — most outdoor areas",
+        "detail": "Keep dogs under close control and on a lead near livestock. Follow local and seasonal restrictions; check separately before joining a tour or entering a building.",
+        "source_urls": [
+          "https://www.nationaltrust.org.uk/visit/oxfordshire-buckinghamshire-berkshire/buscot-and-coleshill-estates/visiting-buscot-and-coleshill-estates-with-your-dog"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Published official policy"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Lechlade-on-Thames",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Dog access varies between riverside routes, businesses and attractions. Check the places you plan to visit and follow local signs.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "Stanton Country Park",
+        "checked_on": "2026-12-10",
+        "status": "welcome",
+        "label": "Yes",
+        "detail": "The council welcomes dogs in the park. Follow signs and keep your dog under control.",
+        "source_urls": [
+          "https://www.swindon.gov.uk/info/20074/parks_leisure_and_culture/488/stanton_park"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Published official policy"
+      },
+      {
+        "page": "visit/attractions.html",
+        "listing": "STEAM — Museum of the Great Western Railway",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed for pet dogs",
+        "detail": "STEAM explicitly welcomes guide, hearing and assistance dogs. Its published accessibility information does not establish access for pet dogs; ask the museum before bringing one.",
+        "source_urls": [
+          "https://www.steam-museum.org.uk/visit/accessibility/"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Weigh It Up",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "The Old Bakery",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Bloomfields Fine Food",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Ciao Eatalia",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Spice Kitchen",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Smarts Fish Bar",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Dolphin Fish Bar",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Sammy's Chinese Takeaway",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "Highworth Kebab House",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/eat-and-drink.html",
+        "listing": "The Saracens Head Hotel",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/market.html",
+        "listing": "Highworth Saturday Market",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check with the town council before bringing a dog; individual stalls and special events may have different arrangements.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/market.html",
+        "listing": "The Podium, Market Place",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check the organiser’s dog arrangements for the particular event.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/market.html",
+        "listing": "May Day festival",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the organiser about dog access for the next confirmed event.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/market.html",
+        "listing": "Christmas lights switch-on",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the organiser about dog access for the next confirmed event.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Brewery Street Car Park",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Market Place (The Square)",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Highworth Recreation Centre",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Aldi customer car park",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "High Street and town centre bays",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "EV charging at Aldi, Lechlade Road",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check signs and the operator’s rules for this parking area. Access to nearby shops or leisure facilities must be checked separately.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Brewery Street public toilets",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check with the operator before bringing a pet dog into the toilet facilities.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/parking-and-toilets.html",
+        "listing": "Changing Places toilet — Highworth Recreation Centre",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Check with the operator before bringing a pet dog into the toilet facilities.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Saracens Head Hotel",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Rose & Crown",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "CAMRA reports dog-friendly facilities, but a current operator policy has not been confirmed. Ask which areas are available before visiting.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The King & Queen",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Directories report dog-friendly facilities, but the operator’s page does not state a dog policy. Check directly before visiting.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Goldfinger Tavern",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Wine Bar",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Highworth (Highworth Hotel)",
+        "checked_on": "2026-12-10",
+        "status": "restricted",
+        "label": "Yes — designated areas",
+        "detail": "Dogs are welcome in the Orangery, bar and garden. Mention your dog when booking. This does not confirm the policy for overnight stays.",
+        "source_urls": [
+          "https://www.thehighworth.com/"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Published official policy"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Jolly Tar, Hannington",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the pub about day visits with a dog. Its accommodation pet policy does not establish access to the bar, restaurant or garden.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Red Lion, Castle Eaton",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/pub-guide.html",
+        "listing": "The Freke Arms, Swanborough",
+        "checked_on": "2026-12-10",
+        "status": "restricted",
+        "label": "Yes — designated areas",
+        "detail": "The pub welcomes dogs in designated areas. Tell the team when booking so they can allocate a suitable table.",
+        "source_urls": [
+          "https://frekearms.co.uk/"
+        ],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Published official policy"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Andrews Quality Meats",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Co-op Food",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Tesco Express",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Pharmacy",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Post Office",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Emporium",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Flowers",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Visit Highworth Visitor Information Centre shop",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the visitor centre about bringing a pet dog into the shop and museum.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Highworth Turkish Barbers",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "The Directors Cut Barbers",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      },
+      {
+        "page": "visit/shopping.html",
+        "listing": "Headlines Hair & Beauty",
+        "checked_on": "2026-12-10",
+        "status": "unknown",
+        "label": "Not confirmed",
+        "detail": "Ask the venue before bringing a pet dog.",
+        "source_urls": [],
+        "source_date_note": "No publication/update date established. Check date records the desk review, not a venue confirmation.",
+        "verification": "Pet-dog access not confirmed; direct enquiry needed"
+      }
+    ]
   }
 }
