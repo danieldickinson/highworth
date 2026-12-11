@@ -1,0 +1,21 @@
+name: Check website
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 _seo_check.py
+      - run: node _visit_filters_check.js
+      - run: python3 deploy/build_public.py "$RUNNER_TEMP/highworth-public"

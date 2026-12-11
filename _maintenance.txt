@@ -9,7 +9,7 @@ Before publication:
 - Update visible copy, search/social descriptions and JSON-LD together.
 - Update sitemap lastmod only for pages that substantively changed.
 - Run python3 _seo_check.py and git -c core.whitespace=cr-at-eol diff --check.
-- Preview the affected pages at localhost:8000, then push through the existing GitHub Pages workflow.
+- Preview the affected pages at localhost:8000, commit and push the source, then publish to the Ubuntu Mac mini using deploy/publish.py. See deploy/README.md; a GitHub push alone no longer publishes the public site.
 
 Review cadence:
 - Monthly: hours, tariffs, fees, venue closures and contact details.

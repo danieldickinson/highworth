@@ -1,11 +1,7 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Manual fallback only. Production runs on the Ubuntu Mac mini; see deploy/README.md.
+name: Publish GitHub Pages fallback
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -31,13 +27,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Package public files only
+        run: python3 deploy/build_public.py "$RUNNER_TEMP/highworth-pages"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: ${{ runner.temp }}/highworth-pages/site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
