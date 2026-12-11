@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listings · Discover Highworth</title>
+<link rel="stylesheet" href="/editor.css">
+<script src="/editor.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="crest" aria-hidden="true">H</span> Discover Highworth</div><span class="admin">Directory editor</span><a href="https://discoverhighworth.com/" target="_blank" rel="noopener">View website ↗</a></header>
+<main>
+<aside>
+<div class="row"><h1>Listings</h1><button id="new" disabled>＋ New listing</button></div>
+<input type="search" id="search" placeholder="Search names or addresses" aria-label="Search listings">
+<div class="filters"><select id="page" aria-label="Filter by page"><option value="">All pages</option></select>
+<select id="status" aria-label="Filter by status"><option value="">All statuses</option><option value="review">Hours overdue</option><option value="undated">No review date</option><option value="archived">Archived</option></select></div>
+<div class="row"><small id="count" role="status">Connecting to the Mac mini…</small><button id="reload" class="link">Refresh</button></div>
+<nav id="list" aria-label="Listings"></nav>
+</aside>
+<section id="workspace">
+<div id="heading"></div>
+<div id="tabs" aria-label="Edit listing"></div>
+<div id="message" role="status"></div>
+<div id="panel"></div>
+<footer hidden><span id="dirty"></span><button class="secondary" id="cancel">Discard changes</button><button id="save">Save changes</button></footer>
+</section>
+</main>
+</body>
+</html>

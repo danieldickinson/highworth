@@ -6,7 +6,7 @@ try {
                   'highworth_web', null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $sql = "SELECT json_build_object('schema_version', 1, 'records',
                 COALESCE(jsonb_object_agg(listing_id, (to_jsonb(s) - 'listing_id' - 'venue_id') || jsonb_build_object('name',v.name)), '{}'::jsonb))
-            FROM public.opening_schedule AS s JOIN public.venue v ON v.id=s.venue_id";
+            FROM public.opening_schedule AS s JOIN public.venue v ON v.id=s.venue_id WHERE v.published";
     echo $db->query($sql)->fetchColumn();
 } catch (PDOException $error) {
     http_response_code(503);

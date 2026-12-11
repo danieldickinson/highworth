@@ -138,3 +138,29 @@ import on routine releases. The response header `X-Discover-Highworth-Listings`
 reports `postgresql` or `snapshot`. The deployer requires database rendering on
 every marked page before accepting a release. Restoring a previous site release
 leaves the additive directory tables and their contents intact.
+
+## Private directory editor
+
+Double-click `Discover Highworth Admin.command` on the authorised Mac while
+connected to the Mac mini's network. Keep Terminal open while editing. Closing
+the Terminal session stops the local server. Each launch uses a new loopback
+port and a temporary browser token. The local Python server calls only the
+fixed editor script over SSH. The SSH identity stays on the Mac.
+
+Use Listing for shared details and placement-specific copy. New entries inherit
+the layout of their selected neighbour. Clear Published to archive a venue.
+Check the opening-day boxes as well as the summary. The filters use the boxes,
+date exceptions and review deadline. Check any timetable quoted in the
+description when it changes. Sources holds each review and its own date.
+Historical imported credits are read-only. Saving applies all tabs together,
+rejects conflicting edits and stores the previous record in listing_revision.
+The public read-only role cannot read the revision history. Static fallback
+files reflect the original launch snapshot and require separate refresh.
+
+The private backend is installed separately from nginx releases. On a fresh
+host provision a system user highworth_editor without a shell, run
+`admin/schema.sql` once as the database owner after importing venues, and
+install `admin/editor.php` root-owned at
+`/srv/discover-highworth/editor/editor.php`. The editor uses local peer
+authentication. For backend upgrades replace only that script after testing.
+The editor files are excluded from the public package.

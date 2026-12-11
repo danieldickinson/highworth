@@ -63,6 +63,10 @@ function card(array $p): string {
     $attrs=' data-venue-id="'.esc($v['id']).'"';
     $description=rich($p['description'] ?? $v['description'],$tokens);
     $meta=contact($v,$tokens,$p['link']);
+    if (!$p['filtered'] && !empty($p['schedule'])) {
+        $description.='<details class="opening-details"><summary>Published opening hours</summary><p>'.
+            esc($p['schedule']['summary']).'</p></details>';
+    }
     if ($p['layout']==='card') {
         return '<div class="card-body"'.$attrs.'>'.$header.($pills ? '<p>'.$pills.'</p>' : '').$meta.$description.rich($p['link'],$tokens).'</div>';
     }
@@ -77,6 +81,11 @@ function credits(array $rows): string {
         if (isset($seen[$v['id']])) continue;
         $seen[$v['id']]=true;
         $notes=[]; $covered=[];
+        if (!$p['filtered'] && !empty($p['schedule'])) {
+            $s=$p['schedule'];
+            $p['evidence'][]=['kind'=>'opening hours','scope'=>'Published opening hours',
+                'checked_on'=>$s['checked_on'],'source_date_note'=>$s['source_date_note'],'source_urls'=>$s['source_urls']];
+        }
         foreach ($p['evidence'] as $e) {
             if (in_array($e['kind'],['editorial review','directory review','dog access'],true)) {
                 foreach ($e['source_urls'] as $url) $covered[$url]=true;
@@ -84,7 +93,8 @@ function credits(array $rows): string {
         }
         foreach ($p['evidence'] as $e) {
             $urls=$e['source_urls'];
-            if ($e['kind']==='listing link' || $e['kind']==='published credit') {
+            if ($e['kind']==='published credit') continue;
+            if ($e['kind']==='listing link' && !$e['checked_on']) {
                 if ($urls && !array_diff($urls,array_keys($covered))) continue;
             }
             if ($e['kind']==='dog access' && !$urls && $e['status']==='unknown') continue;
@@ -100,15 +110,27 @@ function credits(array $rows): string {
     }
     return $html;
 }
-function structured(array $node,array $names): array {
+function structured(array $node,array $names,array $added): array {
     if (isset($node['name'],$names[$node['name']]) && in_array($node['@type'] ?? '', ['GovernmentOffice'],true)) {
-        return entity($node,$names[$node['name']]);
+        return $names[$node['name']]['venue']['published'] ? entity($node,$names[$node['name']]) : [];
     }
     if (($node['@type'] ?? '')==='ItemList') {
-        foreach ($node['itemListElement'] as &$entry) {
+        $items=[];
+        foreach ($node['itemListElement'] as $entry) {
             $name=$entry['item']['name'];
-            if (isset($names[$name])) $entry['item']=entity($entry['item'],$names[$name]);
+            if (isset($names[$name])) {
+                if (!$names[$name]['venue']['published']) continue;
+                $entry['item']=entity($entry['item'],$names[$name]);
+            }
+            $entry['position']=count($items)+1;
+            $items[]=$entry;
         }
+        foreach ($added as $p) {
+            $item=entity(['@type'=>'Place','url'=>''],$p);
+            $items[]=['@type'=>'ListItem','position'=>count($items)+1,'item'=>$item];
+        }
+        $node['itemListElement']=$items;
+        $node['numberOfItems']=count($items);
     }
     return $node;
 }
@@ -125,43 +147,68 @@ function entity(array $node,array $p): array {
         if (!empty($v[$field])) $node[$key]=$v[$field];
         else unset($node[$key]);
     }
+    if ($v['hours_edited']) unset($node['openingHours'],$node['openingHoursSpecification']);
     if ($p['schema_description']) $node['description']=html_entity_decode(strip_tags(rich($p['description'] ?? $v['description'],fields($v))),ENT_QUOTES|ENT_HTML5,'UTF-8');
     return $node;
 }
 function renderPage(string $html,array $rows): string {
-    $slots=[]; $names=[]; $cards=[];
+    $slots=[]; $names=[]; $added=[]; $following=[]; $visible=[];
     foreach ($rows as $p) {
-        $slots[$p['slot']]=$p;
         if ($p['schema_name']) $names[$p['schema_name']]=$p;
-        if ($p['layout']==='card' && $p['filtered']) $cards[$p['slot']]=$p['venue']['dog']['friendly'];
+        if ($p['venue']['published']) $visible[]=$p;
+        if ($p['after_slot']!==null) {
+            if ($p['venue']['published']) {
+                $following[$p['after_slot']][]=$p;
+                $added[]=$p;
+            }
+        } else {
+            $slots[$p['slot']]=$p;
+        }
     }
-    $html=preg_replace_callback('~<div class="card"[^>]*>~',function($m) use($cards) {
-        if (!preg_match('~data-listing-id="([^"]+)"~',$m[0],$id) || !array_key_exists($id[1],$cards)) return $m[0];
-        return preg_replace('~data-dog-friendly="(?:true|false)"~','data-dog-friendly="'.($cards[$id[1]]?'true':'false').'"',$m[0]);
-    },$html);
-    $count=0;
-    $html=preg_replace_callback('~<!--dh-listing ([a-z0-9-]+)-->.*?<!--/dh-listing-->~s',function($m) use(&$slots) {
-        if (!isset($slots[$m[1]])) throw new RuntimeException('Missing listing '.$m[1]);
-        $p=$slots[$m[1]]; unset($slots[$m[1]]);
-        return card($p);
+    // Include the outer card and any illustration when a card is archived.
+    $pattern='~(?:(<div class="card"[^>]*>\s*(?:<div class="card-media">[^\n]*\n\s*)?))?'.
+             '<!--dh-listing ([a-z0-9-]+)-->.*?<!--/dh-listing-->(?(1)\s*</div>)~s';
+    $html=preg_replace_callback($pattern,function($m) use(&$slots,$following) {
+        $key=$m[2];
+        if (!isset($slots[$key])) throw new RuntimeException('Unknown listing '.$key);
+        $base=$slots[$key];
+        unset($slots[$key]);
+        $out='';
+        foreach ([$base,...($following[$key]??[])] as $p) {
+            if (!$p['venue']['published']) continue;
+            if ($p['layout']==='venue') {
+                $out.=card($p);
+                continue;
+            }
+            if (!$m[1]) throw new RuntimeException('Missing card wrapper');
+            $wrapper=$p['after_slot']===null ? $m[1] : '<div class="card">';
+            if ($p['filtered']) {
+                $attrs=' data-listing-id="'.esc($p['slot']).'" data-dog-friendly="'.($p['venue']['dog']['friendly']?'true':'false').'"';
+                $wrapper=preg_replace('~^<div class="card"[^>]*>~','<div class="card"'.$attrs.'>',$wrapper);
+            }
+            $out.=$wrapper.card($p).'</div>';
+        }
+        return $out;
     },$html,-1,$count);
     if ($slots || !$count) throw new RuntimeException('Directory template and database differ');
     $inserted=false;
-    $html=preg_replace_callback('~<!--dh-credits-->.*?<!--/dh-credits-->~s',function() use(&$inserted,$rows) {
+    $html=preg_replace_callback('~<!--dh-credits-->.*?<!--/dh-credits-->~s',function() use(&$inserted,$visible) {
         if ($inserted) return '';
         $inserted=true;
-        return credits($rows);
+        return credits($visible);
     },$html);
     if (!$inserted) throw new RuntimeException('Missing listing credits');
     $html=preg_replace('~<h3>Additional listing checks</h3>\s*<ul class="listing-source-notes">\s*</ul>~','',$html);
-    return preg_replace_callback('~(<script type="application/ld\+json">)(.*?)(</script>)~s',function($m) use($names) {
+    return preg_replace_callback('~(<script type="application/ld\+json">)(.*?)(</script>)~s',function($m) use($names,$added) {
         $json=json_decode($m[2],true,512,JSON_THROW_ON_ERROR);
-        $json['@graph']=array_map(fn($n)=>structured($n,$names),$json['@graph']);
+        $json['@graph']=array_values(array_filter(array_map(fn($n)=>structured($n,$names,$added),$json['@graph'])));
         return $m[1].json_encode($json,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).$m[3];
     },$html);
 }
 function loadRows(PDO $db,string $page): array {
-    $q=$db->prepare("SELECT (to_jsonb(p) || jsonb_build_object('venue',to_jsonb(v),'evidence',
+    $q=$db->prepare("SELECT (to_jsonb(p) || jsonb_build_object('venue',to_jsonb(v),
+        'schedule',(SELECT to_jsonb(s) FROM opening_schedule s WHERE s.venue_id=v.id ORDER BY (s.listing_id=p.slot) DESC, s.listing_id LIMIT 1),
+        'evidence',
         COALESCE((SELECT jsonb_agg(to_jsonb(e) ORDER BY e.id) FROM venue_evidence e WHERE e.venue_id=v.id),'[]'::jsonb)))::text
         FROM venue_placement p JOIN venue v ON v.id=p.venue_id WHERE p.page=? ORDER BY v.name,p.slot");
     $q->execute([$page]);

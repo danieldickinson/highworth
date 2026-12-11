@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run as root on the server with a prepared upload directory and release ID."""
+import collections
 import hashlib
 import json
 import os
@@ -78,6 +79,14 @@ try:
         time.sleep(0.25)
     else:
         raise RuntimeError('New nginx release did not become ready')
+    counts = subprocess.check_output([
+        'runuser', '-u', 'highworth_web', '--', 'psql', '-XAt', '-v', 'ON_ERROR_STOP=1', '-d', 'discover_highworth',
+        '-c', 'SELECT page,venue_id FROM venue_placement JOIN venue ON venue_id=id WHERE published'
+    ], text=True)
+    visible = collections.defaultdict(list)
+    for line in counts.splitlines():
+        page, venue_id = line.split('|')
+        visible[page].append(venue_id.encode())
     for name, expected in manifest.items():
         request = urllib.request.Request('http://127.0.0.1/' + name,
                                          headers={'Host': 'discoverhighworth.com'})
@@ -86,7 +95,7 @@ try:
             template = (release / name).read_bytes()
             if name.endswith('.html') and b'<!--dh-listing ' in template:
                 correct = (response.headers.get('X-Discover-Highworth-Listings') == 'postgresql'
-                           and body.count(b' data-venue-id="') == template.count(b'<!--dh-listing ')
+                           and sorted(re.findall(rb' data-venue-id="([^"]+)"', body)) == sorted(visible[name])
                            and b'<!--dh-listing ' not in body)
             else:
                 correct = hashlib.sha256(body).hexdigest() == expected
