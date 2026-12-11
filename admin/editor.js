@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const token = location.hash.slice(1) || sessionStorage.getItem('editor');
+const hosted = location.hostname === 'admin.discoverhighworth.com';
+const token = hosted ? null : location.hash.slice(1) || sessionStorage.getItem('editor');
 if (token) sessionStorage.setItem('editor', token);
 history.replaceState(null, '', '/');
 let catalogue = [], targets = [], record, dirty = false, busy = false, tab = 'Listing';
@@ -33,7 +34,7 @@ function notice(text, error=false) {
   $('message').className = error ? 'error' : '';
 }
 async function api(action, args={}) {
-  const res = await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+  const res = await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json',...(token ? {Authorization:'Bearer '+token} : {})},
     body:JSON.stringify({action,...args})});
   const result = await res.json();
   if (result.error) throw new Error(result.error);
@@ -386,4 +387,17 @@ async function start() {
 }
 $('reload').onclick=start;
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue='';}};
+if (hosted) {
+  document.querySelector('header').append(button('Sign out',async()=>{
+    if (!canLeave()) return;
+    try {
+      const response=await fetch('/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      if (!response.ok) throw new Error();
+      setDirty(false);
+      location.replace('/');
+    } catch {
+      notice('Could not confirm sign-out. Please retry.',true);
+    }
+  }));
+}
 start();

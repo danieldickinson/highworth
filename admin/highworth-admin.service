@@ -1,0 +1,23 @@
+[Unit]
+Description=Discover Highworth passkey editor
+After=postgresql.service network.target
+
+[Service]
+User=highworth_editor
+Group=highworth_editor
+WorkingDirectory=/srv/discover-highworth/admin
+StateDirectory=highworth-admin
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/srv/discover-highworth/admin/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8764 --timeout 25 hosted:app
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

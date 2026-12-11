@@ -164,3 +164,28 @@ install `admin/editor.php` root-owned at
 `/srv/discover-highworth/editor/editor.php`. The editor uses local peer
 authentication. For backend upgrades replace only that script after testing.
 The editor files are excluded from the public package.
+
+## Hosted editor
+
+The published application route on servermanager-VLAN1000 sends
+`admin.discoverhighworth.com` to `http://127.0.0.1:8764` on the Mac mini.
+The systemd service highworth-admin runs as highworth_editor. It checks a
+device-verified passkey and a server-side session before invoking the existing
+CLI editor. Sessions expire after 30 minutes idle or eight hours total.
+The local launcher remains available for maintenance.
+
+Install the hosted files from admin/ (hosted.py, index.html, editor.css,
+editor.js, login.html, login.js, requirements.txt) in
+`/srv/discover-highworth/admin` as root. Create a Python venv there named
+venv, install requirements.txt and install highworth-admin.service under
+/etc/systemd/system. Before starting a fresh instance, create
+/var/lib/highworth-admin owned by highworth_editor with mode 0700.
+As highworth_editor run `venv/bin/python hosted.py setup` from the service
+directory and deliver the single-use output privately to the owner. It
+expires after one hour. Issuing a replacement invalidates earlier setup codes.
+Registration closes after the first passkey. Preserve the private authentication
+database at /var/lib/highworth-admin/auth.sqlite across upgrades and restrict
+backup access. Never put setup codes or authentication state in the repository.
+Use `venv/bin/python check_login.py` with the hosted files to exercise a
+temporary authenticator and a simulated backend. Normal public releases are
+independent of the admin service.
