@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='highworth-publish-') as scratch:
     ssh = ['ssh', *options, args.host]
     subprocess.run([*ssh, 'mkdir -m 700 ' + shlex.quote(remote)], check=True)
     subprocess.run(['scp', *options, str(output / 'public.tar.gz'), str(output / 'manifest.json'),
-                    str(ROOT / 'deploy/nginx.conf'), str(ROOT / 'deploy/install_release.py'),
+                    str(ROOT / 'database/visit-hours.php'), str(ROOT / 'deploy/nginx.conf'), str(ROOT / 'deploy/install_release.py'),
                     args.host + ':' + remote + '/'], check=True)
     command = 'sudo -n python3 ' + shlex.quote(remote + '/install_release.py') + ' ' + shlex.quote(remote) + ' ' + shlex.quote(release_id)
     subprocess.run([*ssh, command], check=True)

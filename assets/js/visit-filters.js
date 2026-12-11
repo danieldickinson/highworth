@@ -1,7 +1,28 @@
 /* Visitor filters: published days, not live opening status. No dependencies. */
 (function (factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else factory().init(document, window);
+  else {
+    var filters = factory();
+    var fallback = window.HighworthVisitHours;
+    if (location.hostname !== 'discoverhighworth.com' || !window.fetch || !window.AbortController) {
+      filters.init(document, window, fallback);
+      return;
+    }
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 2500);
+    fetch('/api/visit-hours', {signal: controller.signal})
+      .then(function (response) {
+        if (!response.ok) throw new Error('Schedule request failed');
+        return response.json();
+      })
+      .then(function (data) {
+        if (data.schema_version !== 1 || !data.records || typeof data.records !== 'object')
+          throw new Error('Unexpected schedule format');
+        return data;
+      })
+      .catch(function () { return fallback; })
+      .then(function (catalog) { clearTimeout(timer); filters.init(document, window, catalog); });
+  }
 })(function () {
   'use strict';
   function londonDate(instant) {
@@ -27,10 +48,10 @@
   function matches(dogsWelcome, record, filters, date) {
     return (!filters.dogs || dogsWelcome) && (!filters.today || openingOn(record, date) === true) && (!filters.weekends || weekends(record, date));
   }
-  function init(doc, win) {
+  function init(doc, win, catalog) {
     var form = doc.querySelector('.visit-filters');
     if (!form) return;
-    var catalog = win.HighworthVisitHours;
+    if (catalog === undefined) catalog = win.HighworthVisitHours;
     var records = catalog ? catalog.records : {};
     var main = doc.querySelector('main');
     var listings = Array.from(main.querySelectorAll('[data-listing-id]'));
@@ -66,6 +87,7 @@
       var evidence = doc.createElement('li');
       evidence.textContent = record.name + ' — checked ' + record.checked_on + '. ' + (record.source_date_note || '') + ' ';
       record.source_urls.forEach(function (url, index) {
+        if (!/^https?:\/\//i.test(url)) return;
         if (index) evidence.appendChild(doc.createTextNode(' · '));
         var a = doc.createElement('a'); a.href = url; a.textContent = index ? 'Additional opening source' : 'Official opening information'; evidence.appendChild(a);
       });

@@ -50,11 +50,21 @@ def switch(target):
     temporary.symlink_to(target)
     os.replace(temporary, current)
 
+record = records / release_id
+record.mkdir(parents=True)
+shutil.copyfile(upload / 'visit-hours.php', record / 'visit-hours.php')
+subprocess.run(['php', '-l', str(record / 'visit-hours.php')], check=True)
 try:
     config.write_text((upload / 'nginx.conf').read_text().replace('RELEASE_ID', release_id))
     subprocess.run(['nginx', '-t'], check=True)
     switch(release)
     subprocess.run(['systemctl', 'reload', 'nginx'], check=True)
+    request = urllib.request.Request('http://127.0.0.1/api/visit-hours',
+                                     headers={'Host': 'discoverhighworth.com'})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        data = json.load(response)
+        if data.get('schema_version') != 1 or not isinstance(data.get('records'), dict):
+            raise RuntimeError('Database schedule endpoint failed verification')
     for name, expected in manifest.items():
         request = urllib.request.Request('http://127.0.0.1/' + name,
                                          headers={'Host': 'discoverhighworth.com'})
@@ -73,8 +83,6 @@ except Exception:
     subprocess.run(['nginx', '-t'], check=True)
     subprocess.run(['systemctl', 'reload', 'nginx'], check=True)
     raise
-record = records / release_id
-record.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(config, record / 'nginx.conf')
 shutil.copyfile(upload / 'manifest.json', record / 'manifest.json')
 shutil.copyfile(upload / 'manifest.json', base / 'release-manifest.json')

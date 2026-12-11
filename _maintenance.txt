@@ -60,7 +60,7 @@ DOG ACCESS — 10 December 2026
 VISIT FILTERS — 10 December 2026
 - Each destination has a stable data-listing-id and explicit data-dog-friendly flag. Dog badges use green (welcome), amber (limited or unconfirmed), red (no pet access to main visitor areas); keep the visible label precise.
 - Keep confirmed restrictions in the native details disclosure beside the heading. Unconfirmed badges are plain labels; the shared key explains checking with the venue. Keep all source evidence and review dates in the bottom Sources & credits disclosure. Never make colour the sole status indicator.
-- Maintain opening evidence in assets/js/visit-hours.js. Record only verified regular days, exact holiday exceptions and unknown exception ranges. Opening filters must not guess missing hours or treat hotel-room availability as pub opening.
+- Maintain opening evidence in PostgreSQL public.opening_schedule and refresh the assets/js/visit-hours.js fallback snapshot from it. Record only verified regular days, exact holiday exceptions and unknown exception ranges. Opening filters must not guess missing hours or treat hotel-room availability as pub opening.
 - review_due is a monthly recheck deadline. Do not extend it without checking the source. Stale schedules are excluded automatically. Open weekends means the regular Saturday OR Sunday timetable; Open today uses Europe/London and exact dated exceptions.
 - Run node _visit_filters_check.js and python3 _seo_check.py. Preview combined filters, empty results, clear filters and mobile badge disclosure; confirm no-JavaScript pages still show all listings.
 

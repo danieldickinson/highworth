@@ -74,10 +74,23 @@ The pre-migration DNS zone export was saved locally as
 `~/Downloads/discoverhighworth.com.txt` and copied outside the server web root.
 GitHub Pages remains configured for fallback; its workflow is manual.
 
-## Database roadmap
+## PostgreSQL opening schedules
 
-This deployment serves the current HTML site. MariaDB already runs on the server,
-bound to loopback; no Discover Highworth database, business-owner accounts or
-editing backend have been created yet. Build that as an isolated service with
-its own database/user, schema migrations, owner verification, moderated edits and
-backups. nginx can proxy the backend while retaining today's public page URLs.
+PostgreSQL 18 on srv-macmini hosts the `discover_highworth` database. The six Visit pages
+read `/api/visit-hours` on production. The PHP-FPM pool runs as `highworth_web`,
+authenticates through the local PostgreSQL socket and has SELECT access to
+`public.opening_schedule`. Each release includes its PHP endpoint outside the public web root.
+The GitHub Pages fallback and local preview use the bundled `assets/js/visit-hours.js`.
+If the API is unavailable the live pages also use that snapshot. Both paths apply
+the same review deadlines.
+
+Edit schedules in PostgreSQL and refresh the bundled snapshot when publishing changes.
+Keep each source URL, checked date, review deadline and exception with its listing.
+The schema and one-time import are in `database/schema.sql` and `database/seed.sql`.
+The seed reads the original records object exported by Node from visit-hours.js.
+Use a transaction for the import. Re-running the seed against existing IDs fails
+to protect subsequent edits. The initial PostgreSQL custom-format dump is stored
+under `/srv/discover-highworth/backups/initial-schedules.pgcustom`. Restore with
+pg_restore into a fresh database with highworth_web already provisioned.
+
+Business details, owner verification and moderated edits are future migrations.
