@@ -96,8 +96,9 @@ pg_restore into a fresh database with highworth_web already provisioned.
 Business details, owner verification and moderated edits are future migrations.
 
 On 11 December 2026 the database was restored and verified on PostgreSQL 19.0
-from the official PGDG repository. Cluster `19/main` serves port 5432. Cluster
-`18/main` is stopped with manual startup and retains the pre-upgrade data.
+from the official PGDG repository. Cluster `19/main` serves port 5432. The retired PostgreSQL 18 cluster and its
+version-specific packages were removed after verifying the pre-upgrade dump.
 The custom-format database dump and role backup are in the root-only directory
 `/srv/discover-highworth/backups/pre-pg19-Jhp7nXX8/`. Any changes made after
-cutover exist on 19; account for them before rolling back to the older cluster.
+cutover exist on 19. Recovery to version 18 would require reinstalling it and
+restoring the backup.
