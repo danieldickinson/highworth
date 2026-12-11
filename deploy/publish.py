@@ -26,7 +26,7 @@ subprocess.run(['git', '-c', 'core.whitespace=cr-at-eol', 'diff', '--check'], cw
 with tempfile.TemporaryDirectory(prefix='highworth-publish-') as scratch:
     output = Path(scratch)
     manifest = build(output)
-    changed = subprocess.check_output(['git', 'status', '--porcelain', '--', *manifest], cwd=ROOT, text=True)
+    changed = subprocess.check_output(['git', 'status', '--porcelain', '--', *manifest, 'deploy', 'database'], cwd=ROOT, text=True)
     if changed.strip():
         raise SystemExit('Commit public website changes before publishing:\n' + changed)
     commit = subprocess.check_output(['git', 'rev-parse', '--short=12', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='highworth-publish-') as scratch:
     ssh = ['ssh', *options, args.host]
     subprocess.run([*ssh, 'mkdir -m 700 ' + shlex.quote(remote)], check=True)
     subprocess.run(['scp', *options, str(output / 'public.tar.gz'), str(output / 'manifest.json'),
-                    str(ROOT / 'database/visit-hours.php'), str(ROOT / 'deploy/nginx.conf'), str(ROOT / 'deploy/install_release.py'),
+                    str(ROOT / 'database/visit-hours.php'), str(ROOT / 'database/listings.php'), str(ROOT / 'deploy/nginx.conf'), str(ROOT / 'deploy/install_release.py'),
                     args.host + ':' + remote + '/'], check=True)
     command = 'sudo -n python3 ' + shlex.quote(remote + '/install_release.py') + ' ' + shlex.quote(remote) + ' ' + shlex.quote(release_id)
     subprocess.run([*ssh, command], check=True)

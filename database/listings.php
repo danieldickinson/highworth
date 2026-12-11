@@ -1,0 +1,190 @@
+<?php
+declare(strict_types=1);
+// Trusted release templates, structured editorial content, read-only database role.
+function esc(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+}
+function safeLink(string $s): bool {
+    return !preg_match('/[\x00-\x20\\\\]/', $s) && $s !== '' && !str_starts_with($s, '//')
+        && (preg_match('~^(?:https?://|tel:|mailto:)~i', $s) || !preg_match('~^[^/?#]*:~', $s));
+}
+function fields(array $v): array {
+    $tokens = [];
+    foreach (['name','address','telephone','email','website'] as $key) {
+        $tokens['{{'.$key.'}}'] = $v[$key] ?? '';
+    }
+    $tokens['{{telephone_href}}'] = empty($v['telephone']) ? '' : 'tel:'.preg_replace('/[^0-9+]/','',$v['telephone']);
+    $tokens['{{email_href}}'] = empty($v['email']) ? '' : 'mailto:'.$v['email'];
+    $tokens['{{website_host}}'] = preg_replace('/^www\./','',parse_url($v['website'] ?? '', PHP_URL_HOST) ?: '');
+    return $tokens;
+}
+function rich(mixed $node, array $tokens): string {
+    if (is_string($node)) return esc(strtr($node,$tokens));
+    if (!$node) return '';
+    if (array_is_list($node)) return implode('',array_map(fn($n) => rich($n,$tokens), $node));
+    $tag = $node['tag'];
+    if (!in_array($tag,['a','p','span','strong','em','ul','li','br'],true)) {
+        throw new RuntimeException('Unknown listing element');
+    }
+    $body = rich($node['children'],$tokens);
+    $attrs = '';
+    foreach ($node['attrs'] as $k=>$raw) {
+        $val = strtr($raw,$tokens);
+        if ($k === 'href' && $tag === 'a' && !safeLink($val)) return $body;
+        if ($k === 'class' || ($k === 'href' && $tag === 'a')) $attrs .= ' '.$k.'="'.esc($val).'"';
+    }
+    return $tag==='br' ? '<br>' : '<'.$tag.$attrs.'>'.$body.'</'.$tag.'>';
+}
+function dogBadge(array $policy, string $name): string {
+    $colour = in_array($policy['colour'],['amber','green','red'],true) ? $policy['colour'] : 'amber';
+    $class = 'dog-access dog-access--'.$colour;
+    $label = esc($policy['label']);
+    if (empty($policy['detail'])) return '<span class="'.$class.' dog-access-badge">'.$label.'</span>';
+    return '<details class="'.$class.'"><summary aria-label="'.$label.' — details for '.esc($name).'">'.$label.
+           '</summary><div class="dog-access-detail">'.esc($policy['detail']).'</div></details>';
+}
+function contact(array $v,array $tokens,?array $action): string {
+    $existing=json_encode([$v['contact'],$action],JSON_THROW_ON_ERROR);
+    $items=[rich($v['contact'],$tokens)];
+    foreach (['address','telephone','email','website'] as $key) {
+        if (empty($v[$key]) || str_contains($existing,'{{'.$key.'}}') || str_contains($existing,'{{'.$key.'_href}}')) continue;
+        $url = $tokens['{{'.$key.'_href}}'] ?? ($key==='website' ? $v['website'] : '');
+        $label = $key==='website' ? 'Website' : $v[$key];
+        $items[] = safeLink($url) ? '<a href="'.esc($url).'">'.esc($label).'</a>' : esc($label);
+    }
+    $line=implode(' <span class="sep">·</span> ',array_filter($items));
+    return $line ? '<p class="venue-meta">'.$line.'</p>' : '';
+}
+function card(array $p): string {
+    $v=$p['venue']; $tokens=fields($v);
+    $header='<h3>'.esc($v['name']).'</h3>';
+    if ($p['filtered']) $header='<div class="listing-heading">'.$header.dogBadge($v['dog'],$v['name']).'</div>';
+    $pills=implode(' ',array_map(fn($pill)=>rich($pill,$tokens),$p['pills']));
+    $attrs=' data-venue-id="'.esc($v['id']).'"';
+    $description=rich($p['description'] ?? $v['description'],$tokens);
+    $meta=contact($v,$tokens,$p['link']);
+    if ($p['layout']==='card') {
+        return '<div class="card-body"'.$attrs.'>'.$header.($pills ? '<p>'.$pills.'</p>' : '').$meta.$description.rich($p['link'],$tokens).'</div>';
+    }
+    if ($p['filtered']) $attrs.=' data-listing-id="'.esc($p['slot']).'" data-dog-friendly="'.($v['dog']['friendly']?'true':'false').'"';
+    if ($p['anchor']) $attrs.=' id="'.esc($p['anchor']).'"';
+    return '<div class="venue"'.$attrs.'><div class="venue-head">'.$header.' '.$pills.'</div>'.$meta.$description.'</div>';
+}
+function credits(array $rows): string {
+    $seen=[]; $html='';
+    foreach ($rows as $p) {
+        $v=$p['venue'];
+        if (isset($seen[$v['id']])) continue;
+        $seen[$v['id']]=true;
+        $notes=[]; $covered=[];
+        foreach ($p['evidence'] as $e) {
+            if (in_array($e['kind'],['editorial review','directory review','dog access'],true)) {
+                foreach ($e['source_urls'] as $url) $covered[$url]=true;
+            }
+        }
+        foreach ($p['evidence'] as $e) {
+            $urls=$e['source_urls'];
+            if ($e['kind']==='listing link' || $e['kind']==='published credit') {
+                if ($urls && !array_diff($urls,array_keys($covered))) continue;
+            }
+            if ($e['kind']==='dog access' && !$urls && $e['status']==='unknown') continue;
+            $text=esc($e['scope']);
+            if ($e['kind']!=='published credit' && $e['checked_on']) $text.=' · Checked '.esc($e['checked_on']);
+            if ($e['source_date_note']) $text.='. '.esc($e['source_date_note']);
+            foreach ($urls as $url) {
+                if (preg_match('~^https?://~i',$url) && safeLink($url)) $text.=' <a href="'.esc($url).'">'.esc(parse_url($url,PHP_URL_HOST) ?: $url).'</a>';
+            }
+            $notes[$text]=true;
+        }
+        if ($notes) $html.='<li><strong>'.esc($v['name']).'</strong> '.implode('<br>',array_keys($notes)).'</li>';
+    }
+    return $html;
+}
+function structured(array $node,array $names): array {
+    if (isset($node['name'],$names[$node['name']]) && in_array($node['@type'] ?? '', ['GovernmentOffice'],true)) {
+        return entity($node,$names[$node['name']]);
+    }
+    if (($node['@type'] ?? '')==='ItemList') {
+        foreach ($node['itemListElement'] as &$entry) {
+            $name=$entry['item']['name'];
+            if (isset($names[$name])) $entry['item']=entity($entry['item'],$names[$name]);
+        }
+    }
+    return $node;
+}
+function entity(array $node,array $p): array {
+    $v=$p['venue']; $node['name']=$v['name'];
+    $node['@id']='https://discoverhighworth.com/#venue-'.$v['id'];
+    foreach (['address'=>'address','telephone'=>'telephone','email'=>'email','url'=>'website'] as $key=>$field) {
+        // A map, event organiser, neighbouring shop or directory is a useful link
+        // without being the business's own website.
+        if ($key==='url' && (!isset($node[$key]) || in_array($v['id'],['highworth-hardware','tasty-garden'],true))) {
+            unset($node[$key]);
+            continue;
+        }
+        if (!empty($v[$field])) $node[$key]=$v[$field];
+        else unset($node[$key]);
+    }
+    if ($p['schema_description']) $node['description']=html_entity_decode(strip_tags(rich($p['description'] ?? $v['description'],fields($v))),ENT_QUOTES|ENT_HTML5,'UTF-8');
+    return $node;
+}
+function renderPage(string $html,array $rows): string {
+    $slots=[]; $names=[]; $cards=[];
+    foreach ($rows as $p) {
+        $slots[$p['slot']]=$p;
+        if ($p['schema_name']) $names[$p['schema_name']]=$p;
+        if ($p['layout']==='card' && $p['filtered']) $cards[$p['slot']]=$p['venue']['dog']['friendly'];
+    }
+    $html=preg_replace_callback('~<div class="card"[^>]*>~',function($m) use($cards) {
+        if (!preg_match('~data-listing-id="([^"]+)"~',$m[0],$id) || !array_key_exists($id[1],$cards)) return $m[0];
+        return preg_replace('~data-dog-friendly="(?:true|false)"~','data-dog-friendly="'.($cards[$id[1]]?'true':'false').'"',$m[0]);
+    },$html);
+    $count=0;
+    $html=preg_replace_callback('~<!--dh-listing ([a-z0-9-]+)-->.*?<!--/dh-listing-->~s',function($m) use(&$slots) {
+        if (!isset($slots[$m[1]])) throw new RuntimeException('Missing listing '.$m[1]);
+        $p=$slots[$m[1]]; unset($slots[$m[1]]);
+        return card($p);
+    },$html,-1,$count);
+    if ($slots || !$count) throw new RuntimeException('Directory template and database differ');
+    $inserted=false;
+    $html=preg_replace_callback('~<!--dh-credits-->.*?<!--/dh-credits-->~s',function() use(&$inserted,$rows) {
+        if ($inserted) return '';
+        $inserted=true;
+        return credits($rows);
+    },$html);
+    if (!$inserted) throw new RuntimeException('Missing listing credits');
+    $html=preg_replace('~<h3>Additional listing checks</h3>\s*<ul class="listing-source-notes">\s*</ul>~','',$html);
+    return preg_replace_callback('~(<script type="application/ld\+json">)(.*?)(</script>)~s',function($m) use($names) {
+        $json=json_decode($m[2],true,512,JSON_THROW_ON_ERROR);
+        $json['@graph']=array_map(fn($n)=>structured($n,$names),$json['@graph']);
+        return $m[1].json_encode($json,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).$m[3];
+    },$html);
+}
+function loadRows(PDO $db,string $page): array {
+    $q=$db->prepare("SELECT (to_jsonb(p) || jsonb_build_object('venue',to_jsonb(v),'evidence',
+        COALESCE((SELECT jsonb_agg(to_jsonb(e) ORDER BY e.id) FROM venue_evidence e WHERE e.venue_id=v.id),'[]'::jsonb)))::text
+        FROM venue_placement p JOIN venue v ON v.id=p.venue_id WHERE p.page=? ORDER BY v.name,p.slot");
+    $q->execute([$page]);
+    return array_map(fn($r)=>json_decode($r,true,512,JSON_THROW_ON_ERROR),$q->fetchAll(PDO::FETCH_COLUMN));
+}
+if (PHP_SAPI !== 'cli') {
+    $page=ltrim($_SERVER['DOCUMENT_URI'],'/');
+    if (str_ends_with($page,'/')) $page.='index.html';
+    if (!preg_match('~^(?:visit|do|residents|town|council)/[a-z-]+\.html$~D',$page)) {
+        http_response_code(404); exit;
+    }
+    $file=dirname(__DIR__,2).'/releases/'.basename(__DIR__).'/'.$page;
+    if (!is_file($file)) { http_response_code(404); exit; }
+    $template=file_get_contents($file);
+    try {
+        $db=new PDO('pgsql:host=/var/run/postgresql;dbname=discover_highworth;connect_timeout=2','highworth_web',null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+        $response=renderPage($template,loadRows($db,$page));
+        header('X-Discover-Highworth-Listings: postgresql');
+        echo $response;
+    } catch (Throwable $err) {
+        error_log('Directory fallback for '.$page.': '.$err->getMessage());
+        header('X-Discover-Highworth-Listings: snapshot');
+        header('Cache-Control: no-store');
+        echo $template;
+    }
+}

@@ -53,8 +53,9 @@ def switch(target):
 
 record = records / release_id
 record.mkdir(parents=True)
-shutil.copyfile(upload / 'visit-hours.php', record / 'visit-hours.php')
-subprocess.run(['php', '-l', str(record / 'visit-hours.php')], check=True)
+for script in ('visit-hours.php', 'listings.php'):
+    shutil.copyfile(upload / script, record / script)
+    subprocess.run(['php', '-l', str(record / script)], check=True)
 try:
     config.write_text((upload / 'nginx.conf').read_text().replace('RELEASE_ID', release_id))
     subprocess.run(['nginx', '-t'], check=True)
@@ -81,7 +82,15 @@ try:
         request = urllib.request.Request('http://127.0.0.1/' + name,
                                          headers={'Host': 'discoverhighworth.com'})
         with urllib.request.urlopen(request, timeout=10) as response:
-            if response.status != 200 or hashlib.sha256(response.read()).hexdigest() != expected:
+            body = response.read()
+            template = (release / name).read_bytes()
+            if name.endswith('.html') and b'<!--dh-listing ' in template:
+                correct = (response.headers.get('X-Discover-Highworth-Listings') == 'postgresql'
+                           and body.count(b' data-venue-id="') == template.count(b'<!--dh-listing ')
+                           and b'<!--dh-listing ' not in body)
+            else:
+                correct = hashlib.sha256(body).hexdigest() == expected
+            if response.status != 200 or not correct:
                 raise RuntimeError('Origin verification failed: ' + name)
 except Exception:
     if previous:

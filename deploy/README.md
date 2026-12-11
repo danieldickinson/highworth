@@ -93,7 +93,7 @@ to protect subsequent edits. The initial PostgreSQL custom-format dump is stored
 under `/srv/discover-highworth/backups/initial-schedules.pgcustom`. Restore with
 pg_restore into a fresh database with highworth_web already provisioned.
 
-Business details, owner verification and moderated edits are future migrations.
+Owner verification and moderated edits are future migrations.
 
 On 11 December 2026 the database was restored and verified on PostgreSQL 19.0
 from the official PGDG repository. Cluster `19/main` serves port 5432. The retired PostgreSQL 18 cluster and its
@@ -102,3 +102,39 @@ The custom-format database dump and role backup are in the root-only directory
 `/srv/discover-highworth/backups/pre-pg19-Jhp7nXX8/`. Any changes made after
 cutover exist on 19. Recovery to version 18 would require reinstalling it and
 restoring the backup.
+
+## Venue and business listings
+
+PostgreSQL serves directory entries in the initial HTML response on the six Visit
+pages, Local Services, four activity guides, Charities, History, Railway and Council.
+The same venue ID is used for shared details, scoped source checks and structured
+data. Page placements retain their layout, topic-specific copy and existing filter
+keys. The centre and its shop share a venue but keep their previous schedule keys.
+The web role can only read the directory. Owner editing is a later stage.
+
+Edit `venue` for a shared name, contact detail, dog policy or default description.
+Edit `venue_placement` for a page-specific description. If a placement description
+is null it inherits the venue description. Contact and description fragments are
+structured text and allowlisted elements. Tokens such as `{{telephone}}` and
+`{{telephone_href}}` resolve from shared fields. Keep role-specific contacts,
+such as the Forget-Me-Not transport number, labelled in the contact array.
+Record each change and its evidence in the same transaction. In `venue_evidence`
+retain the claim in `scope`, its source URLs, the actual check date in `checked_on`
+and any publication date or qualification in `source_date_note`. A missing check
+date means unknown. A link alone is not evidence of a completed review.
+
+Initial import into a database containing the opening schedules (run once):
+
+```sh
+python3 database/import_listings.py /tmp/listings.json
+python3 database/migration_stream.py /tmp/listings.json | psql -X -v ON_ERROR_STOP=1 -d discover_highworth
+```
+
+The extractor needs beautifulsoup4 and the reviewed HTML and JSON files. Running
+the import twice fails without overwriting edits. The HTML comments around the
+original records mark the slots for the live renderer and preserve a static
+snapshot for local previews, GitHub Pages and database outages. Do not rerun the
+import on routine releases. The response header `X-Discover-Highworth-Listings`
+reports `postgresql` or `snapshot`. The deployer requires database rendering on
+every marked page before accepting a release. Restoring a previous site release
+leaves the additive directory tables and their contents intact.
