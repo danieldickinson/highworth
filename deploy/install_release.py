@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tarfile
 import urllib.request
 
@@ -61,10 +62,21 @@ try:
     subprocess.run(['systemctl', 'reload', 'nginx'], check=True)
     request = urllib.request.Request('http://127.0.0.1/api/visit-hours',
                                      headers={'Host': 'discoverhighworth.com'})
-    with urllib.request.urlopen(request, timeout=10) as response:
-        data = json.load(response)
-        if data.get('schema_version') != 1 or not isinstance(data.get('records'), dict):
-            raise RuntimeError('Database schedule endpoint failed verification')
+    # nginx reload returns before the new workers begin serving requests.
+    for attempt in range(20):
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                if response.headers.get('X-Discover-Highworth-Release') == release_id:
+                    data = json.load(response)
+                    if data.get('schema_version') != 1 or not isinstance(data.get('records'), dict):
+                        raise RuntimeError('Database schedule endpoint failed verification')
+                    break
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or error.headers.get('X-Discover-Highworth-Release') == release_id:
+                raise
+        time.sleep(0.25)
+    else:
+        raise RuntimeError('New nginx release did not become ready')
     for name, expected in manifest.items():
         request = urllib.request.Request('http://127.0.0.1/' + name,
                                          headers={'Host': 'discoverhighworth.com'})
