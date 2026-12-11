@@ -76,7 +76,7 @@ GitHub Pages remains configured for fallback; its workflow is manual.
 
 ## PostgreSQL opening schedules
 
-PostgreSQL 18 on srv-macmini hosts the `discover_highworth` database. The six Visit pages
+PostgreSQL 19 on srv-macmini hosts the `discover_highworth` database. The six Visit pages
 read `/api/visit-hours` on production. The PHP-FPM pool runs as `highworth_web`,
 authenticates through the local PostgreSQL socket and has SELECT access to
 `public.opening_schedule`. Each release includes its PHP endpoint outside the public web root.
@@ -94,3 +94,10 @@ under `/srv/discover-highworth/backups/initial-schedules.pgcustom`. Restore with
 pg_restore into a fresh database with highworth_web already provisioned.
 
 Business details, owner verification and moderated edits are future migrations.
+
+On 11 December 2026 the database was restored and verified on PostgreSQL 19.0
+from the official PGDG repository. Cluster `19/main` serves port 5432. Cluster
+`18/main` is stopped with manual startup and retains the pre-upgrade data.
+The custom-format database dump and role backup are in the root-only directory
+`/srv/discover-highworth/backups/pre-pg19-Jhp7nXX8/`. Any changes made after
+cutover exist on 19; account for them before rolling back to the older cluster.
