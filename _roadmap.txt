@@ -21,6 +21,7 @@ When received:
 - Check mobile/desktop behaviour and links, then publish the update.
 
 Already delivered:
+- Media library with private uploads, credits, reusable page and listing photos, and archiving.
 - PostgreSQL map editing for defibrillators, dog bins and ghost stories.
 - Maps → what3words supports private drafts, dated evidence and confirmed links
   in the map popups and defibrillator lists. Matching and confirmation are manual.

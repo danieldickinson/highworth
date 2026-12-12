@@ -7,12 +7,14 @@
 <link rel="stylesheet" href="/editor.css">
 <script src="/editor.js" defer></script>
 <script src="/maps.js" defer></script>
+<script src="/media.js" defer></script>
 </head>
 <body>
-<header><div class="brand"><span class="crest" aria-hidden="true">H</span> Discover Highworth</div><div class="modes"><button id="directoryMode" aria-pressed="true">Listings</button><button id="pagesMode" aria-pressed="false">Pages</button><button id="mapsMode" aria-pressed="false">Maps</button></div><a href="https://discoverhighworth.com/" target="_blank" rel="noopener">View website ↗</a></header>
+<header><div class="brand"><span class="crest" aria-hidden="true">H</span> Discover Highworth</div><div class="modes"><button id="directoryMode" aria-pressed="true">Listings</button><button id="pagesMode" aria-pressed="false">Pages</button><button id="mapsMode" aria-pressed="false">Maps</button><button id="mediaMode" aria-pressed="false">Media</button></div><a href="https://discoverhighworth.com/" target="_blank" rel="noopener">View website ↗</a></header>
 <main>
 <aside>
 <div class="row"><h1>Listings</h1><button id="new" disabled>＋ New listing</button></div>
+<select id="mediaFilter" hidden aria-label="Filter photographs"><option value="active">All active photos</option><option value="uploads">Uploaded</option><option value="external">Wikimedia Commons</option><option value="unused">Unused</option><option value="archived">Archived</option></select>
 <div id="mapFilters" hidden>
 <select id="layer" aria-label="Choose map"><option value="aed">Defibrillators</option><option value="bin">Dog waste bins</option><option value="story">Ghost stories</option></select>
 <select id="pinStatus" aria-label="Location status"><option value="all">All locations</option><option value="live">Published</option><option value="verified">Verified what3words</option><option value="pending">Without verified address</option><option value="archived">Archived</option></select>

@@ -62,6 +62,7 @@ function card(array $p): string {
     $pills=implode(' ',array_map(fn($pill)=>rich($pill,$tokens),$p['pills']));
     $attrs=' data-venue-id="'.esc($v['id']).'"';
     $description=rich($p['description'] ?? $v['description'],$tokens);
+    if (!empty($p['photo'])) $description=photoFigure($p['photo']).$description;
     $meta=contact($v,$tokens,$p['link']);
     if (!$p['filtered'] && !empty($p['schedule'])) {
         $description.='<details class="opening-details"><summary>Published opening hours</summary><p>'.
@@ -207,6 +208,7 @@ function renderPage(string $html,array $rows): string {
 }
 function loadRows(PDO $db,string $page): array {
     $q=$db->prepare("SELECT (to_jsonb(p) || jsonb_build_object('venue',to_jsonb(v),
+        'photo',(SELECT to_jsonb(m) FROM public_photo m WHERE m.id=v.photo_id),
         'schedule',(SELECT to_jsonb(s) FROM opening_schedule s WHERE s.venue_id=v.id ORDER BY (s.listing_id=p.slot) DESC, s.listing_id LIMIT 1),
         'evidence',
         COALESCE((SELECT jsonb_agg(to_jsonb(e) ORDER BY e.id) FROM venue_evidence e WHERE e.venue_id=v.id),'[]'::jsonb)))::text

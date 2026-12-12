@@ -28,12 +28,12 @@ class Editor(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' https://tile.openstreetmap.org https://highworthtowncouncil.gov.uk; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://tile.openstreetmap.org https://highworthtowncouncil.gov.uk; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(content)
 
     def do_GET(self):
-        files = {'/': ('index.html', 'text/html'), '/maps.js': ('maps.js', 'text/javascript'), '/editor.js': ('editor.js', 'text/javascript'),
+        files = {'/': ('index.html', 'text/html'), '/media.js': ('media.js', 'text/javascript'), '/maps.js': ('maps.js', 'text/javascript'), '/editor.js': ('editor.js', 'text/javascript'),
                  '/editor.css': ('editor.css', 'text/css')}
         if self.headers.get('Host') != host or self.path not in files:
             return self.respond(404, b'{}')
@@ -45,11 +45,11 @@ class Editor(BaseHTTPRequestHandler):
                 or not secrets.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + token)):
             return self.respond(403, b'{"error":"Reopen the editor from its launcher."}')
         size = self.headers.get('Content-Length', '')
-        if not size.isdecimal() or not 0 < int(size) <= 1000000:
+        if not size.isdecimal() or not 0 < int(size) <= 29000000:
             return self.respond(400, b'{"error":"Invalid request size."}')
         try:
             result = subprocess.run(command, input=self.rfile.read(int(size)), stdout=subprocess.PIPE,
-                                    timeout=20, check=True)
+                                    timeout=35, check=True)
             json.loads(result.stdout)
             self.respond(200, result.stdout)
         except (OSError, ValueError, subprocess.SubprocessError):

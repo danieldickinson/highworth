@@ -160,8 +160,8 @@ files reflect the original launch snapshot and require separate refresh.
 The private backend is installed separately from nginx releases. On a fresh
 host provision a system user highworth_editor without a shell, run
 `admin/schema.sql` once as the database owner after importing venues, and
-install `admin/editor.php`, `admin/pages.php` and `admin/maps.php` root-owned under
-`/srv/discover-highworth/editor/`. Copy `database/listings.php`, `database/maps.php` and
+install `admin/editor.php`, `admin/pages.php`, `admin/maps.php`, `admin/media.php` and `admin/convert_photo.py` root-owned under
+`/srv/discover-highworth/editor/`. Copy `database/listings.php`, `database/maps.php`, `database/media.php` and
 `database/pages.php` into `/srv/discover-highworth/database/` for previews.
 The editor uses local peer authentication. Keep both sets of scripts in sync.
 The editor files are excluded from the public package.
@@ -176,7 +176,7 @@ CLI editor. Sessions expire after 30 minutes idle or eight hours total.
 The local launcher remains available for maintenance.
 
 Install the hosted files from admin/ (hosted.py, index.html, editor.css,
-editor.js, maps.js, login.html, login.js, requirements.txt) in
+editor.js, maps.js, media.js, login.html, login.js, requirements.txt) in
 `/srv/discover-highworth/admin` as root. Create a Python venv there named
 venv, install requirements.txt and install highworth-admin.service under
 /etc/systemd/system. Before starting a fresh instance, create
@@ -227,7 +227,7 @@ The public renderer reads sections and venue records in one database snapshot.
 `X-Discover-Highworth-Content: postgresql` identifies live HTML. The release HTML
 provides the page shell, metadata, scripts and a static outage fallback
 (`snapshot`), which can predate admin edits. Scripts, static map snapshots,
-media files and SEO metadata remain release-managed. To change a protected
+site artwork and SEO metadata remain release-managed. To change a protected
 layout, migrate its pattern and fields together after testing on a copy.
 Routine releases leave all page records intact. Rolling back to a release
 from before this migration stops rendering page edits but retains the data.
@@ -277,3 +277,49 @@ fallback behaviour and are not refreshed automatically after portal edits.
 To test a fresh disposable dh_editor_trial copy with the trial backend
 installed under editor-trial, run `python3 admin/check_maps.py` on the server.
 This test writes synthetic records only to the disposable database.
+
+## Media library
+
+**Media → Upload** accepts one still JPEG, PNG, WebP or HEIC at a time.
+The limits are 20 MiB, 52 megapixels and 16,000 pixels per side. Confirm
+permission and give the photo a title, accessible description and credit.
+The server applies orientation, strips embedded metadata and stores WebP
+copies up to 2048, 800 and 300 pixels on the long edge. Keep originals
+separately. The PostgreSQL dump includes all three copies and the credits.
+
+**Pages** can replace or remove photos in their original slots and append
+photos to the end of a section. Specific captions and descriptions override
+the defaults. **Listings** supports a shared photo wherever the venue
+appears. Uploads stay private until a placement is published. Removing the
+last visible placement removes access through the public endpoint. Previously
+downloaded copies cannot be recalled. Archive unused assets to hide them
+from the picker or restore them from the archive. Changes to shared details
+affect all uses and the previous metadata is recorded in media_revision.
+
+Existing Wikimedia photographs remain linked to their original sources.
+The import uses live page records, deduplicates equivalent source URLs,
+retains per-page captions and keeps the council crest and AED map separate.
+Editorial references in the page credits remain editable in Pages. Review
+these when replacing a photograph.
+
+Install the dedicated converter environment on the server as root. Keep
+the converter and PHP files in the private editor directory. The hosted
+gateway and the SSH launcher both use that backend.
+
+```sh
+python3 -m venv /srv/discover-highworth/photo-venv
+/srv/discover-highworth/photo-venv/bin/python -m pip install --only-binary=:all: -r admin/photo-requirements.txt
+/srv/discover-highworth/photo-venv/bin/python admin/check_conversion.py
+```
+
+Back up first. With the previous schemas installed, run the one-time
+`php database/import_media.php --trial` as database owner on an isolated
+dh_editor_trial copy. From the server base directory, run
+`python3 media-trial/admin/check_media.py` with editor-trial pointing at
+the staged admin directory. These checks write only to the trial database.
+Run `php database/import_media.php --live` once as database owner for the
+reviewed production import. Never reimport on release. Deploy the matching
+renderer and /media/ route, update the private editor and hosted files,
+then restart highworth-admin. Preserve the passkey store. The web role
+can read visible images only. Original static HTML is still the outage
+snapshot and does not download library edits.

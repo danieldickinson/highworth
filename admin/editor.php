@@ -5,6 +5,7 @@ if (PHP_SAPI !== 'cli') exit;
 date_default_timezone_set('Europe/London');
 require_once __DIR__.'/pages.php';
 require_once __DIR__.'/maps.php';
+require_once __DIR__.'/media.php';
 require_once __DIR__.'/../database/listings.php';
 function requireInput(bool $ok, string $message): void {
     if (!$ok) throw new InvalidArgumentException($message);
@@ -150,6 +151,9 @@ function save(array $data): array {
            encode($v['contact']),encode($v['description']),$dog?encode($dog):null,$v['published']?'true':'false',$id];
     if ($new) query('INSERT INTO venue(name,address,telephone,email,website,contact,description,dog,published,id) VALUES(?,?,?,?,?,?,?,?,?,?)',$args);
     else query('UPDATE venue SET name=?,address=?,telephone=?,email=?,website=?,contact=?,description=?,dog=?,published=? WHERE id=?',$args);
+    $photo=$v['photo_id']??null;
+    if ($photo!==null) activePhoto($photo);
+    query('UPDATE venue SET photo_id=? WHERE id=?',[$photo,$id]);
     query('INSERT INTO listing_revision(venue_id,previous_record) VALUES(?,?)',[$id,$new?null:encode($old)]);
     $pages=[]; $slots=[];
     $prior=array_column($old['placements'],null,'page');
@@ -193,6 +197,9 @@ try {
     $result=match ($input['action']) {
         'list'=>['items'=>catalogue(),'targets'=>rows("SELECT json_build_object('page',page,'slot',slot,'name',name,'filtered',filtered)
                 FROM venue_placement p JOIN venue v ON v.id=p.venue_id WHERE after_slot IS NULL ORDER BY page,name")],
+        'media'=>mediaCatalogue(),
+        'saveMedia'=>saveMedia($input['photo']),
+        'mediaPreview'=>mediaPreview($input['ids'],($input['detail']??false)===true),
         'maps'=>mapCatalogue(),
         'saveLocation'=>saveLocation($input['location']),
         'pages'=>rows("SELECT json_build_object('path',path,'name',name,'version',version,'updated_at',updated_at)

@@ -54,7 +54,7 @@ def switch(target):
 
 record = records / release_id
 record.mkdir(parents=True)
-for script in ('visit-hours.php', 'listings.php', 'pages.php', 'maps.php'):
+for script in ('visit-hours.php', 'listings.php', 'pages.php', 'maps.php', 'media.php', 'photo.php'):
     shutil.copyfile(upload / script, record / script)
     subprocess.run(['php', '-l', str(record / script)], check=True)
 try:

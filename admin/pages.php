@@ -3,10 +3,11 @@ declare(strict_types=1);
 require_once __DIR__.'/../database/pages.php';
 
 function getPage(string $path, bool $lock=false): array {
+    global $db;
     $result=rows("SELECT to_jsonb(p) FROM content_page p WHERE path=?".($lock?' FOR UPDATE':''),[$path]);
     requireInput(count($result)===1,'Page not found.');
     $page=$result[0];
-    $page['sections']=rows("SELECT to_jsonb(s) FROM content_section s WHERE page=? ORDER BY position",[$path]);
+    $page['sections']=placedPhotos($db,rows("SELECT to_jsonb(s) FROM content_section s WHERE page=? ORDER BY position",[$path]));
     return $page;
 }
 
@@ -14,6 +15,7 @@ function publicPageData(array $page): array {
     foreach ($page['sections'] as &$section) {
         $section['listings']=substr_count($section['pattern'],'<!--dh-listing ');
         $section['mapFields']=mapFields($section['pattern']);
+        $section['photoSlots']=photoSlots($section['pattern']);
         unset($section['pattern']);
     }
     return $page;
@@ -47,7 +49,8 @@ function updatePage(array $input,bool $preview): array {
             unset($original[$id]);
         }
         requireInput(count($submitted['fields'])===count($block['fields']),'Unexpected fields in this section.');
-        $managed=mapFields($block['pattern']);
+        $managed=array_merge(mapFields($block['pattern']),...photoSlots($block['pattern']));
+        $block['photos']=photoPlacements($block,$submitted['photos']??$block['photos']??[]);
         foreach ($block['fields'] as $i=>$field) {
             if (in_array($i,$managed,true)) continue;
             $value=pageText($submitted['fields'][$i]['value']);
@@ -81,7 +84,7 @@ function updatePage(array $input,bool $preview): array {
     // Render before committing too, so an invalid combination never replaces a live page.
     $target=$path==='@shared'?'visit/pub-guide.html':$path;
     $other=$path==='@shared'?$target:'@shared';
-    $body=pageBody(array_merge($blocks,getPage($other)['sections']),$target);
+    $body=pageBody($db,array_merge($blocks,getPage($other)['sections']),$target,true);
     if (str_contains($body,'<!--dh-listing ')) {
         $body=renderPage($body,loadRows($db,$target));
     }
@@ -92,11 +95,16 @@ function updatePage(array $input,bool $preview): array {
         $fields=encode($block['fields']);
         $additions=encode($block['additions']);
         if ($block['id']===null) {
-            query("INSERT INTO content_section(page,position,kind,title,pattern,fields,additions) VALUES(?,?,'custom',?,?,?,?)",
-                  [$path,$block['position'],$block['title'],$block['pattern'],$fields,$additions]);
+            $block['id']=query("INSERT INTO content_section(page,position,kind,title,pattern,fields,additions) VALUES(?,?,'custom',?,?,?,?) RETURNING id",
+                  [$path,$block['position'],$block['title'],$block['pattern'],$fields,$additions])->fetchColumn();
         } else {
             query('UPDATE content_section SET position=?,fields=?,additions=? WHERE page=? AND id=?',
                   [$block['position'],$fields,$additions,$path,$block['id']]);
+        }
+        query('DELETE FROM section_photo WHERE section_id=?',[$block['id']]);
+        foreach ($block['photos'] as $photo) {
+            query('INSERT INTO section_photo(section_id,slot,asset_id,alt,caption) VALUES(?,?,?,?,?)',
+                [$block['id'],$photo['slot'],$photo['asset_id'],$photo['alt'],$photo['caption']]);
         }
     }
     query('UPDATE content_page SET version=version+1,updated_at=now() WHERE path=?',[$path]);

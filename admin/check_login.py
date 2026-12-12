@@ -32,6 +32,9 @@ def run():
 
     assert post('/api', action='list').status_code == 401
     assert post('/api', action='publishPage').status_code == 401
+    assert client.get('/media.js',base_url=hosted.ORIGIN,headers=headers).status_code == 404
+    for action in ('media','saveMedia','mediaPreview'):
+        assert post('/api', action=action).status_code == 401
     assert post('/api', action='maps').status_code == 401
     assert post('/api', action='saveLocation').status_code == 401
     assert post('/options', code='bad').status_code == 403
@@ -62,16 +65,18 @@ def run():
     assert post('/verify', ticket=options['ticket'], credential=cred).status_code == 200
     assert post('/verify', ticket=options['ticket'], credential=cred).status_code == 403
     assert client.get('/',base_url=hosted.ORIGIN,headers=headers).data == (hosted.ROOT/'index.html').read_bytes()
+    assert client.get('/media.js',base_url=hosted.ORIGIN,headers=headers).data == (hosted.ROOT/'media.js').read_bytes()
     with patch('hosted.subprocess.run') as backend:
         backend.return_value.stdout = b'{"items":[]}'
         assert post('/api', action='list').json == {'items':[]}
-        for action in ('pages','page','previewPage','publishPage','maps','saveLocation'):
+        for action in ('pages','page','previewPage','publishPage','maps','saveLocation','media','saveMedia','mediaPreview'):
             assert post('/api', action=action).status_code == 200
         headers['Origin'] = 'https://example.org'
         assert post('/api',action='save').status_code == 403
         assert post('/api',action='publishPage').status_code == 403
         assert post('/api', action='saveLocation').status_code == 403
-        assert backend.call_count == 7
+        assert post('/api', action='saveMedia').status_code == 403
+        assert backend.call_count == 10
     print('PASS registration, single owner, logout, sign-in, replay rejection, editor and cross-origin checks')
 
 

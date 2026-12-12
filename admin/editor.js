@@ -36,6 +36,7 @@ function notice(text, error=false) {
 async function api(action, args={}) {
   const res = await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json',...(token ? {Authorization:'Bearer '+token} : {})},
     body:JSON.stringify({action,...args})});
+  if (res.status===413) throw new Error('Upload too large. Choose a photograph up to 20 MB.');
   const result = await res.json();
   if (result.error) throw new Error(result.error);
   return result;
@@ -48,7 +49,9 @@ function setDirty(value=true) {
 function lock(value) {
   busy = value;
   for (const node of [panel,$('tabs'),$('list')]) node.inert = value;
-  $('mapsMode').disabled = $('layer').disabled = $('pinStatus').disabled = $('directoryMode').disabled = $('pagesMode').disabled = $('new').disabled = $('reload').disabled = value;
+  for (const id of ['mediaMode','mediaFilter','mapsMode','layer','pinStatus','directoryMode','pagesMode','new','reload']) {
+    $(id).disabled=value;
+  }
   setDirty(dirty);
 }
 function field(parent, label, obj, key, type='text', full=false, choices=null) {
@@ -113,7 +116,9 @@ async function openItem(id,force=false) {
   if (!force && !canLeave()) return;
   lock(true);notice('Loading listing…');
   try {
-    record=await api('get',{id});
+    const next=await api('get',{id});
+    if (next.venue.photo_id) library=await api('media');
+    record=next;
     tab='Listing';setDirty(false);notice('');render();
   } catch(e) { notice(e.message,true); }
   finally { lock(false); }
@@ -207,6 +212,7 @@ function listing() {
   field(g,'Telephone',v,'telephone','tel');field(g,'Email',v,'email','email');
   field(g,'Website or information link',v,'website','url',true);
   description(g,v,'Shared description');
+  listingPhoto(g);
   panel.append(hint('Fields such as {{name}} and {{telephone}} follow the shared details automatically.'));
   if (v.contact.length) {
     const d=detail(panel,'Additional contacts, link labels and map');
@@ -333,6 +339,7 @@ function sources() {
 function review() {
   const v=record.venue;
   panel.append(el('h3',v.published?'Ready to publish':'Archive on all pages'),hint('Saving updates the live website immediately.'));
+  if (v.photo_id) listingPhoto(panel,true);
   const tokens={...v,website_host:v.website?.split('/')[2]||''};
   const expand=s=>s.replace(/\{\{(\w+)\}\}/g,(_,k)=>tokens[k]||'');
   for (const p of record.placements) {
@@ -422,9 +429,13 @@ function showDocuments() {
     $('list').append(b);
   }
 }
-function showMode(usePages,useMaps=false) {
+function showMode(usePages,useMaps=false,useMedia=false) {
+  clearPreview();mediaMode=useMedia;
+  $('mediaMode').setAttribute('aria-pressed',String(useMedia));
+  $('mediaFilter').hidden=!useMedia;
+  $('tabs').hidden=useMedia;
   pageMode=usePages;mapMode=useMaps;
-  $('directoryMode').setAttribute('aria-pressed',String(!usePages && !useMaps));
+  $('directoryMode').setAttribute('aria-pressed',String(!usePages && !useMaps && !useMedia));
   $('mapsMode').setAttribute('aria-pressed',String(useMaps));
   $('mapFilters').hidden=!useMaps;
   $('new').textContent=useMaps?'＋ New location':'＋ New listing';
@@ -443,6 +454,17 @@ function showMode(usePages,useMaps=false) {
   $('save').onclick=useMaps?savePin:usePages?publishArticle:save;
   $('cancel').onclick=useMaps?openMaps:usePages?()=>openDocument(article.path):()=>openItem(record.version?record.venue.id:catalogue[0].id);
   $('reload').onclick=useMaps?openMaps:usePages?()=>openDocument(article.path,true):start;
+  if (useMedia) {
+    $('new').textContent='＋ Upload';$('new').onclick=()=>choosePhoto(null);
+    document.querySelector('.filters').hidden=true;
+    document.querySelector('aside h1').textContent='Media';
+    $('list').setAttribute('aria-label','Photographs');
+    $('search').placeholder='Search photos or credits';
+    $('search').setAttribute('aria-label',$('search').placeholder);
+    $('search').oninput=photoList;
+    $('save').onclick=savePhoto;
+    $('cancel').onclick=$('reload').onclick=openMedia;
+  }
   setDirty(false);
   notice('');
 }
@@ -452,6 +474,7 @@ async function openDocument(path,refresh=false) {
   try {
     const items=refresh || !pageMode ? await api('pages') : documents;
     const data=await api('page',{path});
+    library=await api('media');
     if (!pageMode) showMode(true);
     documents=items;
     selected=0;
@@ -461,11 +484,12 @@ async function openDocument(path,refresh=false) {
   finally {lock(false);}
 }
 async function switchToListings() {
-  if ((!pageMode && !mapMode) || !canLeave()) return;
+  if ((!pageMode && !mapMode && !mediaMode) || !canLeave()) return;
   lock(true);
   try {
     const data=await api('list');
     const first=await api('get',{id:record?.version?record.venue.id:data.items[0].id});
+    if (first.venue.photo_id) library=await api('media');
     showMode(false);
     populateCatalogue(data);
     record=first;tab='Listing';render();
@@ -534,7 +558,7 @@ function editSection() {
     const term=find.value.trim().toLowerCase();
     if (!term) return;
     for (const [idx,s] of parts.entries()) {
-      const values=[...s.fields.filter((_,i)=>!s.mapFields?.includes(i)).map(f=>f.value),...s.additions.flatMap(a=>a.type==='link'?[a.text,a.url]:[a.text])];
+      const values=[...s.fields.filter((_,i)=>!s.mapFields?.includes(i) && !managedPhoto(s,i)).map(f=>f.value),...s.additions.flatMap(a=>a.type==='link'?[a.text,a.url]:[a.text])];
       const index=values.findIndex(v=>v.toLowerCase().includes(term));
       if (index===-1) continue;
       const target=values[index];
@@ -558,7 +582,7 @@ function editSection() {
     'Links and highlighted words have separate fields. Use Preview to read the full text.'));
   const form=grid(panel);
   for (const [i,f] of part.fields.entries()) {
-    if (part.mapFields?.includes(i)) continue;
+    if (part.mapFields?.includes(i) || managedPhoto(part,i)) continue;
     const long=f.type==='text' && (f.value.length>76 || f.value.includes('\n'));
     const pair=(f.type==='href' && part.fields[i+1]?.label==='Link text') ||
       (f.label==='Link text' && part.fields[i-1]?.type==='href');
@@ -588,6 +612,7 @@ function editSection() {
     part.additions.push(item);setDirty();appendItem(item).focus();
   }));
   panel.append(more);
+  if (part.kind!=='credits') sectionPhotos(part);
 }
 
 // Build a reading preview from the public renderer without loading remote assets,
@@ -601,7 +626,12 @@ function readingPreview(html) {
     if (node.nodeType!==Node.ELEMENT_NODE) return;
     const tag=node.localName;
     if (['script','style','svg','iframe','noscript'].includes(tag)) return;
-    if (tag==='img' && node.alt) dest.append(el('p','Image · '+node.alt,'hint'));
+    if (tag==='img' && node.alt) {
+      const src=node.getAttribute('src');
+      const asset=library.find(p=>p.external_url===src || (p.fingerprint && src==='/media/'+p.fingerprint+'-large.webp'));
+      if (asset) dest.append(photoImage(asset,true));
+      else dest.append(el('p','Image · '+node.alt,'hint'));
+    }
     let target=dest;
     if (tag==='a') {
       target=el('span',undefined,'preview-link');target.title=node.getAttribute('href') || '';
@@ -624,7 +654,7 @@ async function previewArticle() {
     const data=await api('previewPage',{page:article});
     const body=readingPreview(data.html);
     pageTab(1);
-    panel.append(hint((isShared()?'Shown on the pub guide. ':'')+'Text preview only. Images, filters and maps are inactive.'),body);
+    panel.append(hint((isShared()?'Shown on the pub guide. ':'')+'Reading preview. Filters and maps are inactive.'),body);
     notice('');
   } catch(e) {notice(e.message,true);}
   finally {lock(false);}
@@ -642,4 +672,4 @@ async function publishArticle() {
 }
 $('pagesMode').onclick=()=>{if(!pageMode) openDocument('index.html',true);};
 $('directoryMode').onclick=switchToListings;
-start();
+document.addEventListener('DOMContentLoaded',start);
