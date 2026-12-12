@@ -64,7 +64,7 @@ def protect(response):
         'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer',
         'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow',
         'Strict-Transport-Security': 'max-age=31536000',
-        'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; base-uri 'none'",
+        'Content-Security-Policy': "default-src 'self'; img-src 'self' https://tile.openstreetmap.org https://highworthtowncouncil.gov.uk; frame-ancestors 'none'; form-action 'none'; object-src 'none'; base-uri 'none'",
         'Permissions-Policy': 'publickey-credentials-get=(self), publickey-credentials-create=(self)'
     })
     return response
@@ -85,7 +85,7 @@ def home():
 
 @app.get('/<filename>')
 def asset(filename):
-    if filename in ('login.js','editor.css') or (filename == 'editor.js' and authenticated()):
+    if filename in ('login.js','editor.css') or (filename in ('editor.js','maps.js') and authenticated()):
         return send_from_directory(ROOT, filename)
     abort(404)
 
@@ -168,7 +168,7 @@ def logout():
 def api():
     if not authenticated():
         return jsonify(error='Session expired. Sign in again in another tab, then retry.'),401
-    if request.json.get('action') not in ('list','get','save','pages','page','previewPage','publishPage'):
+    if request.json.get('action') not in ('list','get','save','pages','page','previewPage','publishPage','maps','saveLocation'):
         abort(400)
     result = subprocess.run(['/usr/bin/php','/srv/discover-highworth/editor/editor.php'],
                             input=request.data,stdout=subprocess.PIPE,check=True,timeout=15)

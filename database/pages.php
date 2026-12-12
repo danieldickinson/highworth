@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/maps.php';
 
 function pageEscape(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
@@ -81,6 +82,6 @@ function contentPage(PDO $db,string $template,string $path): string {
     $start=strpos($template,'<a class="skip"');
     $end=strpos($template,'</footer>');
     if ($start===false || $end===false) throw new RuntimeException('Page shell missing');
-    $html=substr_replace($template,pageBody(pageBlocks($db,$path),$path),$start,$end+9-$start);
+    $html=substr_replace($template,withMap($db,pageBody(pageBlocks($db,$path),$path),$path),$start,$end+9-$start);
     return str_contains($template,'<!--dh-listing ') ? renderPage($html,loadRows($db,$path)) : $html;
 }

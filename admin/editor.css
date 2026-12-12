@@ -65,3 +65,14 @@ footer{padding:16px 0;border-top:1px solid var(--line);justify-content:flex-end}
 @media(max-width:550px){header>a{display:none}.brand{margin-right:auto}#dirty{flex-basis:100%}footer{gap:6px}footer button{padding:8px;font-size:13px}.order .danger{margin-left:0}}
 .matches{margin:6px 0 17px;overflow-wrap:anywhere}.matches button{display:block;white-space:normal;text-align:left}
 #panel>input[type=search]{font-size:14px;background:#f8faf9}
+#mapFilters{display:grid;gap:9px}#layer{color:var(--teal);font-weight:600}
+#heading h2{overflow-wrap:anywhere}
+.pin-map{border-radius:9px;border:1px solid var(--line);overflow:hidden;position:relative;background:#eef2ec;margin:10px auto;cursor:crosshair;isolation:isolate}
+.pin-map img{display:block;user-select:none;pointer-events:none}
+.pin-map .pin{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);background:#126659;border:3px solid white;box-shadow:0 0 0 2px #153944;border-radius:50%;pointer-events:none}
+.pin-map .pin::after{content:"";display:block;width:4px;height:4px;background:white;margin:6px;border-radius:50%}
+.pin-map .tile{position:absolute;width:256px;height:256px}
+.pin-map .sheet{width:100%}
+.pin-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:13px}
+@media(max-width:970px){header>a{display:none}header>.modes+ a+button{margin-left:auto}.modes button{padding:6px 10px}}
+@media(max-width:550px){.modes{gap:0}.modes button{padding:6px}}

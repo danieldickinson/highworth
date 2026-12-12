@@ -6,12 +6,17 @@
 <title>Content · Discover Highworth</title>
 <link rel="stylesheet" href="/editor.css">
 <script src="/editor.js" defer></script>
+<script src="/maps.js" defer></script>
 </head>
 <body>
-<header><div class="brand"><span class="crest" aria-hidden="true">H</span> Discover Highworth</div><div class="modes"><button id="directoryMode" aria-pressed="true">Listings</button><button id="pagesMode" aria-pressed="false">Pages</button></div><a href="https://discoverhighworth.com/" target="_blank" rel="noopener">View website ↗</a></header>
+<header><div class="brand"><span class="crest" aria-hidden="true">H</span> Discover Highworth</div><div class="modes"><button id="directoryMode" aria-pressed="true">Listings</button><button id="pagesMode" aria-pressed="false">Pages</button><button id="mapsMode" aria-pressed="false">Maps</button></div><a href="https://discoverhighworth.com/" target="_blank" rel="noopener">View website ↗</a></header>
 <main>
 <aside>
 <div class="row"><h1>Listings</h1><button id="new" disabled>＋ New listing</button></div>
+<div id="mapFilters" hidden>
+<select id="layer" aria-label="Choose map"><option value="aed">Defibrillators</option><option value="bin">Dog waste bins</option><option value="story">Ghost stories</option></select>
+<select id="pinStatus" aria-label="Location status"><option value="all">All locations</option><option value="live">Published</option><option value="verified">Verified what3words</option><option value="pending">Without verified address</option><option value="archived">Archived</option></select>
+</div>
 <input type="search" id="search" placeholder="Search names or addresses" aria-label="Search listings">
 <div class="filters"><select id="page" aria-label="Filter by page"><option value="">All pages</option></select>
 <select id="status" aria-label="Filter by status"><option value="">All statuses</option><option value="review">Hours overdue</option><option value="undated">No review date</option><option value="archived">Archived</option></select></div>

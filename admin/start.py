@@ -28,12 +28,12 @@ class Editor(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' https://tile.openstreetmap.org https://highworthtowncouncil.gov.uk; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(content)
 
     def do_GET(self):
-        files = {'/': ('index.html', 'text/html'), '/editor.js': ('editor.js', 'text/javascript'),
+        files = {'/': ('index.html', 'text/html'), '/maps.js': ('maps.js', 'text/javascript'), '/editor.js': ('editor.js', 'text/javascript'),
                  '/editor.css': ('editor.css', 'text/css')}
         if self.headers.get('Host') != host or self.path not in files:
             return self.respond(404, b'{}')

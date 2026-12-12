@@ -157,17 +157,24 @@
     -1.7144812
   ]
 ];
+  const dataset = document.getElementById('map-locations');
+  const records = dataset ? JSON.parse(dataset.textContent) : locations;
   const container = document.getElementById('dog-bins-map');
   const status = document.getElementById('dog-bins-status');
   const reset = document.getElementById('dog-bins-reset');
   if (!container) return;
+  if (!records.length) {
+    container.hidden = true;
+    status.textContent = 'No dog-bin pins are currently published. Use the council map link below.';
+    return;
+  }
   if (!window.L) {
     container.hidden = true;
     status.textContent = 'The interactive map could not load. Please use the council map link below.';
     return;
   }
   const map = L.map(container, {scrollWheelZoom:false, zoomSnap:0.25});
-  const bounds = L.latLngBounds(locations);
+  const bounds = L.latLngBounds(records.map(row => row.coordinates || row));
   const showAll = () => map.fitBounds(bounds, {padding:[28,28], maxZoom:16});
   const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:19,
@@ -176,15 +183,17 @@
   tiles.on('tileerror', () => {
     status.textContent = 'Some background map tiles could not load. Try the council’s original map below.';
   });
-  locations.forEach((coordinates, index) => {
-    const number = index + 1;
+  records.forEach((row, index) => {
+    const coordinates = row.coordinates || row;
+    const number = row.number || index + 1;
+    const label = row.name || 'Recorded dog-bin location '+number;
     const icon = L.divIcon({className:'dog-bin-marker', html:String(number), iconSize:[28,28], iconAnchor:[14,14]});
-    const marker = L.marker(coordinates, {icon, title:'Recorded dog-bin location '+number, alt:'Recorded dog-bin location '+number}).addTo(map);
+    const marker = L.marker(coordinates, {icon, title:label, alt:label}).addTo(map);
     const popup = document.createElement('div');
     const heading = document.createElement('strong');
-    heading.textContent = 'Recorded dog-bin location '+number;
+    heading.textContent = label;
     const note = document.createElement('p');
-    note.textContent = 'Council map location; current condition and availability are unverified.';
+    note.textContent = row.note ?? 'Council map location; current condition and availability are unverified.';
     const link = document.createElement('a');
     link.href = 'https://www.google.com/maps/search/?api=1&query='+coordinates.join(',');
     link.textContent = 'View this location in Google Maps';
@@ -192,14 +201,19 @@
     words.href = 'https://what3words.com/'+coordinates.join(',');
     words.textContent = 'View this recorded pin in what3words';
     const wordsRow = document.createElement('p');
+    if (row.words) {
+      words.href = 'https://what3words.com/'+encodeURIComponent(row.words);
+      words.textContent = '///'+row.words;
+    }
     wordsRow.append(words);
     const precision = document.createElement('p');
     precision.textContent = 'The three-word address refers to the council’s map pin, not a surveyed bin position. Check the square on arrival.';
-    popup.append(heading, note, link, wordsRow, precision);
+    popup.append(heading, note, link, wordsRow);
+    if (!row.words) popup.append(precision);
     marker.bindPopup(popup, {autoPanPaddingTopLeft:[10,80], autoPanPaddingBottomRight:[10,20]});
   });
   showAll();
   reset.hidden = false;
   reset.addEventListener('click', showAll);
-  status.textContent = 'Select a marker for its map link. Locations are from the council’s published map, not a live survey.';
+  status.textContent = 'Select a marker for its map link. Check the location on arrival. Bin availability can change.';
 })();

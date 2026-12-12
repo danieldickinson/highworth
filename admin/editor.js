@@ -48,7 +48,7 @@ function setDirty(value=true) {
 function lock(value) {
   busy = value;
   for (const node of [panel,$('tabs'),$('list')]) node.inert = value;
-  $('directoryMode').disabled = $('pagesMode').disabled = $('new').disabled = $('reload').disabled = value;
+  $('mapsMode').disabled = $('layer').disabled = $('pinStatus').disabled = $('directoryMode').disabled = $('pagesMode').disabled = $('new').disabled = $('reload').disabled = value;
   setDirty(dirty);
 }
 function field(parent, label, obj, key, type='text', full=false, choices=null) {
@@ -402,7 +402,7 @@ if (hosted) {
     }
   }));
 }
-let pageMode=false, documents=[], article, selected=0;
+let mapMode=false, pageMode=false, documents=[], article, selected=0;
 const sharedPath='@shared';
 const isShared=()=>article?.path===sharedPath;
 const titleFor=part=>part.fields.find(f=>f.label==='Section heading')?.value || part.title;
@@ -422,22 +422,27 @@ function showDocuments() {
     $('list').append(b);
   }
 }
-function showMode(usePages) {
-  pageMode=usePages;
-  $('directoryMode').setAttribute('aria-pressed',String(!usePages));
+function showMode(usePages,useMaps=false) {
+  pageMode=usePages;mapMode=useMaps;
+  $('directoryMode').setAttribute('aria-pressed',String(!usePages && !useMaps));
+  $('mapsMode').setAttribute('aria-pressed',String(useMaps));
+  $('mapFilters').hidden=!useMaps;
+  $('new').textContent=useMaps?'＋ New location':'＋ New listing';
+  $('new').onclick=useMaps?newPin:create;
   $('pagesMode').setAttribute('aria-pressed',String(usePages));
-  $('new').hidden=document.querySelector('.filters').hidden=usePages;
-  document.querySelector('aside h1').textContent=usePages?'Pages':'Listings';
-  $('list').setAttribute('aria-label',usePages?'Pages':'Listings');
-  $('tabs').setAttribute('aria-label',usePages?'Edit page':'Edit listing');
+  $('new').hidden=usePages;
+  document.querySelector('.filters').hidden=usePages || useMaps;
+  document.querySelector('aside h1').textContent=useMaps?'Maps':usePages?'Pages':'Listings';
+  $('list').setAttribute('aria-label',useMaps?'Maps':usePages?'Pages':'Listings');
+  $('tabs').setAttribute('aria-label',useMaps?'Edit location':usePages?'Edit page':'Edit listing');
   $('search').value='';
-  $('search').placeholder=usePages?'Search pages':'Search names or addresses';
+  $('search').placeholder=useMaps?'Search names, numbers or words':usePages?'Search pages':'Search names or addresses';
   $('search').setAttribute('aria-label',$('search').placeholder);
-  $('search').oninput=usePages?showDocuments:list;
-  $('save').textContent=usePages?'Publish page':'Save changes';
-  $('save').onclick=usePages?publishArticle:save;
-  $('cancel').onclick=usePages?()=>openDocument(article.path):()=>openItem(record.version?record.venue.id:catalogue[0].id);
-  $('reload').onclick=usePages?()=>openDocument(article.path,true):start;
+  $('search').oninput=useMaps?mapList:usePages?showDocuments:list;
+  $('save').textContent=useMaps?'Save location':usePages?'Publish page':'Save changes';
+  $('save').onclick=useMaps?savePin:usePages?publishArticle:save;
+  $('cancel').onclick=useMaps?openMaps:usePages?()=>openDocument(article.path):()=>openItem(record.version?record.venue.id:catalogue[0].id);
+  $('reload').onclick=useMaps?openMaps:usePages?()=>openDocument(article.path,true):start;
   setDirty(false);
   notice('');
 }
@@ -456,7 +461,7 @@ async function openDocument(path,refresh=false) {
   finally {lock(false);}
 }
 async function switchToListings() {
-  if (!pageMode || !canLeave()) return;
+  if ((!pageMode && !mapMode) || !canLeave()) return;
   lock(true);
   try {
     const data=await api('list');
@@ -529,7 +534,7 @@ function editSection() {
     const term=find.value.trim().toLowerCase();
     if (!term) return;
     for (const [idx,s] of parts.entries()) {
-      const values=[...s.fields.map(f=>f.value),...s.additions.flatMap(a=>a.type==='link'?[a.text,a.url]:[a.text])];
+      const values=[...s.fields.filter((_,i)=>!s.mapFields?.includes(i)).map(f=>f.value),...s.additions.flatMap(a=>a.type==='link'?[a.text,a.url]:[a.text])];
       const index=values.findIndex(v=>v.toLowerCase().includes(term));
       if (index===-1) continue;
       const target=values[index];
@@ -545,6 +550,7 @@ function editSection() {
     if (!hits.children.length) hits.append(hint('No matching page text. Venue details are in Listings.'));
   };
   panel.append(find,hits);
+  if (part.mapFields?.length) panel.append(hint('Manage the location names and map selector in Maps.'));
   if (part.listings) panel.append(hint('Use Listings to edit the businesses and venues in this section.'));
   if (part.fields.some(f=>f.type==='href')) panel.append(hint(part.kind==='filters'?
     'Filter links are relative to the Visit folder. For other pages, use a path starting with / or a full web address.':isShared()?
@@ -552,6 +558,7 @@ function editSection() {
     'Links and highlighted words have separate fields. Use Preview to read the full text.'));
   const form=grid(panel);
   for (const [i,f] of part.fields.entries()) {
+    if (part.mapFields?.includes(i)) continue;
     const long=f.type==='text' && (f.value.length>76 || f.value.includes('\n'));
     const pair=(f.type==='href' && part.fields[i+1]?.label==='Link text') ||
       (f.label==='Link text' && part.fields[i-1]?.type==='href');

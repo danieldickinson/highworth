@@ -139,6 +139,8 @@
   }
 ];
   const source = 'https://highworthtowncouncil.gov.uk/wp-content/uploads/2026/07/Defib-Map-23.07.2026.png';
+  const dataset = document.getElementById('map-locations');
+  const records = dataset ? JSON.parse(dataset.textContent) : locations;
   const container = document.getElementById('aed-map');
   const controls = document.getElementById('aed-map-controls');
   const select = document.getElementById('aed-location');
@@ -163,7 +165,7 @@
     map.fitBounds(bounds, {padding:[20,20]});
   };
   const showLocation = id => {
-    const location = locations.find(item => String(item.id) === String(id));
+    const location = records.find(item => String(item.id) === String(id));
     if (!location) { showAll(); return; }
     select.value = String(location.id);
     markers.forEach(marker => marker.setZIndexOffset(0));
@@ -179,22 +181,23 @@
   overlay.on('error', fail);
   overlay.on('load', () => {
     controls.hidden = false;
-    status.textContent = 'Choose a location to zoom to its marker. Access categories are from the July 2026 council map; call 999 in an emergency.';
+    status.textContent = records.length ? 'Choose a location to zoom to its marker. Call 999 in an emergency.' : 'No interactive markers available. Call 999 in an emergency.';
     document.querySelectorAll('[data-aed-id]').forEach(item => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'aed-list-location';
-      button.textContent = item.dataset.aedId+'. '+item.textContent;
+      const name = item.querySelector('.aed-name') || item;
+      button.textContent = item.dataset.aedId+'. '+name.textContent;
       button.addEventListener('click', () => {
         showLocation(item.dataset.aedId);
         container.scrollIntoView({block:'start'});
         container.focus({preventScroll:true});
       });
-      item.replaceChildren(button);
+      name.replaceChildren(button);
     });
   });
   overlay.addTo(map);
-  locations.forEach(location => {
+  records.forEach(location => {
     const access = location.access === '24h' ? 'Listed as accessible 24 hours' : 'Listed with restricted access';
     const option = document.createElement('option');
     option.value = String(location.id);
@@ -208,12 +211,24 @@
     const heading = document.createElement('strong');
     heading.textContent = location.name;
     const category = document.createElement('p');
-    category.textContent = access+' on the council’s July 2026 map.';
+    category.textContent = access+'.';
     const note = document.createElement('p');
     note.textContent = 'Current access is not confirmed. In an emergency call 999; the call handler can direct you to an accessible AED.';
     const words = document.createElement('p');
     words.textContent = 'Exact cabinet what3words address: not yet verified.';
-    popup.append(heading, category, note, words);
+    if (location.words) {
+      const link = document.createElement('a');
+      link.href = 'https://what3words.com/'+encodeURIComponent(location.words);
+      link.textContent = '///'+location.words;
+      words.replaceChildren('what3words ', link);
+    }
+    popup.append(heading, category);
+    if (location.note) {
+      const detail = document.createElement('p');
+      detail.textContent = location.note;
+      popup.append(detail);
+    }
+    popup.append(note, words);
     marker.bindPopup(popup, {maxWidth:270, autoPanPaddingTopLeft:[10,80], autoPanPaddingBottomRight:[10,20]});
     marker.on('click', () => { select.value=String(location.id); });
     markers.set(location.id, marker);

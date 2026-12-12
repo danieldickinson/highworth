@@ -231,6 +231,7 @@ if (PHP_SAPI !== 'cli') {
         $db->exec('COMMIT');
         header('X-Discover-Highworth-Content: postgresql');
         if (str_contains($template,'<!--dh-listing ')) header('X-Discover-Highworth-Listings: postgresql');
+        if (isset(MAP_PATHS[$page])) header('X-Discover-Highworth-Maps: postgresql');
         echo $response;
     } catch (Throwable $err) {
         error_log('Directory fallback for '.$page.': '.$err->getMessage());

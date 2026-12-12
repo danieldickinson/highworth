@@ -54,7 +54,7 @@ def switch(target):
 
 record = records / release_id
 record.mkdir(parents=True)
-for script in ('visit-hours.php', 'listings.php', 'pages.php'):
+for script in ('visit-hours.php', 'listings.php', 'pages.php', 'maps.php'):
     shutil.copyfile(upload / script, record / script)
     subprocess.run(['php', '-l', str(record / script)], check=True)
 try:
@@ -96,6 +96,8 @@ try:
             if name.endswith('.html'):
                 correct = (response.headers.get('X-Discover-Highworth-Content') == 'postgresql'
                            and (b'<!--dh-listing ' not in template or response.headers.get('X-Discover-Highworth-Listings') == 'postgresql')
+                           and (name not in ('residents/defibrillators.html','do/dog-walks.html','town/ghost-stories.html')
+                                or (response.headers.get('X-Discover-Highworth-Maps') == 'postgresql' and b'id="map-locations"' in body))
                            and b'<h1' in body and b'</footer>' in body
                            and sorted(re.findall(rb' data-venue-id="([^"]+)"', body)) == sorted(visible[name])
                            and b'<!--dh-listing ' not in body)

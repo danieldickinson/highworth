@@ -13,6 +13,7 @@ function getPage(string $path, bool $lock=false): array {
 function publicPageData(array $page): array {
     foreach ($page['sections'] as &$section) {
         $section['listings']=substr_count($section['pattern'],'<!--dh-listing ');
+        $section['mapFields']=mapFields($section['pattern']);
         unset($section['pattern']);
     }
     return $page;
@@ -46,7 +47,9 @@ function updatePage(array $input,bool $preview): array {
             unset($original[$id]);
         }
         requireInput(count($submitted['fields'])===count($block['fields']),'Unexpected fields in this section.');
+        $managed=mapFields($block['pattern']);
         foreach ($block['fields'] as $i=>$field) {
+            if (in_array($i,$managed,true)) continue;
             $value=pageText($submitted['fields'][$i]['value']);
             if ($value===$field['value'] && $id!==null) continue;
             if (in_array($field['type'],['href','src'],true)) {
@@ -82,7 +85,7 @@ function updatePage(array $input,bool $preview): array {
     if (str_contains($body,'<!--dh-listing ')) {
         $body=renderPage($body,loadRows($db,$target));
     }
-    if ($preview) return ['html'=>$body,'path'=>$target];
+    if ($preview) return ['html'=>withMap($db,$body,$target),'path'=>$target];
     query('INSERT INTO content_revision(page,version,sections) VALUES(?,?,?)',[$path,$old['version'],encode($old['sections'])]);
     foreach ($original as $missing) query("DELETE FROM content_section WHERE page=? AND id=? AND kind='custom'",[$path,$missing['id']]);
     foreach ($blocks as $block) {

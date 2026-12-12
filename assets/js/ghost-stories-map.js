@@ -1,4 +1,4 @@
-/* Interactive story settings. Location evidence lives in ghost-story-locations.js. */
+/* Interactive story settings. Use the release snapshot only on static pages. */
 (() => {
   'use strict';
   const container = document.getElementById('ghost-stories-map');
@@ -9,12 +9,20 @@
   const selection = document.getElementById('ghost-map-selection');
   const selectionText = document.getElementById('ghost-map-selection-text');
   const storyLink = document.getElementById('ghost-map-story-link');
-  const data = window.HighworthGhostStoryLocations;
+  const dataset = document.getElementById('map-locations');
+  const data = dataset ? {locations:JSON.parse(dataset.textContent)} : window.HighworthGhostStoryLocations;
   if (!window.L || !data || !Array.isArray(data.locations)) {
     status.textContent = 'The interactive map could not load. Use the story links above; the accounts and location notes remain available below.';
     return;
   }
   const locations = data.locations;
+  const anchor = record => dataset ? record.anchor : record.id;
+  const wordsLink = record => {
+    const a = document.createElement('a');
+    a.href = 'https://what3words.com/'+encodeURIComponent(record.words);
+    a.textContent = '///'+record.words;
+    return a;
+  };
   container.hidden = false;
   const map = L.map(container, {scrollWheelZoom:false, zoomSnap:0.25, maxZoom:19});
   const markers = new Map();
@@ -32,18 +40,20 @@
   });
   function updateSelection(record) {
     select.value = record.id;
-    if (!tileErrors) status.textContent = record.kind === 'unlocated' ? 'Home Farm is unlocated; no map pin is shown for this story.' : 'Selected: ' + record.name + (record.kind === 'area' ? ' — approximate setting.' : ' — building location.');
+    if (!tileErrors) status.textContent = record.kind === 'unlocated' ? 'No confirmed location for this story.' : 'Selected: ' + record.name + (record.kind === 'area' ? ' — approximate setting.' : ' — building location.');
     selection.hidden = false;
     selectionText.textContent = record.name + ' — ' + record.note;
-    storyLink.href = '#' + record.id;
+    storyLink.hidden = !anchor(record);
+    storyLink.href = '#' + (anchor(record) || 'story-map');
+    if (record.words) selectionText.append(' ', wordsLink(record));
     storyLink.textContent = 'Read ' + record.name + ' story';
   }
   function showAll() {
     map.closePopup();
     select.value = '';
     selection.hidden = true;
-    map.fitBounds(bounds, {padding:[32,32], maxZoom:16, animate:false});
-    if (!tileErrors) status.textContent = 'Four settings mapped. Home Farm has no verified location; choose it in the selector for details.';
+    if (bounds.isValid()) map.fitBounds(bounds, {padding:[32,32], maxZoom:16, animate:false});
+    if (!tileErrors) status.textContent = markers.size+' mapped settings. Unconfirmed locations have no pin.';
   }
   function showStory(id) {
     const record = locations.find(item => item.id === id);
@@ -51,7 +61,7 @@
     map.closePopup();
     updateSelection(record);
     if (!record.coordinates) {
-      map.fitBounds(bounds, {padding:[32,32], maxZoom:16, animate:false});
+      if (bounds.isValid()) map.fitBounds(bounds, {padding:[32,32], maxZoom:16, animate:false});
       return;
     }
     if (areas.has(id)) map.fitBounds(areas.get(id).getBounds(), {padding:[38,38], maxZoom:16, animate:false});
@@ -76,13 +86,17 @@
     const popup = document.createElement('div');
     const heading = document.createElement('strong'); heading.textContent = record.name;
     const note = document.createElement('p'); note.textContent = record.note;
-    const link = document.createElement('a'); link.href = '#'+record.id; link.textContent = 'Read the story';
-    popup.append(heading, note, link);
+    const link = document.createElement('a'); link.href = '#'+anchor(record); link.textContent = 'Read the story';
+    popup.append(heading, note);
+    if (record.words) popup.append(wordsLink(record), document.createElement('br'));
+    if (anchor(record)) popup.append(link);
     marker.bindPopup(popup, {maxWidth:280, autoPanPaddingTopLeft:[12,90], autoPanPaddingBottomRight:[12,20]});
     marker.on('click', () => updateSelection(record));
     markers.set(record.id, marker);
   });
-  controls.hidden = false;
+  container.hidden = !bounds.isValid();
+  document.getElementById('ghost-map-centre').hidden = !centreBounds.isValid();
+  controls.hidden = !locations.length;
   select.addEventListener('change', () => showStory(select.value));
   document.getElementById('ghost-map-reset').addEventListener('click', showAll);
   document.getElementById('ghost-map-centre').addEventListener('click', () => {
@@ -90,12 +104,14 @@
     select.value = '';
     selection.hidden = true;
     map.fitBounds(centreBounds, {padding:[65,65], maxZoom:18, animate:false});
-    if (!tileErrors) status.textContent = 'Town centre: St Michael’s church and the King & Queen. Choose Show all settings to see the roads again.';
+    if (!tileErrors) status.textContent = 'Building locations. Choose Show all settings to see the roads again.';
   });
   document.querySelectorAll('[data-ghost-story]').forEach(button => {
+    const record = locations.find(item => anchor(item) === button.dataset.ghostStory);
+    if (!record) return;
     button.hidden = false;
     button.addEventListener('click', () => {
-      showStory(button.dataset.ghostStory);
+      showStory(record.id);
       document.getElementById('story-map').scrollIntoView({behavior:'auto', block:'start'});
       select.focus({preventScroll:true});
     });

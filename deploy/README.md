@@ -160,10 +160,10 @@ files reflect the original launch snapshot and require separate refresh.
 The private backend is installed separately from nginx releases. On a fresh
 host provision a system user highworth_editor without a shell, run
 `admin/schema.sql` once as the database owner after importing venues, and
-install `admin/editor.php` and `admin/pages.php` root-owned under
-`/srv/discover-highworth/editor/`. Copy `database/listings.php` and
+install `admin/editor.php`, `admin/pages.php` and `admin/maps.php` root-owned under
+`/srv/discover-highworth/editor/`. Copy `database/listings.php`, `database/maps.php` and
 `database/pages.php` into `/srv/discover-highworth/database/` for previews.
-The editor uses local peer authentication. Keep both pairs of scripts in sync.
+The editor uses local peer authentication. Keep both sets of scripts in sync.
 The editor files are excluded from the public package.
 
 ## Hosted editor
@@ -176,7 +176,7 @@ CLI editor. Sessions expire after 30 minutes idle or eight hours total.
 The local launcher remains available for maintenance.
 
 Install the hosted files from admin/ (hosted.py, index.html, editor.css,
-editor.js, login.html, login.js, requirements.txt) in
+editor.js, maps.js, login.html, login.js, requirements.txt) in
 `/srv/discover-highworth/admin` as root. Create a Python venv there named
 venv, install requirements.txt and install highworth-admin.service under
 /etc/systemd/system. Before starting a fresh instance, create
@@ -226,8 +226,54 @@ to compare all pages to the original release. This check assumes the original
 The public renderer reads sections and venue records in one database snapshot.
 `X-Discover-Highworth-Content: postgresql` identifies live HTML. The release HTML
 provides the page shell, metadata, scripts and a static outage fallback
-(`snapshot`), which can predate admin edits. Scripts, interactive map data,
+(`snapshot`), which can predate admin edits. Scripts, static map snapshots,
 media files and SEO metadata remain release-managed. To change a protected
 layout, migrate its pattern and fields together after testing on a copy.
 Routine releases leave all page records intact. Rolling back to a release
 from before this migration stops rendering page edits but retains the data.
+
+## Map locations
+
+**Maps** in the portal manages the three public maps. Select a map, search for
+a pin or add a location. A location needs a name, source and check date. Use
+the map picker or enter the numbers directly. Clear **Published on map** to
+archive a record. Previously assigned numbers stay with archived records.
+Changes are immediate when saved. Earlier versions are stored in map_revision.
+The **Pages** editor manages the surrounding guide and source descriptions.
+Review those separately if the evidence or scope of a map changes.
+
+The AED picker uses the July 2026 council map (668 × 939 pixels, top left
+origin, separate Sevenhampton inset). The image itself contains printed
+symbols. Moving or archiving an interactive pin cannot change that underlying
+image. Switching source images requires checking all pixel positions again.
+Dog bins and mapped stories use latitude and longitude. Road highlights are
+editable arrays of lines of [latitude, longitude] pairs. Unlocated stories
+have no point. A story can link to an existing account or have no link.
+
+Enter three words with or without ///, or paste an https://what3words.com/
+address. **Check square on what3words** opens the external map. Verify against
+the original source. There is no automatic lookup or coordinate conversion.
+Save unchecked to keep the address private. To publish, record a source and
+date and confirm the square. A cabinet needs council or guardian evidence.
+Changing a position or address requires renewed confirmation. Verification
+does not indicate device availability. Approximate areas and unlocated
+stories cannot carry addresses. Until confirmed, dog bins keep a link to
+the recorded pin with its precision warning.
+
+After the pages migration, on a fresh installation run once as database owner.
+
+```sh
+python3 database/import_maps.py | psql -X -v ON_ERROR_STOP=1 -d discover_highworth
+```
+
+The migration reads the initial snapshots in assets/js. It fails if the tables
+already exist. Back up before importing. The web role can only read the
+public_map_location view. Its embedded JSON, AED lists and story choices are
+rendered together with page content. The public response must include
+`X-Discover-Highworth-Maps: postgresql` on all three maps. Deploy the matching
+private editor scripts and restart highworth-admin. Keep the passkey store
+and virtual environment intact. The bundled JS snapshots preserve static
+fallback behaviour and are not refreshed automatically after portal edits.
+To test a fresh disposable dh_editor_trial copy with the trial backend
+installed under editor-trial, run `python3 admin/check_maps.py` on the server.
+This test writes synthetic records only to the disposable database.
