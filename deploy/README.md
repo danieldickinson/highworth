@@ -139,7 +139,7 @@ reports `postgresql` or `snapshot`. The deployer requires database rendering on
 every marked page before accepting a release. Restoring a previous site release
 leaves the additive directory tables and their contents intact.
 
-## Private directory editor
+## Local content editor
 
 Double-click `Discover Highworth Admin.command` on the authorised Mac while
 connected to the Mac mini's network. Keep Terminal open while editing. Closing
@@ -160,9 +160,10 @@ files reflect the original launch snapshot and require separate refresh.
 The private backend is installed separately from nginx releases. On a fresh
 host provision a system user highworth_editor without a shell, run
 `admin/schema.sql` once as the database owner after importing venues, and
-install `admin/editor.php` root-owned at
-`/srv/discover-highworth/editor/editor.php`. The editor uses local peer
-authentication. For backend upgrades replace only that script after testing.
+install `admin/editor.php` and `admin/pages.php` root-owned under
+`/srv/discover-highworth/editor/`. Copy `database/listings.php` and
+`database/pages.php` into `/srv/discover-highworth/database/` for previews.
+The editor uses local peer authentication. Keep both pairs of scripts in sync.
 The editor files are excluded from the public package.
 
 ## Hosted editor
@@ -189,3 +190,44 @@ backup access. Never put setup codes or authentication state in the repository.
 Use `venv/bin/python check_login.py` with the hosted files to exercise a
 temporary authenticator and a simulated backend. Normal public releases are
 independent of the admin service.
+
+## Page content
+
+Use **Pages** at https://admin.discoverhighworth.com/ for the 20 existing
+pages. Choose a section or search for a phrase within the page. Use **Shared
+site content** for navigation, the footer and Visit filters. Link destinations
+and inline text are separate fields. A leading slash works for links from
+any page. Choose **Preview** to read the text with live listings, then
+**Publish page** to make the changes visible. Leaving without publishing
+discards local changes after confirmation. Shared changes require confirmation.
+
+The database is the source of truth for editorial content. Existing layout
+blocks can be edited and reordered. New sections support headings, paragraphs
+and links and can be removed. The page introduction and credits stay in place.
+Listing details, hours and venue evidence are still edited under **Listings**.
+Each publication stores the previous sections in content_revision in the same
+transaction and checks the document version. Revision recovery requires a
+database administrator. Back up the database separately from the code.
+
+On a fresh host, after the directory and admin schemas, take a database dump.
+Run the following once as the database owner, first against a disposable copy.
+
+```sh
+python3 database/import_pages.py | psql -X -v ON_ERROR_STOP=1 -d discover_highworth
+```
+
+The importer derives the initial content and protected layout patterns from
+the sitemap and reviewed HTML. Existing tables cause the transaction to fail.
+Never reseed on a routine deployment. On the server, before editing an initial
+copy called dh_editor_trial, run `php database/check_pages.php` as highworth_web
+to compare all pages to the original release. This check assumes the original
+20-page sitemap and the Mac mini's current release path.
+
+The public renderer reads sections and venue records in one database snapshot.
+`X-Discover-Highworth-Content: postgresql` identifies live HTML. The release HTML
+provides the page shell, metadata, scripts and a static outage fallback
+(`snapshot`), which can predate admin edits. Scripts, interactive map data,
+media files and SEO metadata remain release-managed. To change a protected
+layout, migrate its pattern and fields together after testing on a copy.
+Routine releases leave all page records intact. Rolling back to a release
+from before this migration stops rendering page edits but retains the data.

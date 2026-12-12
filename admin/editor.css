@@ -52,3 +52,16 @@ footer{padding:16px 0;border-top:1px solid var(--line);justify-content:flex-end}
 .signin button{width:100%;padding:12px}
 .signin details{margin:22px 0 0;border:0;padding:0;color:var(--teal)}
 .signin input{margin-bottom:12px}
+.modes{display:flex;gap:4px;padding:4px;background:#0e2933;border-radius:10px;margin-left:10px}
+.modes button{background:transparent;color:#d4e9e7;padding:6px 14px}
+.modes button[aria-pressed=true]{background:#e1efea;color:#124e46}
+.order{margin:-10px 0 14px}.order .danger{margin-left:auto}
+.section-picker select{font-weight:600;color:#124e46}
+.reading section,.reading header,.reading footer{display:block;height:auto;padding:20px 0;border-top:1px solid var(--line);background:white;color:inherit;position:static}
+.reading h1,.reading h2,.reading h3{margin:14px 0 8px}.reading footer{font-size:14px}
+.reading .preview-link{color:var(--teal);text-decoration:underline}
+.reading header .preview-link{display:inline-block;margin-right:10px}
+@media(max-width:850px){header{flex-wrap:wrap;height:auto;padding:12px 4vw;gap:10px}.modes{order:3;margin:0;flex:1 0 100%}.modes button{flex:1}.section-picker{flex-wrap:wrap}.section-picker select{flex:1 0 100%}}
+@media(max-width:550px){header>a{display:none}.brand{margin-right:auto}#dirty{flex-basis:100%}footer{gap:6px}footer button{padding:8px;font-size:13px}.order .danger{margin-left:0}}
+.matches{margin:6px 0 17px;overflow-wrap:anywhere}.matches button{display:block;white-space:normal;text-align:left}
+#panel>input[type=search]{font-size:14px;background:#f8faf9}

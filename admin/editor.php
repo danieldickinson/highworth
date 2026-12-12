@@ -3,6 +3,8 @@ declare(strict_types=1);
 // Invoked on the server over authenticated SSH. No HTTP route or password.
 if (PHP_SAPI !== 'cli') exit;
 date_default_timezone_set('Europe/London');
+require_once __DIR__.'/pages.php';
+require_once __DIR__.'/../database/listings.php';
 function requireInput(bool $ok, string $message): void {
     if (!$ok) throw new InvalidArgumentException($message);
 }
@@ -190,6 +192,11 @@ try {
     $result=match ($input['action']) {
         'list'=>['items'=>catalogue(),'targets'=>rows("SELECT json_build_object('page',page,'slot',slot,'name',name,'filtered',filtered)
                 FROM venue_placement p JOIN venue v ON v.id=p.venue_id WHERE after_slot IS NULL ORDER BY page,name")],
+        'pages'=>rows("SELECT json_build_object('path',path,'name',name,'version',version,'updated_at',updated_at)
+            FROM content_page ORDER BY (path='@shared') DESC,(path='index.html') DESC,path"),
+        'page'=>publicPageData(getPage($input['path'],true)),
+        'publishPage'=>updatePage($input['page'],false),
+        'previewPage'=>updatePage($input['page'],true),
         'get'=>readRecord($input['id']),
         'save'=>save($input['record']),
         default=>throw new InvalidArgumentException('Unknown editor action.')

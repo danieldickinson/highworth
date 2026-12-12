@@ -168,7 +168,7 @@ def logout():
 def api():
     if not authenticated():
         return jsonify(error='Session expired. Sign in again in another tab, then retry.'),401
-    if request.json.get('action') not in ('list','get','save'):
+    if request.json.get('action') not in ('list','get','save','pages','page','previewPage','publishPage'):
         abort(400)
     result = subprocess.run(['/usr/bin/php','/srv/discover-highworth/editor/editor.php'],
                             input=request.data,stdout=subprocess.PIPE,check=True,timeout=15)

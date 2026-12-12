@@ -54,7 +54,7 @@ def switch(target):
 
 record = records / release_id
 record.mkdir(parents=True)
-for script in ('visit-hours.php', 'listings.php'):
+for script in ('visit-hours.php', 'listings.php', 'pages.php'):
     shutil.copyfile(upload / script, record / script)
     subprocess.run(['php', '-l', str(record / script)], check=True)
 try:
@@ -93,8 +93,10 @@ try:
         with urllib.request.urlopen(request, timeout=10) as response:
             body = response.read()
             template = (release / name).read_bytes()
-            if name.endswith('.html') and b'<!--dh-listing ' in template:
-                correct = (response.headers.get('X-Discover-Highworth-Listings') == 'postgresql'
+            if name.endswith('.html'):
+                correct = (response.headers.get('X-Discover-Highworth-Content') == 'postgresql'
+                           and (b'<!--dh-listing ' not in template or response.headers.get('X-Discover-Highworth-Listings') == 'postgresql')
+                           and b'<h1' in body and b'</footer>' in body
                            and sorted(re.findall(rb' data-venue-id="([^"]+)"', body)) == sorted(visible[name])
                            and b'<!--dh-listing ' not in body)
             else:

@@ -31,6 +31,7 @@ def run():
         return client.post(path, base_url=hosted.ORIGIN, headers=headers, json=data)
 
     assert post('/api', action='list').status_code == 401
+    assert post('/api', action='publishPage').status_code == 401
     assert post('/options', code='bad').status_code == 403
     options = post('/options', code=code).json
     key = ec.generate_private_key(ec.SECP256R1())
@@ -62,9 +63,12 @@ def run():
     with patch('hosted.subprocess.run') as backend:
         backend.return_value.stdout = b'{"items":[]}'
         assert post('/api', action='list').json == {'items':[]}
+        for action in ('pages','page','previewPage','publishPage'):
+            assert post('/api', action=action).status_code == 200
         headers['Origin'] = 'https://example.org'
         assert post('/api',action='save').status_code == 403
-        backend.assert_called_once()
+        assert post('/api',action='publishPage').status_code == 403
+        assert backend.call_count == 5
     print('PASS registration, single owner, logout, sign-in, replay rejection, editor and cross-origin checks')
 
 

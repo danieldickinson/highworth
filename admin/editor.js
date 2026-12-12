@@ -48,7 +48,7 @@ function setDirty(value=true) {
 function lock(value) {
   busy = value;
   for (const node of [panel,$('tabs'),$('list')]) node.inert = value;
-  $('new').disabled = $('reload').disabled = value;
+  $('directoryMode').disabled = $('pagesMode').disabled = $('new').disabled = $('reload').disabled = value;
   setDirty(dirty);
 }
 function field(parent, label, obj, key, type='text', full=false, choices=null) {
@@ -99,7 +99,9 @@ function list() {
   }
 }
 async function refresh() {
-  const data=await api('list');
+  populateCatalogue(await api('list'));
+}
+function populateCatalogue(data) {
   catalogue=data.items;targets=data.targets;
   const selected=$('page').value;
   $('page').length=1;
@@ -400,4 +402,237 @@ if (hosted) {
     }
   }));
 }
+let pageMode=false, documents=[], article, selected=0;
+const sharedPath='@shared';
+const isShared=()=>article?.path===sharedPath;
+const titleFor=part=>part.fields.find(f=>f.label==='Section heading')?.value || part.title;
+const groupName=path=>({visit:'Visit',residents:'Residents',do:'Things to do',town:'Our town',council:'Residents'})[path.split('/')[0]];
+
+function showDocuments() {
+  const term=$('search').value.toLowerCase().trim();
+  const matches=documents.filter(p=>[p.name,p.path,groupName(p.path)].join(' ').toLowerCase().includes(term));
+  $('list').replaceChildren();
+  $('count').textContent=term?matches.length+' results':(documents.length-1)+' pages and shared content';
+  if (!matches.length) $('list').append(hint('No matching pages.'));
+  for (const doc of matches) {
+    const b=button(doc.name,()=>openDocument(doc.path),'');
+    b.setAttribute('aria-current',String(doc.path===article?.path));
+    const group=groupName(doc.path) || (doc.path===sharedPath?'Navigation, footer and filters':'Homepage');
+    b.append(el('small',group+(doc.updated_at?' · Edited '+new Date(doc.updated_at).toLocaleDateString('en-GB'):'')));
+    $('list').append(b);
+  }
+}
+function showMode(usePages) {
+  pageMode=usePages;
+  $('directoryMode').setAttribute('aria-pressed',String(!usePages));
+  $('pagesMode').setAttribute('aria-pressed',String(usePages));
+  $('new').hidden=document.querySelector('.filters').hidden=usePages;
+  document.querySelector('aside h1').textContent=usePages?'Pages':'Listings';
+  $('list').setAttribute('aria-label',usePages?'Pages':'Listings');
+  $('tabs').setAttribute('aria-label',usePages?'Edit page':'Edit listing');
+  $('search').value='';
+  $('search').placeholder=usePages?'Search pages':'Search names or addresses';
+  $('search').setAttribute('aria-label',$('search').placeholder);
+  $('search').oninput=usePages?showDocuments:list;
+  $('save').textContent=usePages?'Publish page':'Save changes';
+  $('save').onclick=usePages?publishArticle:save;
+  $('cancel').onclick=usePages?()=>openDocument(article.path):()=>openItem(record.version?record.venue.id:catalogue[0].id);
+  $('reload').onclick=usePages?()=>openDocument(article.path,true):start;
+  setDirty(false);
+  notice('');
+}
+async function openDocument(path,refresh=false) {
+  if (!canLeave()) return;
+  lock(true);
+  try {
+    const items=refresh || !pageMode ? await api('pages') : documents;
+    const data=await api('page',{path});
+    if (!pageMode) showMode(true);
+    documents=items;
+    selected=0;
+    article=data;
+    setDirty(false);notice('');showArticle();
+  } catch(e) {notice(e.message,true);}
+  finally {lock(false);}
+}
+async function switchToListings() {
+  if (!pageMode || !canLeave()) return;
+  lock(true);
+  try {
+    const data=await api('list');
+    const first=await api('get',{id:record?.version?record.venue.id:data.items[0].id});
+    showMode(false);
+    populateCatalogue(data);
+    record=first;tab='Listing';render();
+  } catch(e) {notice(e.message,true);}
+  finally {lock(false);}
+}
+function showArticle() {
+  showDocuments();
+  const line=el('p');
+  if (isShared()) line.textContent='Header and footer changes apply to every page. Filters appear on Visit pages.';
+  else {
+    const a=el('a','View live page ↗');
+    a.href='https://discoverhighworth.com/'+article.path.replace(/index\.html$/,'');
+    a.target='_blank';a.rel='noopener';
+    line.append(a,'Version '+article.version);
+  }
+  $('heading').replaceChildren(el('h2',article.name),line);
+  $('save').textContent=isShared()?'Publish shared content':'Publish page';
+  $('tabs').replaceChildren(button('Content',editSection,''),button('Preview',previewArticle,''));
+  document.querySelector('footer').hidden=false;
+  editSection();
+}
+function pageTab(index) {
+  Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('active',i===index));
+  panel.replaceChildren();panel.scrollTop=0;
+}
+function editSection() {
+  pageTab(0);
+  const parts=article.sections, part=parts[selected];
+  const picker=el('select');
+  picker.setAttribute('aria-label','Choose section');
+  parts.forEach((s,i)=>option(picker,i,(i+1)+' · '+titleFor(s)));
+  picker.value=selected;
+  picker.onchange=()=>{selected=Number(picker.value);editSection();};
+  const bar=el('div',undefined,'row section-picker');
+  bar.append(picker);
+  if (!isShared()) bar.append(button('＋ Add section',()=>{
+    selected=parts.length-1;
+    parts.splice(selected,0,{kind:'custom',title:'New section',fields:[{type:'text',label:'Section heading',value:''}],additions:[]});
+    setDirty();editSection();panel.querySelector('label input').focus();
+  }));
+  panel.append(bar);
+  if (['intro','section','custom'].includes(part.kind)) {
+    const controls=el('div',undefined,'actions order');
+    for (const [label,step] of [['↑ Move up',-1],['↓ Move down',1]]) {
+      const to=selected+step;
+      const move=button(label,()=>{
+        parts.splice(selected,1);parts.splice(to,0,part);selected=to;setDirty();editSection();
+      },'link');
+      move.disabled=to<1 || to>=parts.length-1;
+      controls.append(move);
+    }
+    if (part.kind==='custom') controls.append(button('Remove section',()=>{
+      if (!confirm('Remove this section when you publish?')) return;
+      parts.splice(selected,1);selected--;setDirty();editSection();
+    },'link danger'));
+    panel.append(controls);
+  }
+  const find=el('input');
+  find.type='search';
+  find.placeholder='Find text or a link anywhere on this page';
+  find.setAttribute('aria-label',find.placeholder);
+  const hits=el('div',undefined,'matches');
+  find.oninput=()=>{
+    hits.replaceChildren();
+    const term=find.value.trim().toLowerCase();
+    if (!term) return;
+    for (const [idx,s] of parts.entries()) {
+      const values=[...s.fields.map(f=>f.value),...s.additions.flatMap(a=>a.type==='link'?[a.text,a.url]:[a.text])];
+      const index=values.findIndex(v=>v.toLowerCase().includes(term));
+      if (index===-1) continue;
+      const target=values[index];
+      const pos=target.toLowerCase().indexOf(term);
+      const snippet=target.slice(Math.max(0,pos-24),pos+term.length+38);
+      hits.append(button(titleFor(s)+' · '+snippet,()=>{
+        selected=idx;editSection();
+        const input=panel.querySelectorAll('label input,label textarea')[index];
+        input.focus();input.scrollIntoView({block:'center'});
+        if (input.type!=='date') input.setSelectionRange(pos,pos+term.length);
+      },'link'));
+    }
+    if (!hits.children.length) hits.append(hint('No matching page text. Venue details are in Listings.'));
+  };
+  panel.append(find,hits);
+  if (part.listings) panel.append(hint('Use Listings to edit the businesses and venues in this section.'));
+  if (part.fields.some(f=>f.type==='href')) panel.append(hint(part.kind==='filters'?
+    'Filter links are relative to the Visit folder. For other pages, use a path starting with / or a full web address.':isShared()?
+    'Use site paths such as visit/market.html or full web addresses.':
+    'Links and highlighted words have separate fields. Use Preview to read the full text.'));
+  const form=grid(panel);
+  for (const [i,f] of part.fields.entries()) {
+    const long=f.type==='text' && (f.value.length>76 || f.value.includes('\n'));
+    const pair=(f.type==='href' && part.fields[i+1]?.label==='Link text') ||
+      (f.label==='Link text' && part.fields[i-1]?.type==='href');
+    const input=field(form,f.label,f,'value',long?'area':f.type==='date'?'date':'text',!pair || long);
+    if (f.label==='Section heading' && part.fields.find(x=>x.label==='Section heading')===f) input.addEventListener('input',()=>{
+      picker.options[selected].textContent=(selected+1)+' · '+titleFor(part);
+    });
+    if (f.type==='date') input.max=today();
+  }
+  if (!['section','custom','intro','credits'].includes(part.kind)) return;
+  const extra=el('div');panel.append(extra);
+  function appendItem(item) {
+    const box=el('div',undefined,'block');
+    const g=grid(box);
+    const label={heading:'Heading',paragraph:'Paragraph',link:'Link text'}[item.type];
+    const input=field(g,label,item,'text',item.type==='paragraph'?'area':'text',true);
+    if (item.type==='link') field(g,'Link destination',item,'url','text',true);
+    box.append(button('Remove '+item.type,()=>{
+      part.additions.splice(part.additions.indexOf(item),1);box.remove();setDirty();
+    },'link danger'));
+    extra.append(box);return input;
+  }
+  part.additions.forEach(appendItem);
+  const more=el('div',undefined,'actions');
+  for (const type of ['paragraph','heading','link']) more.append(button('＋ Add '+type,()=>{
+    const item={type,text:'',url:''};
+    part.additions.push(item);setDirty();appendItem(item).focus();
+  }));
+  panel.append(more);
+}
+
+// Build a reading preview from the public renderer without loading remote assets,
+// links, styles, forms or scripts into the authenticated editor.
+function readingPreview(html) {
+  const source=el('template');
+  source.innerHTML=html;
+  const allowed=new Set('p h1 h2 h3 h4 strong em ul ol li br details summary blockquote small figcaption article section header footer table tr th td'.split(' '));
+  function copy(node,dest) {
+    if (node.nodeType===Node.TEXT_NODE) {dest.append(node.data);return;}
+    if (node.nodeType!==Node.ELEMENT_NODE) return;
+    const tag=node.localName;
+    if (['script','style','svg','iframe','noscript'].includes(tag)) return;
+    if (tag==='img' && node.alt) dest.append(el('p','Image · '+node.alt,'hint'));
+    let target=dest;
+    if (tag==='a') {
+      target=el('span',undefined,'preview-link');target.title=node.getAttribute('href') || '';
+    } else if (allowed.has(tag)) target=el(tag);
+    else if (['div','nav','button','label'].includes(tag)) target=el('div');
+    if (target!==dest) dest.append(target);
+    node.childNodes.forEach(child=>copy(child,target));
+    if (tag==='a') dest.append(' ');
+  }
+  const body=el('div',undefined,'preview reading');
+  source.content.childNodes.forEach(child=>{
+    if (child.nodeType!==Node.ELEMENT_NODE) return;
+    if (child.matches('header,footer') ? isShared() : !child.matches('.skip')) copy(child,body);
+  });
+  return body;
+}
+async function previewArticle() {
+  lock(true);notice('Preparing preview…');
+  try {
+    const data=await api('previewPage',{page:article});
+    const body=readingPreview(data.html);
+    pageTab(1);
+    panel.append(hint((isShared()?'Shown on the pub guide. ':'')+'Text preview only. Images, filters and maps are inactive.'),body);
+    notice('');
+  } catch(e) {notice(e.message,true);}
+  finally {lock(false);}
+}
+async function publishArticle() {
+  if (busy || !dirty) return;
+  if (isShared() && !confirm('Publish these shared changes across the website?')) return;
+  lock(true);notice('Publishing…');
+  try {
+    article=await api('publishPage',{page:article});
+    documents.find(p=>p.path===article.path).updated_at=article.updated_at;
+    setDirty(false);showArticle();notice('Published to the live website.');
+  } catch(e) {notice(e.message,true);}
+  finally {lock(false);}
+}
+$('pagesMode').onclick=()=>{if(!pageMode) openDocument('index.html',true);};
+$('directoryMode').onclick=switchToListings;
 start();

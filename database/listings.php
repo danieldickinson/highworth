@@ -214,10 +214,11 @@ function loadRows(PDO $db,string $page): array {
     $q->execute([$page]);
     return array_map(fn($r)=>json_decode($r,true,512,JSON_THROW_ON_ERROR),$q->fetchAll(PDO::FETCH_COLUMN));
 }
+require_once __DIR__.'/pages.php';
 if (PHP_SAPI !== 'cli') {
     $page=ltrim($_SERVER['DOCUMENT_URI'],'/');
     if (str_ends_with($page,'/')) $page.='index.html';
-    if (!preg_match('~^(?:visit|do|residents|town|council)/[a-z-]+\.html$~D',$page)) {
+    if (!preg_match('~^(?:index|(?:visit|do|residents|town|council)/[a-z-]+)\.html$~D',$page)) {
         http_response_code(404); exit;
     }
     $file=dirname(__DIR__,2).'/releases/'.basename(__DIR__).'/'.$page;
@@ -225,11 +226,15 @@ if (PHP_SAPI !== 'cli') {
     $template=file_get_contents($file);
     try {
         $db=new PDO('pgsql:host=/var/run/postgresql;dbname=discover_highworth;connect_timeout=2','highworth_web',null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-        $response=renderPage($template,loadRows($db,$page));
-        header('X-Discover-Highworth-Listings: postgresql');
+        $db->exec('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+        $response=contentPage($db,$template,$page);
+        $db->exec('COMMIT');
+        header('X-Discover-Highworth-Content: postgresql');
+        if (str_contains($template,'<!--dh-listing ')) header('X-Discover-Highworth-Listings: postgresql');
         echo $response;
     } catch (Throwable $err) {
         error_log('Directory fallback for '.$page.': '.$err->getMessage());
+        header('X-Discover-Highworth-Content: snapshot');
         header('X-Discover-Highworth-Listings: snapshot');
         header('Cache-Control: no-store');
         echo $template;
